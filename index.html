@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de Estudio y Exposición DevSecOps — Flujo CI/CD Fintech Mexicana (Equipo 5 · Reto 3)</title>
+  <meta name="description" content="Guía interactiva de estudio y defensa de exposición del diagrama Flujo de Trabajo CI/CD DevSecOps en Fintech Mexicana (LFPDPPP y CNBV) — Equipo 5, Reto 3.">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEMES (100% AUTOCONTENIDO SIN DEPENDENCIAS EXTERNAS)
+       ========================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --nav-height: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-2: #1a2234;
+      --bg-surface-hover: #212b42;
+      --bg-nav: rgba(9, 13, 22, 0.88);
+      --border: #253047;
+      --border-strong: #374666;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #38bdf8;
+      --accent-blue-bg: rgba(56, 189, 248, 0.12);
+      --accent-indigo: #818cf8;
+      --accent-indigo-bg: rgba(129, 140, 248, 0.12);
+      --accent-emerald: #34d399;
+      --accent-emerald-bg: rgba(52, 211, 153, 0.12);
+      --accent-amber: #fbbf24;
+      --accent-amber-bg: rgba(251, 191, 36, 0.12);
+      --accent-rose: #fb7185;
+      --accent-rose-bg: rgba(251, 113, 133, 0.12);
+      --accent-purple: #c084fc;
+      --accent-purple-bg: rgba(192, 132, 252, 0.12);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f1f5f9;
+      --bg-surface-hover: #e2e8f0;
+      --bg-nav: rgba(255, 255, 255, 0.92);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-blue: #0284c7;
+      --accent-blue-bg: rgba(2, 132, 199, 0.1);
+      --accent-indigo: #4f46e5;
+      --accent-indigo-bg: rgba(79, 70, 229, 0.1);
+      --accent-emerald: #059669;
+      --accent-emerald-bg: rgba(5, 150, 105, 0.1);
+      --accent-amber: #d97706;
+      --accent-amber-bg: rgba(217, 119, 6, 0.1);
+      --accent-rose: #e11d48;
+      --accent-rose-bg: rgba(225, 29, 72, 0.1);
+      --accent-purple: #7c3aed;
+      --accent-purple-bg: rgba(124, 58, 237, 0.1);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent-blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; }
+    code, .mono { font-family: var(--font-mono); }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       STICKY NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-primary);
+      background: var(--bg-surface-2);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .mobile-menu-btn { display: none; }
+
+    /* ==========================================================================
+       SECTIONS & HEADINGS
+       ========================================================================== */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .section-header {
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      margin: 8px 0 0;
+      color: var(--text-secondary);
+      max-width: 780px;
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       HERO & KPIS
+       ========================================================================== */
+    .hero {
+      padding: 44px 0 52px;
+      background: radial-gradient(circle at 85% 10%, var(--accent-blue-bg), transparent 45%),
+                  radial-gradient(circle at 10% 90%, var(--accent-indigo-bg), transparent 40%);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-blue { background: var(--accent-blue-bg); color: var(--accent-blue); border-color: rgba(56, 189, 248, 0.25); }
+    .badge-indigo { background: var(--accent-indigo-bg); color: var(--accent-indigo); border-color: rgba(129, 140, 248, 0.25); }
+    .badge-emerald { background: var(--accent-emerald-bg); color: var(--accent-emerald); border-color: rgba(52, 211, 153, 0.25); }
+    .badge-amber { background: var(--accent-amber-bg); color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.25); }
+    .badge-rose { background: var(--accent-rose-bg); color: var(--accent-rose); border-color: rgba(251, 113, 133, 0.25); }
+    .badge-purple { background: var(--accent-purple-bg); color: var(--accent-purple); border-color: rgba(192, 132, 252, 0.25); }
+    .badge-neutral { background: var(--bg-surface-2); color: var(--text-secondary); border-color: var(--border); }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.5vw, 2.65rem);
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .inst-meta {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin: 18px 0 24px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .inst-meta strong { color: var(--text-primary); }
+
+    .context-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p, .card ul {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .card ul { padding-left: 18px; }
+    .card li { margin-bottom: 6px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: var(--transition);
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       9 STAGES INTERACTIVE STEPPER & CARDS
+       ========================================================================== */
+    .phase-banner-grid {
+      display: grid;
+      grid-template-columns: 4fr 5fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .phase-banner {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .phase-ci { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .phase-cd { background: var(--accent-emerald-bg); color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .step-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      text-align: left;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .step-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .step-btn.active {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-bg);
+      box-shadow: 0 0 0 1px var(--accent-blue);
+    }
+
+    .step-btn.active.cd-stage {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-bg);
+      box-shadow: 0 0 0 1px var(--accent-emerald);
+    }
+
+    .step-btn.active.gate-manual {
+      border-color: var(--accent-amber);
+      background: var(--accent-amber-bg);
+      box-shadow: 0 0 0 1px var(--accent-amber);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .step-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: auto;
+    }
+
+    .mini-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .stage-detail-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    .stage-detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .stage-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .detail-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .detail-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-blue);
+    }
+
+    .detail-box p, .detail-box ul {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .detail-box ul { padding-left: 18px; }
+    .detail-box li { margin-bottom: 6px; }
+
+    .tool-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .tool-chip:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      background: var(--accent-blue-bg);
+    }
+
+    .loops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .loop-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-rose);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .loop-card.rollback { border-left-color: var(--accent-amber); }
+
+    .loop-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .loop-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       RESTRICTIONS R1-R5 & MATRIX
+       ========================================================================== */
+    .r-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .r-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .r-card[data-r="R2"] { border-top-color: var(--accent-purple); }
+    .r-card[data-r="R3"] { border-top-color: var(--accent-rose); }
+    .r-card[data-r="R4"] { border-top-color: var(--accent-indigo); }
+    .r-card[data-r="R5"] { border-top-color: var(--accent-emerald); }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .matrix-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .risk-box, .sol-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      margin-top: 10px;
+    }
+
+    .risk-box { background: var(--accent-rose-bg); border: 1px solid rgba(251, 113, 133, 0.25); }
+    .sol-box { background: var(--accent-emerald-bg); border: 1px solid rgba(52, 211, 153, 0.25); }
+
+    /* ==========================================================================
+       FILTERS & CATALOGS (34 TOOLS + GLOSSARY)
+       ========================================================================== */
+    .controls-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input, .select-filter {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input { padding-left: 38px; }
+    .search-input:focus, .select-filter:focus { border-color: var(--accent-blue); }
+
+    .select-wrap { flex: 0 1 200px; }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .pill-btn:hover { background: var(--bg-surface-hover); color: var(--text-primary); }
+    .pill-btn.active {
+      background: var(--accent-blue);
+      color: #090d16;
+      border-color: var(--accent-blue);
+    }
+    [data-theme="light"] .pill-btn.active { color: #ffffff; }
+
+    .count-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .tool-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: var(--transition);
+    }
+
+    .tool-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tool-card.highlight {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px var(--accent-blue);
+    }
+
+    .tool-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tool-name {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 750;
+      color: var(--text-primary);
+    }
+
+    .tool-cat {
+      font-size: 0.78rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .tool-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tool-body p {
+      margin: 0 0 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+    .tool-body p:last-child { margin-bottom: 0; }
+    .tool-body strong { color: var(--text-primary); }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .gloss-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gloss-term {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin: 0;
+    }
+
+    .gloss-exp {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .gloss-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .gloss-usage {
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border-left: 3px solid var(--accent-indigo);
+      font-size: 0.83rem;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       PRESENTATION MODE, Q&A & QUIZ
+       ========================================================================== */
+    .script-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .script-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      position: relative;
+    }
+
+    .script-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .qa-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .qa-btn {
+      width: 100%;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .qa-btn:hover { background: var(--bg-surface-2); }
+
+    .qa-chevron {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .qa-item.open .qa-chevron { transform: rotate(180deg); color: var(--accent-blue); }
+
+    .qa-answer {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .qa-item.open .qa-answer { display: block; }
+
+    /* Quiz / Flashcard */
+    .quiz-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-q {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-opt {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-bg);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-bg);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--accent-rose);
+      background: var(--accent-rose-bg);
+      color: var(--text-primary);
+    }
+
+    .quiz-feedback {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--accent-blue);
+      color: #090d16;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .stepper { grid-template-columns: repeat(3, 1fr); }
+      .phase-banner-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 20px;
+        box-shadow: var(--shadow-lg);
+      }
+      .nav-links.open { display: flex; }
+      .mobile-menu-btn { display: inline-flex; }
+      .stepper { grid-template-columns: repeat(2, 1fr); }
+      .tools-grid, .glossary-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       PRINT STYLES
+       ========================================================================== */
+    @media print {
+      .navbar, .controls-bar, .filter-pills, .quiz-box, .btn-icon, .btn-primary { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card, .stage-detail-card, .tool-card, .gloss-card, .r-card, .qa-item {
+        break-inside: avoid;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .qa-answer { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================
+       STICKY NAVBAR
+       ====================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#resumen" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </span>
+        <span>DevSecOps · Equipo 5</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#resumen" class="nav-link">Resumen &amp; VSM</a>
+        <a href="#etapas" class="nav-link">9 Etapas</a>
+        <a href="#restricciones" class="nav-link">Restricciones (R1–R5)</a>
+        <a href="#herramientas" class="nav-link">34 Herramientas</a>
+        <a href="#glosario" class="nav-link">Glosario de Siglas</a>
+        <a href="#exposicion" class="nav-link">Modo Exposición</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="Cambiar tema claro u oscuro">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="themeLabel">Claro</span>
+        </button>
+        <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         1. ENCABEZADO Y RESUMEN EJECUTIVO / VSM
+         ==================================================================== -->
+    <section id="resumen" class="hero">
+      <div class="container">
+        <div class="hero-badges">
+          <span class="badge badge-blue">CI/CD SHIFT-LEFT</span>
+          <span class="badge badge-emerald">ZERO-TRUST · AMAZON EKS</span>
+          <span class="badge badge-purple">LFPDPPP (ART. 3 Y 19)</span>
+          <span class="badge badge-amber">CNBV / INAI · WORM</span>
+        </div>
+
+        <h1>Guía de Estudio y Exposición DevSecOps — Flujo CI/CD Fintech Mexicana (Equipo 5 · Reto 3)</h1>
+
+        <div class="inst-meta">
+          <span><strong>Institución:</strong> Tecnológico Nacional de México · Instituto Tecnológico de Saltillo</span>
+          <span><strong>Carrera:</strong> Ingeniería en Sistemas Computacionales</span>
+          <span><strong>Materia:</strong> Integración y Despliegues Continuos</span>
+          <span><strong>Docente:</strong> Paola Denis Manrique Peña</span>
+          <span><strong>Integrantes:</strong> Carlos Alan Ruíz Álvarez, Flavio Rafael Aguilar Moreno, Diego Alberto Can Vázquez</span>
+        </div>
+
+        <div class="context-grid">
+          <div class="card">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              Caso de Estudio: Fintech Mexicana (IFPE)
+            </h3>
+            <p>Institución de Fondos de Pago Electrónico que opera cuentas, saldos y pagos <strong>SPEI 24/7</strong>, procesando datos patrimoniales y PII sensible (<strong>INE, CURP, RFC, KYC, CLABE</strong>). Realiza <strong>entregas funcionales semanales</strong> y <strong>hotfixes inmediatos</strong> ante parches críticos o ajustes normativos.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-indigo)" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Arquitectura y Base de Código
+            </h3>
+            <ul>
+              <li><strong>Backend:</strong> Microservicios en Java (Spring Boot) y servicios de riesgo en Python.</li>
+              <li><strong>Móvil:</strong> App en React Native sobre APIs REST con <strong>TLS 1.3</strong>.</li>
+              <li><strong>Infraestructura:</strong> Contenedores inmutables Docker Distroless en Amazon EKS con despliegue <strong>Blue/Green</strong> y secretos en AWS Secrets Manager.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-emerald)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Objetivo DevSecOps
+            </h3>
+            <p>Automatizar la seguridad, la privacidad y el cumplimiento normativo <strong>como código</strong> a lo largo de 9 etapas: bloquear secretos, vulnerabilidades SAST/SCA/IaC y PII real en CI, validar dinámicamente en Staging aislado, resguardar evidencia inmutable WORM y operar con <strong>0% downtime</strong> y reversión automática.</p>
+          </div>
+        </div>
+
+        <!-- KPIs & VSM -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Datos Reales en CI</span>
+            <span class="kpi-value" style="color: var(--accent-emerald);">0%</span>
+            <span class="kpi-sub">Faker + Presidio + Bloom Filter HMAC</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Feedback Fase I (CI)</span>
+            <span class="kpi-value" style="color: var(--accent-blue);">&lt; 10 min</span>
+            <span class="kpi-sub">9 min estimados en pipeline CI</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Auditoría WORM CNBV/INAI</span>
+            <span class="kpi-value" style="color: var(--accent-amber);">100%</span>
+            <span class="kpi-sub">AWS S3 Object Lock inmutable</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Disponibilidad Blue/Green</span>
+            <span class="kpi-value" style="color: var(--accent-emerald);">0% caída</span>
+            <span class="kpi-sub">Cero downtime en operación 24/7</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Rollback Automático</span>
+            <span class="kpi-value" style="color: var(--accent-rose);">MTTR &lt; 3 min</span>
+            <span class="kpi-sub">Argo Rollouts en Amazon EKS</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Lead Time (LT)</span>
+            <span class="kpi-value">6.05–11.55 h</span>
+            <span class="kpi-sub">Promedio VSM: 8.80 hrs</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Value-Added Time (PT)</span>
+            <span class="kpi-value">4.25 hrs</span>
+            <span class="kpi-sub">Tiempo neto de procesamiento</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Eficiencia del Flujo</span>
+            <span class="kpi-value" style="color: var(--accent-indigo);">48.30%</span>
+            <span class="kpi-sub">Relación PT / LT promedio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. LAS 9 ETAPAS DEL FLUJO DE VALOR
+         ==================================================================== -->
+    <section id="etapas">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Value Stream Map Interactivo</div>
+            <h2 class="section-title">Las 9 Etapas del Flujo de Valor DevSecOps</h2>
+            <p class="section-desc">Haz clic en cualquier etapa del mapa para inspeccionar su handoff, rol, actividades, justificación, tiempos PT/WT y herramientas (clickeables). También puedes expandir todas las etapas para lectura continua o impresión.</p>
+          </div>
+          <button type="button" class="btn-icon" id="toggleAllStagesBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            <span id="toggleAllStagesLabel">Ver todas expandidas</span>
+          </button>
+        </div>
+
+        <div class="phase-banner-grid">
+          <div class="phase-banner phase-ci">
+            <span>FASE I · INTEGRACIÓN CONTINUA (CI · ETAPAS 1 A 4)</span>
+            <span class="mono">Feedback &lt; 10 min</span>
+          </div>
+          <div class="phase-banner phase-cd">
+            <span>FASE II · ENTREGA Y DESPLIEGUE CONTINUO (CD · ETAPAS 5 A 9)</span>
+            <span class="mono">Zero-Trust · MTTR &lt; 3 min</span>
+          </div>
+        </div>
+
+        <div class="stepper" id="stageStepper" role="tablist" aria-label="Selector de etapas 1 a 9"></div>
+        <div id="stageDetailContainer"></div>
+
+        <!-- Lazos de Retroalimentación y Rollback -->
+        <h3 style="margin: 28px 0 12px; font-size: 1.05rem;">Lazos de Retroalimentación (Rebotes) y Rollback Automático</h3>
+        <div class="loops-grid">
+          <div class="loop-card">
+            <h4><span class="badge badge-rose">Etapa 2 &rarr; Etapa 1</span> Rebote CI (Secretos / SAST / IaC)</h4>
+            <p>Si fallan los controles de secretos (Gitleaks), análisis estático SAST (SonarQube) o auditoría IaC (Checkov), el pipeline bloquea el Merge Request y retorna a corrección en código.</p>
+          </div>
+          <div class="loop-card">
+            <h4><span class="badge badge-rose">Etapa 3 &rarr; Etapa 1</span> Rebote Anti-PII + Notificación DPO</h4>
+            <p>Si el Gate DLP (Microsoft Presidio, Bloom Filter HMAC-SHA256 o Canary Tokens) detecta PII real o coincidencia con producción, bloquea el flujo de inmediato y notifica al DPO.</p>
+          </div>
+          <div class="loop-card">
+            <h4><span class="badge badge-rose">Etapa 6 &rarr; Etapa 1</span> Rebote DAST Staging (Flecha Punteada Roja)</h4>
+            <p>Si OWASP ZAP o Playwright detectan fallos de autorización (BOLA/IDOR), JWT, CORS, TLS 1.3 o fuga de saldos/PII en logs sobre Staging vivo, se rechaza el release completo y vuelve a Etapa 1.</p>
+          </div>
+          <div class="loop-card rollback">
+            <h4><span class="badge badge-amber">Etapa 9 &rarr; Etapa 8 (Blue)</span> Rollback Automático en Producción</h4>
+            <p>Ante un incremento de errores HTTP 5xx, fallo de integridad o alerta de intrusión en runtime de Falco, Argo Rollouts conmuta el tráfico de regreso a la réplica Blue estable en <strong>MTTR &lt; 3 min</strong> con <strong>0% downtime</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. MAPA DE RESTRICCIONES (R1-R5) Y MATRIZ PROBLEMA -> SOLUCIÓN
+         ==================================================================== -->
+    <section id="restricciones">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Gobernanza y Cumplimiento como Código</div>
+            <h2 class="section-title">Mapa de Restricciones Técnicas y Regulatorias (R1–R5)</h2>
+            <p class="section-desc">Compuertas obligatorias que conectan los requisitos técnicos de seguridad con la regulación mexicana (LFPDPPP y CNBV/INAI).</p>
+          </div>
+        </div>
+
+        <div class="r-grid">
+          <div class="r-card" data-r="R1">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge badge-blue">R1</span>
+              <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">Etapas 1, 2 y 4</span>
+            </div>
+            <h3 style="margin:4px 0 0; font-size:0.98rem;">Shift-Left Secretos, SAST, IaC y SCA</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Bloqueo automático en GitLab CI ante secretos expuestos (Gitleaks), fallos SAST (SonarQube), errores IaC (Checkov) o CVEs altos/críticos en contenedores (Trivy).</p>
+          </div>
+
+          <div class="r-card" data-r="R2">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge badge-purple">R2</span>
+              <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">Etapas 3 y 5</span>
+            </div>
+            <h3 style="margin:4px 0 0; font-size:0.98rem;">Cero PII Real y Mocking</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Prohibido usar datos reales sin disociación irreversible (LFPDPPP Art. 3 y 19). Gate Microsoft Presidio + Bloom Filter HMAC-SHA256 + Canary Tokens + Faker y mocks WireMock (SPEI, SAT, Buró, KYC).</p>
+          </div>
+
+          <div class="r-card" data-r="R3">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge badge-rose">R3</span>
+              <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">Etapa 6</span>
+            </div>
+            <h3 style="margin:4px 0 0; font-size:0.98rem;">DAST en Staging Aislado</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Ataques dinámicos automatizados (OWASP ZAP) y pruebas E2E (Playwright) ejecutados exclusivamente en Staging aislado con datos sintéticos/disociados; nunca en Producción.</p>
+          </div>
+
+          <div class="r-card" data-r="R4">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge badge-indigo">R4</span>
+              <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">Etapas 2, 4, 5 y 8</span>
+            </div>
+            <h3 style="margin:4px 0 0; font-size:0.98rem;">Secretos Únicos y Firma</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Cero credenciales en Git, YAML o Docker. Gestor único AWS Secrets Manager (Staging/Prod) + imágenes Docker Distroless firmadas con Cosign, inventario SBOM (Syft) y admisión Kyverno.</p>
+          </div>
+
+          <div class="r-card" data-r="R5">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge badge-emerald">R5</span>
+              <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">Etapas 7, 8 y 9</span>
+            </div>
+            <h3 style="margin:4px 0 0; font-size:0.98rem;">CNBV/INAI WORM y Runtime</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Evidencia inmutable WORM (AWS S3 Object Lock), aprobación RBAC con segregación de funciones, política Kyverno, seguridad runtime Falco, bitácora CloudTrail/SIEM y Blue/Green con Argo Rollouts (&lt; 3 min).</p>
+          </div>
+        </div>
+
+        <h3 style="margin: 0 0 14px; font-size: 1.05rem;">Síntesis Ejecutiva: Matriz Problema &rarr; Solución Aplicada</h3>
+        <div class="matrix-grid">
+          <div class="matrix-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>1. Secretos y Código Vulnerable en CI</strong>
+              <span class="badge badge-blue">R1, R4</span>
+            </div>
+            <div class="risk-box"><strong>Riesgo:</strong> API Keys expuestas en Git o inyecciones SQL desplegadas a producción.</div>
+            <div class="sol-box"><strong>Solución:</strong> Pre-commit + Gitleaks, SonarQube, Checkov (IaC), Trivy + Syft/Cosign y AWS Secrets Manager.</div>
+          </div>
+
+          <div class="matrix-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>2. Cero Datos Reales LFPDPPP + Mocking</strong>
+              <span class="badge badge-purple">R2</span>
+            </div>
+            <div class="risk-box"><strong>Riesgo:</strong> Volcados con CURP/RFC/saldos reales en CI o llamadas accidentales a SPEI real.</div>
+            <div class="sol-box"><strong>Solución:</strong> Faker + Testcontainers + JUnit/Jest, Gate Presidio + Bloom HMAC + Canary Tokens y WireMock (SPEI/SAT/Buró/KYC).</div>
+          </div>
+
+          <div class="matrix-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>3. Seguridad Dinámica en Staging Aislado</strong>
+              <span class="badge badge-rose">R3</span>
+            </div>
+            <div class="risk-box"><strong>Riesgo:</strong> Fallos BOLA/IDOR sobre cuentas, JWT o TLS invisibles en análisis de código estático.</div>
+            <div class="sol-box"><strong>Solución:</strong> Ataques DAST automatizados con OWASP ZAP y flujos E2E con Playwright sobre Staging aislado en EKS.</div>
+          </div>
+
+          <div class="matrix-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>4. Evidencia WORM CNBV + Blue/Green &lt; 3 min</strong>
+              <span class="badge badge-emerald">R5</span>
+            </div>
+            <div class="risk-box"><strong>Riesgo:</strong> Sanciones regulatorias por falta de bitácora auditable o caída del servicio financiero 24/7.</div>
+            <div class="sol-box"><strong>Solución:</strong> AWS S3 Object Lock WORM + Gate RBAC, Kyverno/Falco, CloudTrail/SIEM y Argo Rollouts con rollback &lt; 3 min.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. CATÁLOGO COMPLETO DE LAS 34 HERRAMIENTAS
+         ==================================================================== -->
+    <section id="herramientas">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Stack Tecnológico Completo</div>
+            <h2 class="section-title">Catálogo de las 34 Herramientas y Mecanismos DevSecOps</h2>
+            <p class="section-desc">Ordenadas cronológicamente por su aparición en el flujo (Etapa 1 &rarr; Etapa 9). Filtra por texto, dominio DevSecOps, etapa o restricción.</p>
+          </div>
+          <button type="button" class="btn-icon" id="resetToolsBtn">Limpiar filtros</button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="toolSearch" class="search-input" placeholder="Buscar herramienta, categoría o función (ej. Cosign, SAST, SPEI, WORM)...">
+          </div>
+          <div class="select-wrap">
+            <select id="toolDomainFilter" class="select-filter" aria-label="Filtrar por dominio">
+              <option value="">Todos los dominios (8)</option>
+              <option value="1">1. Control de Código y CI/CD</option>
+              <option value="2">2. Seguridad Shift-Left (SAST/IaC)</option>
+              <option value="3">3. Privacidad LFPDPPP y Pruebas</option>
+              <option value="4">4. Cadena de Suministro y Contenedores</option>
+              <option value="5">5. GitOps, Cloud y Secretos</option>
+              <option value="6">6. Seguridad Dinámica y E2E</option>
+              <option value="7">7. Cumplimiento Regulatorio (CNBV)</option>
+              <option value="8">8. Despliegue Resiliente y Runtime</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <select id="toolStageFilter" class="select-filter" aria-label="Filtrar por etapa">
+              <option value="">Todas las etapas (1–9)</option>
+              <option value="1">Etapa 1 — Origen y Pre-Commit</option>
+              <option value="2">Etapa 2 — Secretos, SAST e IaC</option>
+              <option value="3">Etapa 3 — Anti-PII y Unitarias</option>
+              <option value="4">Etapa 4 — Build, SCA, SBOM y Firma</option>
+              <option value="5">Etapa 5 — Staging + Mocking</option>
+              <option value="6">Etapa 6 — DAST y E2E</option>
+              <option value="7">Etapa 7 — Evidencia WORM y RBAC</option>
+              <option value="8">Etapa 8 — Producción Blue/Green</option>
+              <option value="9">Etapa 9 — Monitoreo y Rollback</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <select id="toolRestFilter" class="select-filter" aria-label="Filtrar por restricción">
+              <option value="">Todas las restricciones</option>
+              <option value="R1">R1 — Shift-Left CI</option>
+              <option value="R2">R2 — Cero PII Real</option>
+              <option value="R3">R3 — DAST Aislado</option>
+              <option value="R4">R4 — Secretos y Firma</option>
+              <option value="R5">R5 — CNBV WORM y Runtime</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="count-bar">
+          <span id="toolsCount">Mostrando 34 de 34 herramientas</span>
+        </div>
+
+        <div class="tools-grid" id="toolsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. GLOSARIO COMPLETO DE SIGLAS Y TÉRMINOS DEVOPS
+         ==================================================================== -->
+    <section id="glosario">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Diccionario Técnico de Defensa</div>
+            <h2 class="section-title">Glosario de Siglas, Contracciones y Términos DevSecOps</h2>
+            <p class="section-desc">Significado claro y aplicación práctica en DevOps y en el diagrama del Equipo 5. Ideal para responder preguntas técnicas sin dudar.</p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="glossarySearch" class="search-input" placeholder="Buscar sigla o término (ej. OWASP, MTTR, BOLA, WORM, Luhn, SBOM)...">
+          </div>
+        </div>
+
+        <div class="filter-pills" id="glossaryPills" role="tablist" aria-label="Categorías del glosario">
+          <button type="button" class="pill-btn active" data-cat="Todos">Todos</button>
+          <button type="button" class="pill-btn" data-cat="DevOps & CI/CD">DevOps &amp; CI/CD</button>
+          <button type="button" class="pill-btn" data-cat="Seguridad (AppSec & CloudSec)">Seguridad (AppSec &amp; CloudSec)</button>
+          <button type="button" class="pill-btn" data-cat="Criptografía & Contenedores">Criptografía &amp; Contenedores</button>
+          <button type="button" class="pill-btn" data-cat="Regulación MX & Fintech">Regulación MX &amp; Fintech</button>
+          <button type="button" class="pill-btn" data-cat="Métricas VSM & Operación">Métricas VSM &amp; Operación</button>
+        </div>
+
+        <div class="count-bar">
+          <span id="glossaryCount">Mostrando 55 de 55 términos</span>
+        </div>
+
+        <div class="glossary-grid" id="glossaryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. MODO EXPOSICIÓN Y ESTUDIO ACTIVO
+         ==================================================================== -->
+    <section id="exposicion">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Guía de Defensa Oral</div>
+            <h2 class="section-title">Modo Exposición, Preguntas de Jurado y Quiz Rápido</h2>
+            <p class="section-desc">Estructura tu explicación del diagrama en 5 bloques fluidos, practica las 10 preguntas difíciles del jurado y autoevalúate antes de pasar al frente.</p>
+          </div>
+        </div>
+
+        <!-- Subsección A: Guión -->
+        <h3 style="margin: 0 0 14px; font-size: 1.05rem;">A. Guión Estructurado de Exposición (5 Bloques)</h3>
+        <div class="script-grid">
+          <div class="script-card">
+            <span class="script-num">BLOQUE 01 · APERTURA (~1.5 min)</span>
+            <h4 style="margin:0 0 8px;">Problema Fintech y KPIs</h4>
+            <p style="margin:0; font-size:0.87rem; color:var(--text-secondary);">Arranca explicando que operamos una Fintech mexicana (IFPE) con pagos SPEI 24/7 y datos patrimoniales (CURP, RFC, INE, CLABE). El reto es liberar cada semana sin filtrar secretos, sin usar datos reales en pruebas (multas LFPDPPP) y sin caídas. Menciona los 4 KPIs clave: <strong>0% datos reales</strong>, <strong>CI &lt; 10 min</strong>, <strong>100% evidencia WORM</strong> y <strong>MTTR &lt; 3 min</strong>.</p>
+          </div>
+          <div class="script-card">
+            <span class="script-num">BLOQUE 02 · FASE I CI (~2 min)</span>
+            <h4 style="margin:0 0 8px;">Shift-Left (Etapas 1 a 4)</h4>
+            <p style="margin:0; font-size:0.87rem; color:var(--text-secondary);">Explica que la seguridad empieza antes del push con <strong>Pre-commit + Gitleaks</strong> y revisión por pares (Etapa 1). En Etapa 2 corren <strong>Gitleaks, SonarQube (SAST) y Checkov (IaC)</strong> porque corregir aquí cuesta 10x menos. En Etapa 4 empaquetamos en <strong>Docker Distroless</strong> (sin shell), escaneamos CVEs con <strong>Trivy</strong>, generamos el <strong>SBOM con Syft</strong> y firmamos con <strong>Cosign</strong> en AWS ECR.</p>
+          </div>
+          <div class="script-card">
+            <span class="script-num">BLOQUE 03 · PRIVACIDAD (~1.5 min)</span>
+            <h4 style="margin:0 0 8px;">LFPDPPP y Mocking (Etapas 3 y 5)</h4>
+            <p style="margin:0; font-size:0.87rem; color:var(--text-secondary);">Destaca cómo automatizamos los Art. 3 y 19 de la LFPDPPP: en Etapa 3 usamos <strong>Faker + Testcontainers (JUnit/Jest)</strong> y un Gate DLP con <strong>Microsoft Presidio</strong>, <strong>Bloom Filter HMAC-SHA256</strong> y <strong>Canary Tokens</strong> (si hay coincidencia con Prod, bloquea y avisa al DPO). En Etapa 5, <strong>Argo CD</strong> despliega Staging en EKS, <strong>AWS Secrets Manager</strong> inyecta secretos en memoria y <strong>WireMock</strong> simula SPEI, SAT, Buró y KYC.</p>
+          </div>
+          <div class="script-card">
+            <span class="script-num">BLOQUE 04 · VALIDACIÓN Y CNBV (~1.5 min)</span>
+            <h4 style="margin:0 0 8px;">DAST + Gate WORM (Etapas 6 y 7)</h4>
+            <p style="margin:0; font-size:0.87rem; color:var(--text-secondary);">En Etapa 6 atacamos las APIs vivas en Staging aislado (nunca en Prod) con <strong>OWASP ZAP</strong> (BOLA/IDOR, JWT, CORS, TLS 1.3) y <strong>Playwright</strong> (cero fuga en logs); si falla, la flecha punteada roja regresa todo a Etapa 1. En Etapa 7 empaquetamos todos los reportes en <strong>AWS S3 Object Lock (WORM)</strong> inmutable y exigimos firma manual <strong>RBAC</strong> de SecOps/Cumplimiento (segregación de funciones CNBV).</p>
+          </div>
+          <div class="script-card">
+            <span class="script-num">BLOQUE 05 · CIERRE RESILIENTE (~1.5 min)</span>
+            <h4 style="margin:0 0 8px;">Blue/Green + Rollback &lt; 3 min (Etapas 8 y 9)</h4>
+            <p style="margin:0; font-size:0.87rem; color:var(--text-secondary);">En Etapa 8, <strong>Kyverno</strong> aplica Zero-Trust: solo admite imágenes firmadas con Cosign. <strong>Argo Rollouts</strong> levanta Green en paralelo a Blue (0% caída), corre smoke tests y mueve tráfico gradualmente. En Etapa 9, <strong>Prometheus, Grafana, Falco y CloudTrail/SIEM</strong> vigilan latencia SPEI, 5xx e intrusiones; ante cualquier anomalía, Argo Rollouts regresa a Blue automáticamente en <strong>menos de 3 minutos</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Subsección B: 10 Preguntas Difíciles -->
+        <h3 style="margin: 0 0 14px; font-size: 1.05rem;">B. 10 Preguntas Difíciles de Jurado / Docente (Haz clic para ver la respuesta modelo)</h3>
+        <div class="qa-list" id="qaList"></div>
+
+        <!-- Subsección C: Quiz / Flashcard -->
+        <h3 style="margin: 0 0 14px; font-size: 1.05rem;">C. Quiz Rápido de Autoevaluación (Siglas y Herramientas por Etapa)</h3>
+        <div class="quiz-box" id="quizBox">
+          <div class="quiz-header">
+            <span class="badge badge-indigo" id="quizProgress">Pregunta 1 de 10</span>
+            <span class="mono" style="font-size:0.85rem; color:var(--text-secondary);" id="quizScore">Aciertos: 0</span>
+          </div>
+          <p class="quiz-q" id="quizQuestion"></p>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+            <button type="button" class="btn-icon" id="quizRestartBtn">Reiniciar Quiz</button>
+            <button type="button" class="btn-primary" id="quizNextBtn" style="display:none;">Siguiente pregunta &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Guía de Estudio y Exposición DevSecOps · Equipo 5 (Reto 3: DevSecOps y la LFPDPPP) · Instituto Tecnológico de Saltillo · 100% autocontenida para GitHub Pages.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. DATOS DE LAS 9 ETAPAS
+         ====================================================================== */
+      const STAGES = [
+        {
+          id: 1,
+          phase: "Fase I · Integración Continua (CI)",
+          phaseCode: "CI",
+          type: "Origen",
+          title: "Origen, Código y Pre-Commit",
+          restrictions: ["R1"],
+          handoffIn: "Requerimiento funcional o hotfix normativo.",
+          handoffOut: "Nuevo cambio en rama protegida con revisión por pares.",
+          role: "Desarrolladores (Revisión por pares)",
+          activities: [
+            "Ramas protegidas (feature) con revisión por pares obligatoria.",
+            "Hook local (Pre-commit + Gitleaks) bloquea API Keys o contraseñas antes del push.",
+            "Disparo automático del pipeline en GitLab CI en cada Merge Request."
+          ],
+          why: "Impide que credenciales entren al historial Git y exige control dual y trazabilidad regulatoria desde el primer commit.",
+          tools: ["Git", "GitLab CI (Pipelines & Gate RBAC)", "Pre-commit", "Gitleaks"],
+          pt: "2 - 4 hrs",
+          wt: "1 - 2 hrs"
+        },
+        {
+          id: 2,
+          phase: "Fase I · Integración Continua (CI)",
+          phaseCode: "CI",
+          type: "Gate Automatizado",
+          title: "Secretos, SAST e IaC Security",
+          restrictions: ["R1", "R4"],
+          handoffIn: "Disparo automático del pipeline en Merge Request.",
+          handoffOut: "Código e IaC sin secretos ni fallos SAST/IaC.",
+          role: "Automatizado (Pipeline CI / DevSecOps)",
+          activities: [
+            "Escaneo completo del historial Git en busca de llaves o tokens expuestos (Gitleaks).",
+            "Análisis SAST multi-lenguaje en Java, Python y React Native (SQLi, XSS, cifrado débil) con SonarQube.",
+            "Auditoría estática IaC de manifiestos Terraform y Kubernetes con Checkov antes de desplegar."
+          ],
+          why: "Detecta fallos de código e infraestructura en minutos (costo de remediación 10x menor) antes de construir contenedores. Si falla, retorna a Etapa 1.",
+          tools: ["Git", "GitLab CI (Pipelines & Gate RBAC)", "Gitleaks", "SonarQube", "Checkov", "Terraform", "Kubernetes", "AWS Secrets Manager"],
+          pt: "2 min",
+          wt: "1 min"
+        },
+        {
+          id: 3,
+          phase: "Fase I · Integración Continua (CI)",
+          phaseCode: "CI",
+          type: "Gate Automatizado",
+          title: "Anti-PII (LFPDPPP) y Unitarias",
+          restrictions: ["R2"],
+          handoffIn: "Código e IaC sin secretos ni fallos SAST/IaC.",
+          handoffOut: "Código validado sin PII real y pruebas unitarias aprobadas.",
+          role: "Automatizado (Pipeline CI) + Notificación DPO",
+          activities: [
+            "Gate DLP (Microsoft Presidio) escanea CURP, RFC, INE, CLABE y tarjetas (algoritmo Luhn) en fixtures.",
+            "Cruce ciego criptográfico con Bloom Filter HMAC-SHA256 + Canary Tokens frente a producción.",
+            "Ejecución de pruebas unitarias (JUnit y Jest) con datos 100% sintéticos (Faker) en bases de datos efímeras (Testcontainers)."
+          ],
+          why: "Automatiza la LFPDPPP (Art. 3 y 19) garantizando 0% datos reales en CI, bloqueando volcados y notificando al DPO si hay coincidencia.",
+          tools: ["Microsoft Presidio", "Bloom Filter HMAC-SHA256", "Canary Tokens", "Faker", "Testcontainers", "JUnit", "Jest"],
+          pt: "3 min",
+          wt: "0 min"
+        },
+        {
+          id: 4,
+          phase: "Fase I · Integración Continua (CI)",
+          phaseCode: "CI",
+          type: "Build & Firma",
+          title: "Build Inmutable, SCA, SBOM y Firma",
+          restrictions: ["R1", "R4"],
+          handoffIn: "Código validado sin PII real y unitarias aprobadas.",
+          handoffOut: "Artefacto Firmado (Cosign) + SBOM + Digest SHA-256 en AWS ECR (Promoción a Fase II CD).",
+          role: "Automatizado (Pipeline CI / DevSecOps)",
+          activities: [
+            "Empaquetado en imagen mínima Docker Distroless sin shell, sin gestores de paquetes ni secretos embebidos.",
+            "Análisis SCA de dependencias y vulnerabilidades CVEs altos/críticos con Trivy.",
+            "Generación de inventario SBOM con Syft y firma criptográfica Cosign por digest SHA-256 en Amazon ECR."
+          ],
+          why: "Asegura integridad de la cadena de suministro de software y reduce drásticamente la superficie de ataque en EKS.",
+          tools: ["GitLab CI (Pipelines & Gate RBAC)", "Docker (Imágenes Distroless)", "Trivy", "Syft (SBOM)", "Cosign (Sigstore)", "Amazon ECR (AWS ECR)", "AWS Secrets Manager"],
+          pt: "3 min",
+          wt: "0 min"
+        },
+        {
+          id: 5,
+          phase: "Fase II · Entrega y Despliegue Continuo (CD)",
+          phaseCode: "CD",
+          type: "Despliegue Staging",
+          title: "Despliegue Staging + Mocking",
+          restrictions: ["R2", "R4"],
+          handoffIn: "Artefacto Firmado (Cosign) + SBOM + Digest SHA-256 en AWS ECR.",
+          handoffOut: "Staging aislado desplegado con mocks (SPEI, SAT, Buró, KYC).",
+          role: "Automatizado (GitOps / DevOps)",
+          activities: [
+            "Sincronización declarativa GitOps (Argo CD) hacia clúster aislado en Amazon EKS (Zero-Trust VPC) con datos disociados (Art. 3 LFPDPPP).",
+            "Inyección de credenciales en runtime directamente en memoria vía AWS Secrets Manager (cero texto plano en YAML).",
+            "Virtualización de pasarelas externas SPEI, SAT, Buró de Crédito y KYC con WireMock."
+          ],
+          why: "Replica producción al 100% sin exponer secretos ni tocar servicios bancarios o gubernamentales reales.",
+          tools: ["Argo CD", "Kubernetes", "Amazon EKS", "AWS Secrets Manager", "WireMock"],
+          pt: "3 min",
+          wt: "2 min"
+        },
+        {
+          id: 6,
+          phase: "Fase II · Entrega y Despliegue Continuo (CD)",
+          phaseCode: "CD",
+          type: "Gate Automatizado CD",
+          title: "Pruebas DAST y E2E Seguridad",
+          restrictions: ["R3"],
+          handoffIn: "Staging aislado desplegado con mocks (SPEI, SAT, Buró, KYC).",
+          handoffOut: "Reportes SAST, DLP, SCA, SBOM y DAST aprobados.",
+          role: "Automatizado (Seguridad DAST / QA)",
+          activities: [
+            "Ataques dinámicos automatizados sobre APIs vivas con OWASP ZAP (OWASP API Top 10: BOLA/IDOR).",
+            "Validación de autenticación JWT, políticas CORS, rate limit y cifrado TLS 1.3.",
+            "Flujos funcionales End-to-End con Playwright verificando cero fuga de saldos o PII en logs."
+          ],
+          why: "Detecta fallos de autorización y red en ejecución real invisibles para SAST; si falla, rechaza el release completo y retorna a Etapa 1.",
+          tools: ["OWASP ZAP", "Playwright"],
+          pt: "15 - 25 min",
+          wt: "0 min"
+        },
+        {
+          id: 7,
+          phase: "Fase II · Entrega y Despliegue Continuo (CD)",
+          phaseCode: "CD",
+          type: "Gate Manual CNBV",
+          title: "Evidencia WORM y Aprobación",
+          restrictions: ["R5"],
+          handoffIn: "Reportes SAST, DLP, SCA, SBOM y DAST aprobados.",
+          handoffOut: "Evidencia WORM sellada y firma manual RBAC (CNBV/INAI).",
+          role: "SecOps / Cumplimiento (Firma manual RBAC)",
+          activities: [
+            "Empaquetado automático de reportes SAST, DLP, SCA, SBOM y DAST sin intervención manual.",
+            "Resguardo inmutable bajo política WORM en AWS S3 Object Lock para auditorías regulatorias CNBV/INAI.",
+            "Aprobación manual mediante Gate RBAC en GitLab CI con segregación de funciones (SecOps / Cumplimiento)."
+          ],
+          why: "Cumple la trazabilidad probatoria auditable y el control dual exigidos por la CNBV y el INAI.",
+          tools: ["AWS S3 Object Lock (WORM)", "GitLab CI (Pipelines & Gate RBAC)"],
+          pt: "10 - 20 min",
+          wt: "2 - 4 hrs"
+        },
+        {
+          id: 8,
+          phase: "Fase II · Entrega y Despliegue Continuo (CD)",
+          phaseCode: "CD",
+          type: "Despliegue Producción",
+          title: "Producción Blue / Green",
+          restrictions: ["R4", "R5"],
+          handoffIn: "Evidencia WORM sellada y firma manual RBAC (CNBV/INAI).",
+          handoffOut: "Tráfico en versión Green (con réplica Blue estable).",
+          role: "Automatizado (Argo Rollouts / DevOps)",
+          activities: [
+            "Política de admisión Zero-Trust con Kyverno que admite únicamente imágenes firmadas con Cosign.",
+            "Despliegue paralelo Green junto a Blue (0% caída) en Amazon EKS con secretos en memoria vía AWS Secrets Manager.",
+            "Ejecución de smoke tests y cambio gradual de tráfico en Ingress / Balanceador EKS."
+          ],
+          why: "Elimina el tiempo de inactividad (0% downtime) y mantiene la versión Blue intacta para conmutación inversa inmediata.",
+          tools: ["Argo Rollouts", "Amazon EKS", "Kubernetes", "Kyverno", "Cosign (Sigstore)", "AWS Secrets Manager"],
+          pt: "4 min",
+          wt: "0 min"
+        },
+        {
+          id: 9,
+          phase: "Fase II · Entrega y Despliegue Continuo (CD)",
+          phaseCode: "CD",
+          type: "Operación & Rollback",
+          title: "Monitoreo, SIEM y Rollback",
+          restrictions: ["R5"],
+          handoffIn: "Tráfico en versión Green (con réplica Blue estable).",
+          handoffOut: "Operación 24/7 auditada o rollback automático a Blue (< 3 min).",
+          role: "SRE / SecOps + Automatizado (SIEM / Runtime)",
+          activities: [
+            "Telemetría en vivo con Prometheus y Grafana: latencia, errores HTTP 5xx y salud del flujo de pagos SPEI.",
+            "Detección de intrusiones en runtime con Falco y bitácora centralizada e inmutable con AWS CloudTrail y SIEM.",
+            "Disparo automático de reversión (Argo Rollouts) a Blue ante error 5xx, fallo de integridad o alerta Falco."
+          ],
+          why: "Garantiza resiliencia operativa continua 24/7 y cumple el MTTR menor a 3 minutos sin intervención humana.",
+          tools: ["Prometheus", "Grafana", "Falco", "AWS CloudTrail", "SIEM", "Argo Rollouts"],
+          pt: "20 - 30 min",
+          wt: "0 min"
+        }
+      ];
+
+      /* ======================================================================
+         2. DATOS DE LAS 34 HERRAMIENTAS (SIN OMITIR NINGUNA)
+         ====================================================================== */
+      const DOMAIN_NAMES = {
+        1: "1. Control de Código y Orquestación CI/CD",
+        2: "2. Seguridad Shift-Left (Secretos, SAST e IaC)",
+        3: "3. Privacidad LFPDPPP (DLP/Anti-PII) y Pruebas",
+        4: "4. Cadena de Suministro y Contenedores",
+        5: "5. GitOps, Cloud y Gestión de Secretos",
+        6: "6. Seguridad Dinámica y Verificación E2E",
+        7: "7. Cumplimiento Regulatorio (CNBV / INAI)",
+        8: "8. Despliegue Resiliente, Telemetría y Runtime"
+      };
+
+      const TOOLS = [
+        { id: 1, name: "Git", category: "Control de Versiones Distribuido (SCM)", domains: [1], stages: [1, 2], restrictions: ["R1"], what: "Sistema de control de versiones que registra el historial de cambios del código fuente y permite trabajar en ramas aisladas.", usage: "Administra ramas feature protegidas con revisión por pares obligatoria y control dual desde el origen; su historial de commits es auditado para detectar credenciales filtradas." },
+        { id: 2, name: "GitLab CI (Pipelines & Gate RBAC)", category: "Orquestación CI/CD y Gobernanza RBAC", domains: [1, 7], stages: [1, 2, 4, 7], restrictions: ["R1", "R5"], what: "Plataforma de automatización que ejecuta pipelines de integración/entrega continua y controla permisos por rol.", usage: "Dispara el pipeline en cada Merge Request (feedback < 10 min), ejecuta los gates bloqueantes de seguridad en CI y aplica en Etapa 7 un Gate manual con RBAC y segregación de funciones (SecOps/Cumplimiento)." },
+        { id: 3, name: "Pre-commit", category: "Automatización de Hooks Locales (Shift-Left)", domains: [2], stages: [1], restrictions: ["R1"], what: "Framework que ejecuta scripts de verificación automáticamente en la máquina del desarrollador antes de confirmar un commit.", usage: "Ejecuta hooks locales en la estación de trabajo para bloquear API Keys, contraseñas o secretos antes del push hacia el repositorio remoto." },
+        { id: 4, name: "Gitleaks", category: "Detección de Secretos (Secret Scanning)", domains: [2], stages: [1, 2], restrictions: ["R1"], what: "Escáner especializado en detectar contraseñas, llaves privadas y tokens hardcodeados en código e historiales Git.", usage: "Opera tanto en el hook local (pre-commit) como en el Gate de Etapa 2 escaneando el historial completo de Git y bloqueando el pipeline si detecta fugas." },
+        { id: 5, name: "SonarQube", category: "Análisis Estático de Código (SAST) y Calidad", domains: [2], stages: [2], restrictions: ["R1"], what: "Herramienta SAST que inspecciona el código fuente sin ejecutarlo para hallar vulnerabilidades, bugs y deuda técnica.", usage: "Realiza análisis SAST multi-lenguaje (Java/Spring Boot, Python y React Native) para detectar SQL Injection (SQLi), XSS y cifrado débil en minutos antes de crear contenedores." },
+        { id: 6, name: "Checkov", category: "Seguridad de Infraestructura como Código (IaC)", domains: [2], stages: [2], restrictions: ["R1"], what: "Escáner estático de seguridad que evalúa plantillas de infraestructura en busca de malas configuraciones cloud.", usage: "Audita estáticamente los manifiestos de Terraform y Kubernetes antes de desplegar, detectando permisos excesivos, exposición de red o falta de cifrado (costo 10x menor)." },
+        { id: 7, name: "Terraform", category: "Infraestructura como Código (IaC)", domains: [2], stages: [2], restrictions: ["R1"], what: "Herramienta declarativa para aprovisionar y versionar infraestructura en la nube mediante archivos de código.", usage: "Define declarativamente VPCs aisladas, clústeres, almacenamiento y recursos AWS cuyos manifiestos son auditados por Checkov en el Gate de Etapa 2." },
+        { id: 8, name: "Kubernetes", category: "Orquestación de Contenedores", domains: [5], stages: [2, 5, 8], restrictions: ["R1", "R4", "R5"], what: "Plataforma de orquestación que automatiza el despliegue, escalado y operación de aplicaciones en contenedores.", usage: "Proporciona los manifiestos declarativos auditados en Etapa 2 y la base de ejecución de microservicios en Staging y Producción (administrada vía Amazon EKS)." },
+        { id: 9, name: "Microsoft Presidio", category: "Prevención de Fuga de Datos (DLP) / Anti-PII", domains: [3], stages: [3], restrictions: ["R2"], what: "SDK de reconocimiento y anonimización de datos personales sensibles (PII) mediante reglas, regex y NLP.", usage: "Actúa como Gate DLP automatizado analizando fixtures y datos de prueba para detectar PII mexicano y financiero (CURP, RFC, INE, CLABE y tarjetas con Luhn), cumpliendo la LFPDPPP." },
+        { id: 10, name: "Bloom Filter HMAC-SHA256", category: "Cruce Ciego Criptográfico Anti-PII", domains: [3], stages: [3], restrictions: ["R2"], what: "Estructura probabilística combinada con hash criptográfico con clave para verificar pertenencia sin exponer datos originales.", usage: "Verifica mediante cruce ciego (blind matching) si un dato de prueba coincide con registros reales de producción sin exponerlos; si hay coincidencia, bloquea el flujo y notifica al DPO." },
+        { id: 11, name: "Canary Tokens", category: "Detección Temprana / Trampas de Fuga", domains: [3], stages: [3], restrictions: ["R2"], what: "Registros o credenciales señuelo sembrados que disparan una alerta inmediata si alguien los copia o consulta.", usage: "Se combinan con el Bloom Filter HMAC-SHA256 frente a producción para detectar instantáneamente si un volcado real aparece en entornos de CI/pruebas." },
+        { id: 12, name: "Faker", category: "Generación de Datos Sintéticos", domains: [3], stages: [3], restrictions: ["R2"], what: "Librería programática que genera datos ficticios realistas (nombres, direcciones, montos, identificadores).", usage: "Genera datos 100% sintéticos y disociados para alimentar los fixtures de pruebas en CI, garantizando 0% de PII real conforme a la LFPDPPP." },
+        { id: 13, name: "Testcontainers", category: "Entornos de Pruebas Efímeros en Contenedores", domains: [3], stages: [3], restrictions: ["R2"], what: "Librería que levanta instancias temporales de bases de datos y servicios en Docker durante la ejecución de pruebas.", usage: "Crea bases de datos efímeras y dependencias aisladas durante las pruebas en CI, eliminando la necesidad de bases compartidas o copias de producción." },
+        { id: 14, name: "JUnit", category: "Framework de Pruebas Unitarias (Backend Java)", domains: [3], stages: [3], restrictions: ["R2"], what: "Estándar de pruebas automatizadas unitarias y de integración para el ecosistema Java.", usage: "Ejecuta las pruebas unitarias del backend Java (Spring Boot) contra bases de datos efímeras de Testcontainers usando únicamente datos sintéticos de Faker." },
+        { id: 15, name: "Jest", category: "Framework de Pruebas Unitarias (JS / React Native)", domains: [3], stages: [3], restrictions: ["R2"], what: "Framework de testing para JavaScript y TypeScript enfocado en simplicidad y ejecución rápida.", usage: "Ejecuta las pruebas unitarias de los módulos móviles en React Native con datos sintéticos validados por el Gate Anti-PII." },
+        { id: 16, name: "Docker (Imágenes Distroless)", category: "Empaquetado e Inmutabilidad de Contenedores", domains: [4], stages: [4], restrictions: ["R1", "R4"], what: "Empaquetado de aplicaciones en imágenes mínimas que contienen solo el binario/runtime, sin shell ni utilidades del SO.", usage: "Empaqueta cada microservicio en una imagen Distroless sin shell, sin gestores de paquetes ni secretos embebidos, reduciendo drásticamente la superficie de ataque en EKS." },
+        { id: 17, name: "Trivy", category: "Análisis de Composición de Software (SCA) y CVEs", domains: [4], stages: [4], restrictions: ["R1"], what: "Escáner integral de vulnerabilidades para imágenes de contenedores, dependencias y sistemas de archivos.", usage: "Escanea la imagen Distroless y sus dependencias en busca de vulnerabilidades conocidas (CVEs altos/críticos), bloqueando la promoción si incumple la política." },
+        { id: 18, name: "Syft (SBOM)", category: "Generación de Inventario de Software (SBOM)", domains: [4], stages: [4], restrictions: ["R4"], what: "Herramienta CLI que inspecciona imágenes de contenedor y genera su lista completa de componentes (SBOM).", usage: "Genera el SBOM con el inventario exacto de paquetes y librerías de cada imagen para trazabilidad de cadena de suministro y auditorías CNBV." },
+        { id: 19, name: "Cosign (Sigstore)", category: "Firma Criptográfica de Artefactos (Supply Chain)", domains: [4], stages: [4, 8], restrictions: ["R4", "R5"], what: "Herramienta del proyecto Sigstore para firmar y verificar criptográficamente contenedores y artefactos.", usage: "Firma criptográficamente la imagen por su digest SHA-256 antes de guardarla en AWS ECR, habilitando la verificación de admisión Zero-Trust en Etapa 8." },
+        { id: 20, name: "Amazon ECR (AWS ECR)", category: "Registro Inmutable de Contenedores", domains: [4], stages: [4], restrictions: ["R1", "R4"], what: "Registro administrado de imágenes Docker en AWS con soporte de inmutabilidad de etiquetas y control IAM.", usage: "Almacena de forma centralizada e inmutable las imágenes Distroless escaneadas junto con su SBOM, digest SHA-256 y firma Cosign como punto de promoción a CD." },
+        { id: 21, name: "Argo CD", category: "Entrega Continua Declarativa (GitOps)", domains: [5], stages: [5], restrictions: ["R2", "R4"], what: "Controlador GitOps para Kubernetes que sincroniza continuamente el estado real del clúster con el repositorio Git.", usage: "Sincroniza declarativamente los manifiestos hacia el clúster aislado de Staging en Amazon EKS, garantizando consistencia 100% replicable respecto a producción." },
+        { id: 22, name: "Amazon EKS", category: "Plataforma Kubernetes Administrada en AWS", domains: [5], stages: [5, 8], restrictions: ["R2", "R4", "R5"], what: "Servicio administrado de AWS para ejecutar clústeres Kubernetes altamente disponibles y seguros.", usage: "Aloja los clústeres aislados (Zero-Trust VPC) de Staging (Etapa 5) y Producción Blue/Green (Etapa 8), incluyendo el Ingress/Balanceador donde se conmuta el tráfico." },
+        { id: 23, name: "AWS Secrets Manager", category: "Gestión Centralizada de Secretos en Runtime", domains: [5], stages: [2, 4, 5, 8], restrictions: ["R4"], what: "Servicio seguro para almacenar, rotar y recuperar credenciales, API keys y secretos de bases de datos.", usage: "Gestor único unificado (Staging/Prod) que inyecta credenciales en tiempo de ejecución directamente en memoria, eliminando contraseñas en texto plano en Git, YAML o Docker." },
+        { id: 24, name: "WireMock", category: "Virtualización y Mocking de APIs Externas", domains: [5], stages: [5], restrictions: ["R2"], what: "Simulador de servicios HTTP/REST que devuelve respuestas controladas imitando APIs de terceros.", usage: "Virtualiza pasarelas e integraciones críticas mexicanas (SPEI, SAT, Buró de Crédito y KYC) con datos disociados para replicar producción sin tocar servicios bancarios reales." },
+        { id: 25, name: "OWASP ZAP", category: "Pruebas Dinámicas de Seguridad (DAST)", domains: [6], stages: [6], restrictions: ["R3"], what: "Escáner DAST de código abierto que simula ataques reales contra aplicaciones web y APIs en ejecución.", usage: "Ejecuta ataques dinámicos automatizados sobre las APIs vivas en Staging aislado (OWASP API Top 10: BOLA/IDOR, JWT, CORS, rate limit y TLS 1.3). Si falla, vuelve a Etapa 1." },
+        { id: 26, name: "Playwright", category: "Pruebas End-to-End (E2E) y Verificación de Flujos", domains: [6], stages: [6], restrictions: ["R3"], what: "Framework moderno de automatización de pruebas funcionales completas de extremo a extremo.", usage: "Ejecuta flujos completos de usuario sobre Staging aislado verificando el comportamiento funcional y comprobando cero fuga de saldos o PII en logs." },
+        { id: 27, name: "AWS S3 Object Lock (WORM)", category: "Almacenamiento Inmutable de Evidencia Regulatoria", domains: [7], stages: [7], restrictions: ["R5"], what: "Característica de Amazon S3 que impide sobrescribir o borrar objetos durante un periodo de retención (Write Once, Read Many).", usage: "Resguarda bajo política WORM el paquete automático de evidencias (reportes SAST, DLP, SCA, SBOM y DAST) sin posibilidad de alteración para auditorías CNBV/INAI." },
+        { id: 28, name: "Argo Rollouts", category: "Orquestación de Despliegues Progresivos (Blue/Green)", domains: [8], stages: [8, 9], restrictions: ["R5"], what: "Controlador de Kubernetes para estrategias avanzadas de despliegue como Blue/Green y Canary con análisis automatizado.", usage: "Gestiona el despliegue paralelo Green junto a Blue (0% caída), corre smoke tests, conmuta tráfico en EKS y ejecuta rollback automático a Blue (MTTR < 3 min) ante fallos." },
+        { id: 29, name: "Kyverno", category: "Motor de Políticas y Control de Admisión Zero-Trust", domains: [8], stages: [8], restrictions: ["R4", "R5"], what: "Motor nativo de Kubernetes que valida, muta y genera políticas de seguridad como recursos YAML.", usage: "Actúa como Admission Controller en EKS bloqueando cualquier pod cuya imagen no esté firmada criptográficamente con Cosign o incumpla políticas de seguridad." },
+        { id: 30, name: "Prometheus", category: "Telemetría y Recolección de Métricas en Vivo", domains: [8], stages: [9], restrictions: ["R5"], what: "Sistema de monitoreo y base de datos de series temporales orientado a métricas de microservicios.", usage: "Recolecta en tiempo real métricas críticas en EKS: latencia, errores HTTP 5xx y salud del flujo de pagos SPEI, alimentando los disparadores de reversión automática." },
+        { id: 31, name: "Grafana", category: "Visualización de Observabilidad y Alertamiento", domains: [8], stages: [9], restrictions: ["R5"], what: "Plataforma de dashboards interactivos y alertas visuales conectada a múltiples fuentes de telemetría.", usage: "Consolida en tableros en tiempo real las métricas de Prometheus (latencia SPEI, tasas 5xx, estado Blue/Green) para monitoreo 24/7 y cumplimiento de SLOs." },
+        { id: 32, name: "Falco", category: "Seguridad en Runtime y Detección de Intrusiones", domains: [8], stages: [9], restrictions: ["R5"], what: "Sensor de seguridad cloud-native (CNCF) que inspecciona llamadas al sistema (syscalls) del kernel en tiempo real.", usage: "Monitorea el comportamiento de contenedores en ejecución en EKS para detectar intrusiones, escalamiento de privilegios o anomalías; sus alertas disparan el rollback inmediato." },
+        { id: 33, name: "AWS CloudTrail", category: "Auditoría de Actividad e Infraestructura Cloud", domains: [8], stages: [9], restrictions: ["R5"], what: "Servicio de AWS que registra el historial completo de llamadas a la API y acciones administrativas en la cuenta cloud.", usage: "Registra de manera centralizada e inmutable todas las acciones sobre EKS, ECR, S3 y Secrets Manager para trazabilidad forense ante CNBV/INAI." },
+        { id: 34, name: "SIEM", category: "Correlación Centralizada e Inmutable de Bitácoras", domains: [8], stages: [9], restrictions: ["R5"], what: "Sistema Security Information & Event Management que agrega, correlaciona y almacena logs de seguridad para análisis forense.", usage: "Centraliza e indexa de forma inmutable los eventos de seguridad de AWS CloudTrail, Falco, EKS y los servicios financieros para cumplimiento regulatorio continuo." }
+      ];
+
+      /* ======================================================================
+         3. GLOSARIO COMPLETO (55 TÉRMINOS)
+         ====================================================================== */
+      const GLOSSARY = [
+        { term: "OWASP & OWASP API Top 10", exp: "Open Worldwide Application Security Project", cat: "Seguridad (AppSec & CloudSec)", meaning: "Fundación internacional que publica los estándares y listas de los 10 riesgos más críticos en aplicaciones y APIs.", usage: "En Etapa 6, OWASP ZAP prueba las APIs vivas en Staging contra el OWASP API Top 10 (especialmente BOLA/IDOR, autenticación y rate limit)." },
+        { term: "MTTR", exp: "Mean Time To Recovery / Repair", cat: "Métricas VSM & Operación", meaning: "Tiempo promedio que tarda un sistema en recuperarse y volver a operar normalmente tras un incidente o fallo.", usage: "Nuestro KPI exige MTTR < 3 minutos: si Prometheus o Falco detectan un fallo en Etapa 9, Argo Rollouts regresa el tráfico a Blue automáticamente." },
+        { term: "CI / CD", exp: "Continuous Integration / Continuous Delivery & Deployment", cat: "DevOps & CI/CD", meaning: "Práctica de integrar código frecuentemente con validaciones automatizadas (CI) y entregarlo/desplegarlo de forma repetible y segura (CD).", usage: "El diagrama se divide en Fase I CI (Etapas 1–4, < 10 min) y Fase II CD (Etapas 5–9, Staging, CNBV y Producción Blue/Green)." },
+        { term: "DevOps & DevSecOps", exp: "Development + Security + Operations", cat: "DevOps & CI/CD", meaning: "Cultura e ingeniería que une desarrollo, operaciones y seguridad desde el inicio del ciclo de vida sin silos.", usage: "Integra controles de seguridad, privacidad (LFPDPPP) y auditoría (CNBV) como compuertas automatizadas dentro del pipeline." },
+        { term: "Shift-Left", exp: "Desplazar hacia la izquierda", cat: "DevOps & CI/CD", meaning: "Mover pruebas de seguridad, calidad y privacidad a las etapas más tempranas del desarrollo.", usage: "Pre-commit, Gitleaks, SonarQube y Checkov en Etapas 1–2 corrigen fallos con un costo 10x menor antes de construir contenedores." },
+        { term: "Zero-Trust", exp: "Confianza Cero", cat: "Seguridad (AppSec & CloudSec)", meaning: "Modelo de seguridad bajo el principio 'nunca confiar, siempre verificar', sin asumir confianza por estar dentro de la red.", usage: "VPCs aisladas en EKS, secretos inyectados solo en memoria (AWS Secrets Manager) y admisión estricta de imágenes firmadas con Cosign vía Kyverno." },
+        { term: "SAST", exp: "Static Application Security Testing", cat: "Seguridad (AppSec & CloudSec)", meaning: "Análisis estático de caja blanca que revisa el código fuente sin ejecutarlo para hallar vulnerabilidades.", usage: "SonarQube en Etapa 2 escanea Java, Python y React Native buscando SQLi, XSS y cifrado débil." },
+        { term: "DAST", exp: "Dynamic Application Security Testing", cat: "Seguridad (AppSec & CloudSec)", meaning: "Pruebas dinámicas de caja negra que atacan una aplicación o API en ejecución para encontrar fallos reales.", usage: "OWASP ZAP en Etapa 6 ataca las APIs vivas únicamente en Staging aislado (Restricción R3)." },
+        { term: "SCA", exp: "Software Composition Analysis", cat: "Seguridad (AppSec & CloudSec)", meaning: "Análisis de librerías, paquetes y dependencias de terceros para detectar vulnerabilidades conocidas (CVEs).", usage: "Trivy en Etapa 4 escanea la imagen Docker Distroless y bloquea la promoción si hay CVEs altos o críticos." },
+        { term: "IaC", exp: "Infrastructure as Code", cat: "DevOps & CI/CD", meaning: "Definición y gestión de redes, servidores y clústeres mediante archivos declarativos versionados en Git.", usage: "Manifiestos Terraform y Kubernetes auditados estáticamente por Checkov en Etapa 2 antes de aprovisionar." },
+        { term: "SBOM", exp: "Software Bill of Materials", cat: "Criptografía & Contenedores", meaning: "Lista formal de ingredientes/componentes que detalla todas las librerías y versiones dentro de un artefacto.", usage: "Syft genera el SBOM en Etapa 4 y se almacena junto con la imagen en AWS ECR y en el paquete WORM para auditorías CNBV." },
+        { term: "CVE", exp: "Common Vulnerabilities and Exposures", cat: "Seguridad (AppSec & CloudSec)", meaning: "Catálogo público estandarizado que asigna un identificador único a cada vulnerabilidad conocida de software.", usage: "Trivy bloquea en Etapa 4 cualquier contenedor que contenga CVEs de severidad alta o crítica (Restricción R1)." },
+        { term: "DLP", exp: "Data Loss Prevention", cat: "Seguridad (AppSec & CloudSec)", meaning: "Controles y herramientas diseñados para detectar y bloquear la salida o uso no autorizado de información sensible.", usage: "Microsoft Presidio actúa como Gate DLP en Etapa 3 escaneando fixtures en busca de CURP, RFC, INE, CLABE y tarjetas." },
+        { term: "PII", exp: "Personally Identifiable Information", cat: "Regulación MX & Fintech", meaning: "Información Personal Identificable capaz de identificar directa o indirectamente a una persona física.", usage: "Prohibido usar PII real en CI/Staging (Restricción R2, 0% datos reales) conforme a la LFPDPPP." },
+        { term: "WORM", exp: "Write Once, Read Many", cat: "Regulación MX & Fintech", meaning: "Modelo de almacenamiento donde los datos escritos no pueden modificarse ni eliminarse durante su retención.", usage: "AWS S3 Object Lock en Etapa 7 sella los reportes SAST, DLP, SCA, SBOM y DAST como evidencia inalterable para CNBV/INAI." },
+        { term: "RBAC", exp: "Role-Based Access Control", cat: "Seguridad (AppSec & CloudSec)", meaning: "Control de acceso basado en roles que otorga permisos mínimos según la función del usuario.", usage: "En Etapa 7, GitLab CI exige aprobación manual RBAC exclusiva de SecOps/Cumplimiento (no del desarrollador)." },
+        { term: "SIEM", exp: "Security Information and Event Management", cat: "Seguridad (AppSec & CloudSec)", meaning: "Plataforma que centraliza, correlaciona y retiene eventos y bitácoras de seguridad en tiempo real.", usage: "En Etapa 9 concentra de forma inmutable los eventos de AWS CloudTrail, Falco y EKS para análisis forense y auditoría." },
+        { term: "GitOps", exp: "Git + Operations", cat: "DevOps & CI/CD", meaning: "Modelo operativo donde Git es la única fuente de verdad declarativa y un agente sincroniza el estado en el clúster.", usage: "Argo CD en Etapa 5 sincroniza automáticamente el entorno aislado de Staging en Amazon EKS desde Git." },
+        { term: "SCM", exp: "Source Code Management", cat: "DevOps & CI/CD", meaning: "Sistema de gestión y versionado del código fuente y su historial de cambios.", usage: "Git gestiona las ramas protegidas y el control dual desde la Etapa 1." },
+        { term: "MR & Control Dual", exp: "Merge Request / Revisión por pares", cat: "DevOps & CI/CD", meaning: "Solicitud formal para integrar código a una rama protegida que requiere aprobación de al menos otro ingeniero.", usage: "En Etapa 1 cada cambio nace en un MR con revisión por pares, disparando GitLab CI automáticamente." },
+        { term: "E2E", exp: "End-to-End Testing", cat: "DevOps & CI/CD", meaning: "Pruebas que validan un flujo completo de negocio de principio a fin simulando al usuario real.", usage: "Playwright en Etapa 6 valida flujos completos en Staging y verifica cero fuga de saldos o PII en logs." },
+        { term: "Blue/Green Deployment", exp: "Despliegue Azul / Verde", cat: "DevOps & CI/CD", meaning: "Estrategia que mantiene dos entornos idénticos (Blue activo y Green nuevo) para conmutar tráfico sin caídas.", usage: "Argo Rollouts en Etapa 8 despliega Green en paralelo a Blue (0% downtime) y conserva Blue lista para rollback inmediato." },
+        { term: "Smoke Tests", exp: "Pruebas de Humo", cat: "DevOps & CI/CD", meaning: "Verificaciones rápidas y esenciales sobre una versión recién desplegada para confirmar que arranca y responde bien.", usage: "Se ejecutan sobre la réplica Green en Etapa 8 antes de redirigir el tráfico productivo en el Ingress/Balanceador EKS." },
+        { term: "Rollback", exp: "Reversión", cat: "DevOps & CI/CD", meaning: "Acción de regresar el sistema a la última versión estable conocida ante un fallo en producción.", usage: "Argo Rollouts revierte tráfico de Green a Blue en < 3 min ante HTTP 5xx, fallo de integridad o alerta Falco." },
+        { term: "Distroless", exp: "Imágenes sin distribución Linux completa", cat: "Criptografía & Contenedores", meaning: "Contenedores mínimos que solo incluyen la aplicación y su runtime, omitiendo bash, curl o gestores de paquetes.", usage: "Etapa 4 empaqueta microservicios en Docker Distroless para minimizar la superficie de ataque en Amazon EKS." },
+        { term: "Digest SHA-256", exp: "Huella criptográfica SHA-256", cat: "Criptografía & Contenedores", meaning: "Identificador único e inmutable calculado criptográficamente a partir del contenido exacto de una imagen.", usage: "Cosign firma la imagen por su digest SHA-256 en Etapa 4, evitando que una etiqueta mutable (:latest) sea suplantada." },
+        { term: "Bloom Filter + HMAC-SHA256", exp: "Cruce Ciego / Blind Matching", cat: "Criptografía & Contenedores", meaning: "Filtro probabilístico sobre hashes con clave secreta que permite comprobar coincidencias sin revelar el dato real.", usage: "Etapa 3 compara datos de prueba contra un índice ciego de producción para detectar PII real sin exponer la base productiva." },
+        { term: "Canary Tokens", exp: "Tokens Señuelo / Trampa", cat: "Seguridad (AppSec & CloudSec)", meaning: "Datos ficticios sembrados estratégicamente que delatan un acceso o copia no autorizada si aparecen fuera de lugar.", usage: "Complementan al Bloom Filter en Etapa 3 para disparar alerta inmediata al DPO si se filtra un volcado de producción." },
+        { term: "Algoritmo de Luhn", exp: "Fórmula de módulo 10", cat: "Criptografía & Contenedores", meaning: "Algoritmo matemático de dígito verificador usado para validar la estructura de números de tarjetas bancarias.", usage: "Microsoft Presidio lo usa en Etapa 3 para detectar posibles números reales de tarjetas de débito/crédito en fixtures." },
+        { term: "BOLA / IDOR", exp: "Broken Object Level Authorization / Insecure Direct Object Reference", cat: "Seguridad (AppSec & CloudSec)", meaning: "Vulnerabilidad #1 de OWASP API donde un usuario accede a objetos (cuentas/saldos) de otro cambiando un ID en la petición.", usage: "OWASP ZAP ataca las APIs en Etapa 6 específicamente para detectar BOLA/IDOR antes de llegar a producción." },
+        { term: "SQLi & XSS", exp: "SQL Injection & Cross-Site Scripting", cat: "Seguridad (AppSec & CloudSec)", meaning: "Inyección de comandos SQL maliciosos en consultas (SQLi) o inyección de scripts en interfaces de usuario (XSS).", usage: "Detectados tempranamente por SonarQube (SAST) en la Etapa 2 antes de empaquetar contenedores." },
+        { term: "JWT", exp: "JSON Web Token", cat: "Criptografía & Contenedores", meaning: "Estándar compacto y firmado digitalmente para transmitir identidad y permisos entre cliente y API.", usage: "OWASP ZAP valida en Etapa 6 que la firma, expiración y alcance de los JWT no puedan ser evadidos." },
+        { term: "CORS", exp: "Cross-Origin Resource Sharing", cat: "Seguridad (AppSec & CloudSec)", meaning: "Mecanismo de cabeceras HTTP que controla qué dominios externos tienen permiso para consumir una API.", usage: "Validado en Etapa 6 para evitar configuraciones permisivas (*) que expongan endpoints financieros." },
+        { term: "Rate Limit", exp: "Límite de Tasa de Peticiones", cat: "Seguridad (AppSec & CloudSec)", meaning: "Restricción del número de solicitudes permitidas por usuario/IP en un periodo para frenar fuerza bruta o DDoS.", usage: "Verificado dinámicamente en Etapa 6 sobre las APIs de Staging para proteger cuentas y pagos SPEI." },
+        { term: "TLS 1.3", exp: "Transport Layer Security v1.3", cat: "Criptografía & Contenedores", meaning: "Versión más moderna y segura del protocolo de cifrado en tránsito sobre redes (HTTPS).", usage: "Exigido en todas las APIs REST de la Fintech y verificado por OWASP ZAP en Etapa 6." },
+        { term: "HTTP 5xx", exp: "Códigos de Error del Servidor (500–599)", cat: "Métricas VSM & Operación", meaning: "Respuestas HTTP que indican un fallo interno del servidor o indisponibilidad del servicio.", usage: "Prometheus monitorea tasas 5xx en Etapa 9; un pico dispara automáticamente el rollback a Blue." },
+        { term: "API REST", exp: "Representational State Transfer API", cat: "DevOps & CI/CD", meaning: "Interfaz web basada en HTTP/JSON para comunicar aplicaciones móviles, web y microservicios.", usage: "La app React Native consume APIs REST protegidas con JWT y TLS 1.3 sobre microservicios en EKS." },
+        { term: "VPC", exp: "Virtual Private Cloud", cat: "Seguridad (AppSec & CloudSec)", meaning: "Red virtual lógicamente aislada dentro de la nube pública con control estricto de subredes y firewalls.", usage: "Staging y Producción corren en VPCs aisladas Zero-Trust en AWS para impedir comunicación cruzada." },
+        { term: "Ingress / Balanceador", exp: "Controlador de Entrada y Load Balancer", cat: "DevOps & CI/CD", meaning: "Componente de red en Kubernetes/AWS que recibe tráfico externo y lo enruta hacia los servicios internos.", usage: "Argo Rollouts ajusta las reglas del Ingress/Balanceador EKS en Etapa 8 y 9 para mover tráfico entre Blue y Green." },
+        { term: "Admission Controller", exp: "Controlador de Admisión", cat: "Seguridad (AppSec & CloudSec)", meaning: "Interceptor de la API de Kubernetes que aprueba o rechaza la creación de pods antes de ejecutarse.", usage: "Kyverno actúa como Admission Controller en Etapa 8 rechazando cualquier imagen sin firma válida de Cosign." },
+        { term: "Runtime Security", exp: "Seguridad en Tiempo de Ejecución", cat: "Seguridad (AppSec & CloudSec)", meaning: "Vigilancia continua del comportamiento real de contenedores y procesos mientras están corriendo.", usage: "Falco en Etapa 9 detecta llamadas anómalas al sistema o escalamiento de privilegios y dispara el rollback." },
+        { term: "SRE / SecOps / QA", exp: "Site Reliability Engineering / Security Operations / Quality Assurance", cat: "DevOps & CI/CD", meaning: "Equipos responsables de confiabilidad 24/7 (SRE), operaciones de seguridad (SecOps) y calidad funcional (QA).", usage: "QA/DAST validan Etapa 6, SecOps aprueba el Gate CNBV (Etapa 7) y SRE/SecOps operan Etapa 9." },
+        { term: "SLO", exp: "Service Level Objective", cat: "Métricas VSM & Operación", meaning: "Objetivo numérico medible de confiabilidad o rendimiento de un servicio (ej. latencia o disponibilidad).", usage: "Grafana monitorea en Etapa 9 el cumplimiento de SLOs de latencia SPEI y disponibilidad 24/7." },
+        { term: "VSM, LT, PT, WT y Eficiencia", exp: "Value Stream Map · Lead Time · Process Time · Wait Time", cat: "Métricas VSM & Operación", meaning: "Mapa de flujo de valor: LT es el tiempo total de punta a punta, PT es el tiempo que agrega valor, WT es la espera y Eficiencia = PT / LT.", usage: "Nuestro VSM logra LT promedio de 8.80 hrs (6.05–11.55 h), PT de 4.25 hrs y una Eficiencia del Flujo de 48.30%." },
+        { term: "Gate & Handoff", exp: "Compuerta de Control y Entrega entre Etapas", cat: "DevOps & CI/CD", meaning: "Un Gate bloquea el avance si no se cumple un criterio; un Handoff es el artefacto o estado entregado a la siguiente etapa.", usage: "El flujo incluye Gates automáticos (Etapas 2, 3, 6) y un Gate manual CNBV (Etapa 7)." },
+        { term: "Segregación de Funciones (SoD)", exp: "Segregation of Duties", cat: "Regulación MX & Fintech", meaning: "Principio de control interno que impide que una misma persona desarrolle, apruebe y despliegue a producción.", usage: "Exigido por la CNBV: quien hace el commit en Etapa 1 no puede aprobar el Gate manual RBAC de Etapa 7." },
+        { term: "LFPDPPP (Art. 3 y 19)", exp: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares", cat: "Regulación MX & Fintech", meaning: "Ley mexicana que exige medidas de seguridad administrativas/técnicas (Art. 19) y disociación irreversible (Art. 3) para proteger datos personales.", usage: "Cumplida automáticamente en Etapa 3 (0% PII real con Faker y Presidio) y Etapa 5 (datos disociados)." },
+        { term: "CNBV & INAI", exp: "Comisión Nacional Bancaria y de Valores / Instituto Nacional de Transparencia", cat: "Regulación MX & Fintech", meaning: "Autoridades mexicanas que supervisan a las Fintech (CNBV) y la protección de datos personales (INAI).", usage: "Sus auditorías se satisfacen con evidencia inmutable WORM (Etapa 7), RBAC y bitácora CloudTrail/SIEM (Etapa 9)." },
+        { term: "IFPE (Ley Fintech)", exp: "Institución de Fondos de Pago Electrónico", cat: "Regulación MX & Fintech", meaning: "Figura regulada por la Ley Fintech mexicana autorizada para emitir cuentas digitales, saldos y transferencias.", usage: "Es el tipo de empresa del caso de estudio, sujeta a alta disponibilidad 24/7 y estricta regulación." },
+        { term: "DPO", exp: "Data Protection Officer (Oficial de Privacidad)", cat: "Regulación MX & Fintech", meaning: "Responsable independiente de supervisar el cumplimiento de protección de datos personales en la organización.", usage: "Recibe notificación automática en Etapa 3 si el Gate Anti-PII detecta coincidencia con datos reales de producción." },
+        { term: "SPEI, SAT, Buró y KYC", exp: "Ecosistema Financiero y Regulatorio Mexicano", cat: "Regulación MX & Fintech", meaning: "SPEI (pagos interbancarios Banxico), SAT (autoridad fiscal), Buró de Crédito (historial) y KYC (Know Your Customer / validación de identidad).", usage: "Virtualizados al 100% con WireMock en Staging (Etapa 5); en Producción (Etapa 9) Prometheus vigila la latencia de SPEI." },
+        { term: "CURP, RFC, INE y CLABE", exp: "Identificadores Personales y Bancarios en México", cat: "Regulación MX & Fintech", meaning: "Clave Única de Registro de Población, Registro Federal de Contribuyentes, credencial oficial y Clave Bancaria Estandarizada (18 dígitos).", usage: "Patrones críticos detectados y bloqueados por Microsoft Presidio en el Gate DLP de la Etapa 3." },
+        { term: "NIST SSDF (SP 800-218)", exp: "Secure Software Development Framework", cat: "Seguridad (AppSec & CloudSec)", meaning: "Marco de referencia del NIST con prácticas estándar para desarrollar software seguro a lo largo de todo el SDLC.", usage: "Respalda normativamente nuestra arquitectura Shift-Left, SBOM, firma Cosign y verificación continua." },
+        { term: "EKS, ECR y S3", exp: "Elastic Kubernetes Service · Elastic Container Registry · Simple Storage Service", cat: "DevOps & CI/CD", meaning: "Servicios administrados de AWS para clústeres Kubernetes (EKS), registro de contenedores (ECR) y almacenamiento de objetos (S3).", usage: "Forman la columna vertebral cloud del flujo: ECR (Etapa 4), EKS (Etapas 5 y 8) y S3 Object Lock (Etapa 7)." },
+        { term: "YAML, Fixtures y Mocking", exp: "Manifiestos, Datos de Prueba y Simulación", cat: "DevOps & CI/CD", meaning: "YAML define configuraciones declarativas; Fixtures son conjuntos de datos de prueba; Mocking simula dependencias externas.", usage: "Cero secretos en YAML (AWS Secrets Manager), fixtures 100% sintéticos con Faker y mocking de SPEI/SAT con WireMock." }
+      ];
+
+      /* ======================================================================
+         4. 10 PREGUNTAS DIFÍCILES DE JURADO
+         ====================================================================== */
+      const QA_DATA = [
+        { q: "1. ¿Por qué usar Bloom Filter HMAC-SHA256 si ya tenemos Microsoft Presidio y Faker?", a: "Presidio detecta formatos conocidos (como regex de CURP o Luhn), pero podría no detectar un nombre o dato real sin formato estándar si alguien copia un volcado de producción. El Bloom Filter con HMAC-SHA256 realiza un cruce ciego (blind matching) contra hashes de producción sin exponer la base productiva; si coincide, bloquea el pipeline y alerta al DPO." },
+        { q: "2. ¿Por qué no ejecutar OWASP ZAP (DAST) en Producción o durante CI?", a: "En CI aún no existe la aplicación viva desplegada con su red y balanceadores (para eso está SAST en Etapa 2). Y nunca se ejecuta en Producción (Restricción R3) porque ZAP lanza ataques activos que podrían degradar pagos SPEI 24/7 o corromper cuentas reales. Por eso corre únicamente en Staging aislado con mocks WireMock." },
+        { q: "3. ¿Qué diferencia real hay entre SAST, SCA y DAST en este diagrama?", a: "SAST (SonarQube, Etapa 2) revisa nuestro código fuente propio sin ejecutarlo (SQLi, XSS). SCA (Trivy, Etapa 4) revisa librerías de terceros y capas del contenedor buscando CVEs conocidos. DAST (OWASP ZAP, Etapa 6) ataca las APIs ya vivas en Staging para hallar fallos de autorización como BOLA/IDOR, JWT o CORS." },
+        { q: "4. ¿Cómo garantizan que nadie suba una imagen sin escanear directamente a Amazon EKS?", a: "Con dos controles complementarios: en Etapa 4 Cosign firma criptográficamente la imagen por su digest SHA-256 solo tras pasar Trivy y Syft; en Etapa 8 Kyverno actúa como Admission Controller Zero-Trust en EKS y rechaza automáticamente cualquier pod cuya imagen no tenga una firma válida." },
+        { q: "5. ¿Por qué hay un Gate manual en Etapa 7 si DevOps busca automatizar todo?", a: "Porque la regulación financiera mexicana (CNBV) exige segregación de funciones (control dual) antes de liberar a producción. Automatizamos al 100% la recolección de evidencias y su sellado inmutable en AWS S3 Object Lock (WORM), dejando únicamente la firma humana RBAC de SecOps/Cumplimiento para aprobar el pase." },
+        { q: "6. ¿Por qué elegir imágenes Docker Distroless en lugar de Alpine o Ubuntu?", a: "Las imágenes Distroless no contienen shell (/bin/sh), curl ni gestores de paquetes. Si un atacante lograra explotar una vulnerabilidad en el microservicio, no tendría herramientas del sistema operativo para escalar privilegios o moverse lateralmente, además de reducir drásticamente los CVEs reportados por Trivy." },
+        { q: "7. ¿Cómo logran exactamente un MTTR menor a 3 minutos y 0% downtime?", a: "Con despliegue Blue/Green mediante Argo Rollouts en Etapa 8: la versión nueva (Green) se levanta en paralelo sin apagar la estable (Blue). Si en Etapa 9 Prometheus detecta errores HTTP 5xx o Falco alerta una intrusión, Argo Rollouts conmuta el Ingress/Balanceador EKS de vuelta a Blue en segundos, sin reconstruir ni redesplegar nada." },
+        { q: "8. ¿Por qué el Wait Time (WT) de la Etapa 7 es de 2 a 4 horas y cómo afecta la eficiencia del VSM?", a: "Porque es el único Gate manual (firma RBAC de SecOps/Cumplimiento para CNBV). Aun con esa espera regulatoria y la revisión por pares en Etapa 1 (1–2 hrs), el pipeline automatizado mantiene un Lead Time promedio de 8.80 hrs y una Eficiencia del Flujo de 48.30%, muy superior a procesos tradicionales bancarios." },
+        { q: "9. ¿Dónde viven las contraseñas de bases de datos y API Keys si están prohibidas en Git, YAML y Docker?", a: "En AWS Secrets Manager (Restricción R4), un gestor único unificado para Staging y Producción. Las credenciales se inyectan directamente en la memoria del contenedor en tiempo de ejecución (runtime), evitando texto plano en repositorios o imágenes." },
+        { q: "10. ¿Qué pasa si falla una prueba en Etapa 6 (DAST)? ¿Se hace rollback o se regresa a Etapa 1?", a: "No se hace rollback porque todavía estamos en Staging aislado (Producción no ha sido tocada). Se activa la flecha punteada roja: el release completo se rechaza y retorna a la Etapa 1 para corregir el fallo desde el código fuente y volver a pasar todos los gates." }
+      ];
+
+      /* ======================================================================
+         5. QUIZ RÁPIDO DE AUTOEVALUACIÓN
+         ====================================================================== */
+      const QUIZ_DATA = [
+        { q: "¿Qué herramienta realiza el análisis estático (SAST) multi-lenguaje en la Etapa 2?", opts: ["Trivy", "SonarQube", "OWASP ZAP", "Checkov"], ans: 1, exp: "SonarQube ejecuta SAST en Etapa 2 sobre Java, Python y React Native para detectar SQLi, XSS y cifrado débil." },
+        { q: "¿Qué significa la sigla WORM aplicada en AWS S3 Object Lock (Etapa 7)?", opts: ["Web Object Recovery Mode", "Write Once, Read Many", "Workflow Operational Risk Matrix", "Wide Open Resource Manager"], ans: 1, exp: "WORM (Write Once, Read Many) garantiza que las evidencias para CNBV/INAI no puedan modificarse ni borrarse." },
+        { q: "¿Qué herramienta bloquea en Etapa 8 cualquier pod cuya imagen no esté firmada con Cosign?", opts: ["Argo CD", "Falco", "Kyverno", "Gitleaks"], ans: 2, exp: "Kyverno actúa como Admission Controller Zero-Trust en Amazon EKS verificando la firma criptográfica Cosign." },
+        { q: "¿Cuál es el objetivo principal del Bloom Filter HMAC-SHA256 en la Etapa 3?", opts: ["Cifrar el tráfico HTTPS", "Hacer cruce ciego contra producción sin exponer PII real", "Generar el inventario SBOM", "Simular pagos SPEI"], ans: 1, exp: "Permite detectar si un dato de prueba coincide con registros reales de producción sin exponer los datos productivos." },
+        { q: "¿Qué herramienta virtualiza las pasarelas SPEI, SAT, Buró de Crédito y KYC en Staging (Etapa 5)?", opts: ["Testcontainers", "WireMock", "Faker", "Playwright"], ans: 1, exp: "WireMock simula las APIs externas mexicanas en Etapa 5 para replicar producción sin tocar servicios bancarios reales." },
+        { q: "¿Qué significa BOLA / IDOR dentro del OWASP API Top 10 (Etapa 6)?", opts: ["Fallo de autorización a nivel de objeto (acceder a cuentas ajenas cambiando un ID)", "Fuga de memoria en contenedores Distroless", "Expiración de certificados TLS 1.3", "Saturación de CPU en Kubernetes"], ans: 0, exp: "BOLA (Broken Object Level Authorization) permite que un usuario acceda a saldos o datos de otro manipulando el ID del recurso." },
+        { q: "¿Qué herramienta genera el SBOM (Software Bill of Materials) en la Etapa 4?", opts: ["Trivy", "Cosign", "Syft", "Checkov"], ans: 2, exp: "Syft genera el inventario exacto de paquetes y dependencias (SBOM) de cada imagen Docker Distroless." },
+        { q: "¿Qué herramienta detecta intrusiones en tiempo de ejecución (runtime) analizando syscalls en Etapa 9?", opts: ["Prometheus", "Grafana", "Falco", "AWS CloudTrail"], ans: 2, exp: "Falco monitorea llamadas al sistema en runtime dentro de EKS; sus alertas disparan el rollback automático a Blue." },
+        { q: "¿Cuál es el tiempo máximo objetivo de recuperación (MTTR) en el rollback automático Blue/Green?", opts: ["< 15 minutos", "< 10 minutos", "< 3 minutos", "< 30 segundos"], ans: 2, exp: "Argo Rollouts conmuta el tráfico de regreso a la réplica Blue estable con MTTR < 3 minutos y 0% downtime." },
+        { q: "¿Qué restricción prohíbe ejecutar ataques DAST (OWASP ZAP) en Producción?", opts: ["R1", "R2", "R3", "R5"], ans: 2, exp: "La restricción R3 establece que OWASP ZAP y Playwright se ejecutan exclusivamente en Staging aislado (Etapa 6)." }
+      ];
+
+      /* ======================================================================
+         RENDER: 9 STAGES INTERACTIVE
+         ====================================================================== */
+      let activeStageId = 1;
+      let expandAllStages = false;
+
+      const stepperEl = document.getElementById("stageStepper");
+      const stageDetailEl = document.getElementById("stageDetailContainer");
+      const toggleAllBtn = document.getElementById("toggleAllStagesBtn");
+      const toggleAllLabel = document.getElementById("toggleAllStagesLabel");
+
+      function renderStepper() {
+        stepperEl.innerHTML = STAGES.map(s => {
+          const isActive = !expandAllStages && s.id === activeStageId;
+          const phaseClass = s.phaseCode === "CD" ? "cd-stage" : "";
+          const gateClass = s.id === 7 ? "gate-manual" : "";
+          return `
+            <button type="button" class="step-btn ${isActive ? "active" : ""} ${phaseClass} ${gateClass}" data-stage="${s.id}" role="tab" aria-selected="${isActive}">
+              <span class="step-num">
+                <span>ETAPA ${s.id}</span>
+                <span>${s.pt}</span>
+              </span>
+              <span class="step-name">${s.title}</span>
+              <span class="step-tags">
+                ${s.restrictions.map(r => `<span class="mini-tag">${r}</span>`).join("")}
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        stepperEl.querySelectorAll(".step-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            expandAllStages = false;
+            toggleAllLabel.textContent = "Ver todas expandidas";
+            activeStageId = Number(btn.dataset.stage);
+            renderStepper();
+            renderStageDetails();
+          });
+        });
+      }
+
+      function buildStageCardHTML(s) {
+        const phaseBadge = s.phaseCode === "CI"
+          ? `<span class="badge badge-blue">${s.phase}</span>`
+          : `<span class="badge badge-emerald">${s.phase}</span>`;
+        const typeBadge = s.id === 7
+          ? `<span class="badge badge-amber">${s.type}</span>`
+          : `<span class="badge badge-neutral">${s.type}</span>`;
+
+        return `
+          <article class="stage-detail-card">
+            <div class="stage-detail-header">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                  ${phaseBadge}
+                  ${typeBadge}
+                  ${s.restrictions.map(r => `<span class="badge badge-indigo">${r}</span>`).join("")}
+                </div>
+                <h3 style="margin:0; font-size:1.3rem;">Etapa ${s.id} — ${s.title}</h3>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <span class="badge badge-neutral">PT: ${s.pt}</span>
+                <span class="badge badge-neutral">WT: ${s.wt}</span>
+              </div>
+            </div>
+
+            <div class="stage-detail-grid">
+              <div class="detail-box">
+                <h4>Actividades (¿Qué hace?)</h4>
+                <ul>${s.activities.map(a => `<li>${a}</li>`).join("")}</ul>
+              </div>
+              <div class="detail-box">
+                <h4>Justificación (¿Por qué existe?)</h4>
+                <p>${s.why}</p>
+                <h4 style="margin-top:14px;">Rol Responsable</h4>
+                <p><strong>${s.role}</strong></p>
+              </div>
+              <div class="detail-box">
+                <h4>Handoff de Entrada y Salida</h4>
+                <p><strong>Entrada:</strong> ${s.handoffIn}</p>
+                <p style="margin-top:8px;"><strong>Salida:</strong> ${s.handoffOut}</p>
+              </div>
+              <div class="detail-box">
+                <h4>Herramientas de la Etapa (clic para ir al catálogo)</h4>
+                <div class="tool-chips">
+                  ${s.tools.map(t => `<button type="button" class="tool-chip" data-jump-tool="${t}">${t}</button>`).join("")}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderStageDetails() {
+        if (expandAllStages) {
+          stageDetailEl.innerHTML = STAGES.map(buildStageCardHTML).join("");
+        } else {
+          const current = STAGES.find(s => s.id === activeStageId) || STAGES[0];
+          stageDetailEl.innerHTML = buildStageCardHTML(current);
+        }
+
+        stageDetailEl.querySelectorAll("[data-jump-tool]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            jumpToTool(btn.dataset.jumpTool);
+          });
+        });
+      }
+
+      toggleAllBtn.addEventListener("click", () => {
+        expandAllStages = !expandAllStages;
+        toggleAllLabel.textContent = expandAllStages ? "Volver a vista interactiva" : "Ver todas expandidas";
+        renderStepper();
+        renderStageDetails();
+      });
+
+      /* ======================================================================
+         RENDER: 34 TOOLS CATALOG & FILTERS
+         ====================================================================== */
+      const toolsGrid = document.getElementById("toolsGrid");
+      const toolsCount = document.getElementById("toolsCount");
+      const toolSearch = document.getElementById("toolSearch");
+      const toolDomainFilter = document.getElementById("toolDomainFilter");
+      const toolStageFilter = document.getElementById("toolStageFilter");
+      const toolRestFilter = document.getElementById("toolRestFilter");
+      const resetToolsBtn = document.getElementById("resetToolsBtn");
+
+      function renderTools(highlightName = "") {
+        const q = toolSearch.value.trim().toLowerCase();
+        const dom = toolDomainFilter.value ? Number(toolDomainFilter.value) : null;
+        const stg = toolStageFilter.value ? Number(toolStageFilter.value) : null;
+        const rst = toolRestFilter.value;
+
+        const filtered = TOOLS.filter(t => {
+          const matchQ = !q ||
+            t.name.toLowerCase().includes(q) ||
+            t.category.toLowerCase().includes(q) ||
+            t.what.toLowerCase().includes(q) ||
+            t.usage.toLowerCase().includes(q);
+          const matchDom = !dom || t.domains.includes(dom);
+          const matchStg = !stg || t.stages.includes(stg);
+          const matchRst = !rst || t.restrictions.includes(rst);
+          return matchQ && matchDom && matchStg && matchRst;
+        });
+
+        toolsCount.textContent = `Mostrando ${filtered.length} de ${TOOLS.length} herramientas`;
+
+        if (!filtered.length) {
+          toolsGrid.innerHTML = `<div class="empty-state">No se encontraron herramientas con los filtros seleccionados.</div>`;
+          return;
+        }
+
+        toolsGrid.innerHTML = filtered.map(t => {
+          const isHL = highlightName && t.name.toLowerCase() === highlightName.toLowerCase();
+          return `
+            <article class="tool-card ${isHL ? "highlight" : ""}" id="tool-${t.id}">
+              <div class="tool-head">
+                <div>
+                  <h3 class="tool-name">${t.id}. ${t.name}</h3>
+                  <div class="tool-cat">${t.category}</div>
+                </div>
+              </div>
+              <div class="tool-meta">
+                ${t.stages.map(s => `<span class="badge badge-blue">Etapa ${s}</span>`).join("")}
+                ${t.restrictions.map(r => `<span class="badge badge-indigo">${r}</span>`).join("")}
+                ${t.domains.map(d => `<span class="badge badge-neutral">Dom. ${d}</span>`).join("")}
+              </div>
+              <div class="tool-body">
+                <p><strong>Qué hace:</strong> ${t.what}</p>
+                <p><strong>Uso en el diagrama:</strong> ${t.usage}</p>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function jumpToTool(toolName) {
+        toolSearch.value = toolName.split(" (")[0];
+        toolDomainFilter.value = "";
+        toolStageFilter.value = "";
+        toolRestFilter.value = "";
+        renderTools(toolName);
+        const sec = document.getElementById("herramientas");
+        if (sec) sec.scrollIntoView({ behavior: "smooth" });
+      }
+
+      [toolSearch, toolDomainFilter, toolStageFilter, toolRestFilter].forEach(el => {
+        el.addEventListener("input", () => renderTools());
+        el.addEventListener("change", () => renderTools());
+      });
+
+      resetToolsBtn.addEventListener("click", () => {
+        toolSearch.value = "";
+        toolDomainFilter.value = "";
+        toolStageFilter.value = "";
+        toolRestFilter.value = "";
+        renderTools();
+      });
+
+      /* ======================================================================
+         RENDER: GLOSSARY
+         ====================================================================== */
+      const glossaryGrid = document.getElementById("glossaryGrid");
+      const glossaryCount = document.getElementById("glossaryCount");
+      const glossarySearch = document.getElementById("glossarySearch");
+      const glossaryPills = document.getElementById("glossaryPills");
+      let activeGlossCat = "Todos";
+
+      function renderGlossary() {
+        const q = glossarySearch.value.trim().toLowerCase();
+        const filtered = GLOSSARY.filter(g => {
+          const matchCat = activeGlossCat === "Todos" || g.cat === activeGlossCat;
+          const matchQ = !q ||
+            g.term.toLowerCase().includes(q) ||
+            g.exp.toLowerCase().includes(q) ||
+            g.meaning.toLowerCase().includes(q) ||
+            g.usage.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        glossaryCount.textContent = `Mostrando ${filtered.length} de ${GLOSSARY.length} términos`;
+
+        if (!filtered.length) {
+          glossaryGrid.innerHTML = `<div class="empty-state">No se encontraron términos que coincidan con tu búsqueda.</div>`;
+          return;
+        }
+
+        glossaryGrid.innerHTML = filtered.map(g => `
+          <article class="gloss-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <h3 class="gloss-term">${g.term}</h3>
+              <span class="badge badge-neutral" style="flex-shrink:0;">${g.cat.split(" ")[0]}</span>
+            </div>
+            <div class="gloss-exp">${g.exp}</div>
+            <p>${g.meaning}</p>
+            <div class="gloss-usage"><strong>En DevOps / Diagrama:</strong> ${g.usage}</div>
+          </article>
+        `).join("");
+      }
+
+      glossarySearch.addEventListener("input", renderGlossary);
+      glossaryPills.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          glossaryPills.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeGlossCat = btn.dataset.cat;
+          renderGlossary();
+        });
+      });
+
+      /* ======================================================================
+         RENDER: 10 Q&A ACCORDION
+         ====================================================================== */
+      const qaList = document.getElementById("qaList");
+      qaList.innerHTML = QA_DATA.map((item, idx) => `
+        <div class="qa-item" id="qa-${idx}">
+          <button type="button" class="qa-btn" aria-expanded="false">
+            <span>${item.q}</span>
+            <svg class="qa-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-answer">${item.a}</div>
+        </div>
+      `).join("");
+
+      qaList.querySelectorAll(".qa-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const parent = btn.closest(".qa-item");
+          const isOpen = parent.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
+
+      /* ======================================================================
+         QUIZ ENGINE
+         ====================================================================== */
+      let quizIdx = 0;
+      let quizScore = 0;
+      const quizProgress = document.getElementById("quizProgress");
+      const quizScoreEl = document.getElementById("quizScore");
+      const quizQuestion = document.getElementById("quizQuestion");
+      const quizOptions = document.getElementById("quizOptions");
+      const quizFeedback = document.getElementById("quizFeedback");
+      const quizNextBtn = document.getElementById("quizNextBtn");
+      const quizRestartBtn = document.getElementById("quizRestartBtn");
+
+      function renderQuiz() {
+        const current = QUIZ_DATA[quizIdx];
+        quizProgress.textContent = `Pregunta ${quizIdx + 1} de ${QUIZ_DATA.length}`;
+        quizScoreEl.textContent = `Aciertos: ${quizScore}`;
+        quizQuestion.textContent = current.q;
+        quizFeedback.className = "quiz-feedback";
+        quizFeedback.textContent = "";
+        quizNextBtn.style.display = "none";
+
+        quizOptions.innerHTML = current.opts.map((opt, i) => `
+          <button type="button" class="quiz-opt" data-opt="${i}">${opt}</button>
+        `).join("");
+
+        quizOptions.querySelectorAll(".quiz-opt").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const chosen = Number(btn.dataset.opt);
+            const allBtns = quizOptions.querySelectorAll(".quiz-opt");
+            allBtns.forEach(b => b.disabled = true);
+
+            if (chosen === current.ans) {
+              btn.classList.add("correct");
+              quizScore++;
+              quizScoreEl.textContent = `Aciertos: ${quizScore}`;
+              quizFeedback.style.background = "var(--accent-emerald-bg)";
+              quizFeedback.style.border = "1px solid var(--accent-emerald)";
+              quizFeedback.textContent = `Correcto. ${current.exp}`;
+            } else {
+              btn.classList.add("wrong");
+              allBtns[current.ans].classList.add("correct");
+              quizFeedback.style.background = "var(--accent-rose-bg)";
+              quizFeedback.style.border = "1px solid var(--accent-rose)";
+              quizFeedback.textContent = `Incorrecto. ${current.exp}`;
+            }
+            quizFeedback.classList.add("show");
+            quizNextBtn.textContent = quizIdx < QUIZ_DATA.length - 1 ? "Siguiente pregunta →" : "Ver resultado final";
+            quizNextBtn.style.display = "inline-flex";
+          });
+        });
+      }
+
+      quizNextBtn.addEventListener("click", () => {
+        if (quizIdx < QUIZ_DATA.length - 1) {
+          quizIdx++;
+          renderQuiz();
+        } else {
+          quizProgress.textContent = "Quiz Completado";
+          quizQuestion.textContent = `Obtuviste ${quizScore} de ${QUIZ_DATA.length} aciertos.`;
+          quizOptions.innerHTML = "";
+          quizFeedback.className = "quiz-feedback show";
+          quizFeedback.style.background = "var(--accent-blue-bg)";
+          quizFeedback.style.border = "1px solid var(--accent-blue)";
+          quizFeedback.textContent = quizScore >= 8
+            ? "Excelente dominio del flujo DevSecOps. Estás listo para defender el diagrama."
+            : "Buen repaso. Te recomendamos revisar el glosario y las 9 etapas antes de exponer.";
+          quizNextBtn.style.display = "none";
+        }
+      });
+
+      quizRestartBtn.addEventListener("click", () => {
+        quizIdx = 0;
+        quizScore = 0;
+        renderQuiz();
+      });
+
+      /* ======================================================================
+         THEME TOGGLE & MOBILE MENU
+         ====================================================================== */
+      const themeToggle = document.getElementById("themeToggle");
+      const themeLabel = document.getElementById("themeLabel");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeLabel.textContent = theme === "dark" ? "Claro" : "Oscuro";
+        try { localStorage.setItem("devsecops_theme", theme); } catch (e) {}
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      try {
+        const saved = localStorage.getItem("devsecops_theme");
+        if (saved === "light" || saved === "dark") applyTheme(saved);
+      } catch (e) {}
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+
+      navLinks.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => navLinks.classList.remove("open"));
+      });
+
+      /* ======================================================================
+         INIT
+         ====================================================================== */
+      renderStepper();
+      renderStageDetails();
+      renderTools();
+      renderGlossary();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>

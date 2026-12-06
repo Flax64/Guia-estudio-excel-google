@@ -21,7 +21,7 @@
       --warn-border: #f59e0b;
       --radius: 10px;
 
-      /* Paleta gráfica para funciones */
+      /* Paleta gráfica para funciones y diagramas */
       --fn-if: #1d4ed8;
       --fn-if-bg: #eff6ff;
       --fn-if-bd: #93c5fd;
@@ -49,6 +49,10 @@
       --fn-ok: #047857;
       --fn-ok-bg: #ecfdf5;
       --fn-ok-bd: #6ee7b7;
+
+      --fn-no: #b91c1c;
+      --fn-no-bg: #fef2f2;
+      --fn-no-bd: #fca5a5;
     }
 
     * { box-sizing: border-box; }
@@ -105,14 +109,21 @@
       font-weight: 600;
     }
 
+    /* ===== LAYOUT Y MENÚ CONTRAÍBLE ===== */
     .layout {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 2rem auto;
       padding: 0 1.25rem 4rem;
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 255px 1fr;
       gap: 2rem;
       align-items: start;
+      transition: grid-template-columns 0.2s ease;
+    }
+
+    .layout.menu-collapsed {
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
     }
 
     nav.toc,
@@ -122,36 +133,103 @@
 
     nav.toc {
       position: sticky;
-      top: 1.25rem;
+      top: 1rem;
+      z-index: 30;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      padding: 0.85rem 1rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
-    nav.toc h3 {
-      margin: 0 0 0.75rem 0;
-      font-size: 0.9rem;
+    .layout.menu-collapsed nav.toc {
+      width: fit-content;
+      max-width: 100%;
+      padding: 0.55rem 0.9rem;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.12);
+    }
+
+    nav.toc details {
+      width: 100%;
+    }
+
+    summary.toc-toggle {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
+      color: var(--primary);
+      user-select: none;
+      padding: 0.15rem 0.2rem;
+    }
+
+    summary.toc-toggle::-webkit-details-marker {
+      font-size: 0;
+    }
+
+    .toc-toggle-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toc-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.92rem;
+    }
+
+    .toc-action-hint {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
       color: var(--muted);
+      background: #f1f5f9;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .toc-chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    nav.toc details[open] .toc-chevron {
+      transform: rotate(180deg);
     }
 
     nav.toc ul {
       list-style: none;
-      padding: 0;
-      margin: 0;
+      padding: 0.75rem 0 0;
+      margin: 0.65rem 0 0;
+      border-top: 1px solid var(--border);
     }
 
-    nav.toc li { margin-bottom: 0.45rem; }
+    nav.toc li { margin-bottom: 0.35rem; }
 
     nav.toc a {
       text-decoration: none;
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       display: block;
-      padding: 0.35rem 0.5rem;
+      padding: 0.35rem 0.55rem;
       border-radius: 6px;
       transition: background 0.15s, color 0.15s;
     }
@@ -170,6 +248,7 @@
       margin-bottom: 1.75rem;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
       overflow-wrap: break-word;
+      scroll-margin-top: 4.5rem;
     }
 
     h2 {
@@ -236,7 +315,7 @@
       margin-bottom: 0.4rem;
     }
 
-    /* ===== TARJETA DE EJEMPLO BASE ===== */
+    /* ===== TARJETA DE EJEMPLO REAL ===== */
     .example-card {
       background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
       border: 1.5px solid #93c5fd;
@@ -273,7 +352,7 @@
       color: var(--text);
     }
 
-    /* ===== BLOQUE DIDÁCTICO DE FÓRMULA (QUÉ SE ESCRIBE + CÓMO SE AGRUPA) ===== */
+    /* ===== LEYENDA Y ETIQUETAS ===== */
     .f-legend {
       display: flex;
       flex-wrap: wrap;
@@ -314,13 +393,116 @@
     .fn-tag.util { background: var(--fn-util); }
     .fn-tag.ok { background: var(--fn-ok); }
 
+    /* ===== SECCIÓN DICCIONARIO DE FUNCIONES ===== */
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+
+    .dict-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .dict-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .dict-card.if { border-top-color: var(--fn-if); }
+    .dict-card.join { border-top-color: var(--fn-join); }
+    .dict-card.err { border-top-color: var(--fn-err); }
+    .dict-card.filter { border-top-color: var(--fn-filter); }
+    .dict-card.array { border-top-color: var(--fn-array); }
+    .dict-card.util { border-top-color: var(--fn-util); }
+    .dict-card.ok { border-top-color: var(--fn-ok); }
+
+    .dict-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .dict-where {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .dict-summary {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .dict-syntax {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 0.6rem 0.8rem;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      line-height: 1.5;
+    }
+
+    .dict-how {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .dict-how strong {
+      color: var(--primary);
+    }
+
+    .dict-how ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    .dict-how li {
+      margin-bottom: 0.25rem;
+    }
+
+    .dict-example {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 7px 7px 0;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    /* ===== CONTENEDOR DIDÁCTICO DE FÓRMULA ===== */
     .f-guide {
       background: #ffffff;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      padding: 1.2rem;
+      padding: 1.25rem;
       margin: -0.75rem 0 2rem;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .f-guide.standalone {
+      margin: 1rem 0 1.75rem;
     }
 
     .f-guide-head {
@@ -336,7 +518,7 @@
 
     .f-guide-title {
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       color: var(--primary);
     }
 
@@ -356,7 +538,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--primary);
-      margin: 1.1rem 0 0.55rem;
+      margin: 1.25rem 0 0.6rem;
       display: flex;
       align-items: center;
       gap: 0.45rem;
@@ -366,7 +548,73 @@
       margin-top: 0;
     }
 
-    /* Caja de sintaxis coloreada (1 sola línea) */
+    /* ===== ORDEN DE ESCRITURA (QUÉ SE PONE PRIMERO) ===== */
+    .order-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .order-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.85rem;
+    }
+
+    .order-card.if { border-top-color: var(--fn-if); background: var(--fn-if-bg); }
+    .order-card.join { border-top-color: var(--fn-join); background: var(--fn-join-bg); }
+    .order-card.err { border-top-color: var(--fn-err); background: var(--fn-err-bg); }
+    .order-card.filter { border-top-color: var(--fn-filter); background: var(--fn-filter-bg); }
+    .order-card.array { border-top-color: var(--fn-array); background: var(--fn-array-bg); }
+    .order-card.util { border-top-color: var(--fn-util); background: var(--fn-util-bg); }
+    .order-card.ok { border-top-color: var(--fn-ok); background: var(--fn-ok-bg); }
+
+    .order-pos {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .order-card.if .order-pos { background: var(--fn-if); }
+    .order-card.join .order-pos { background: var(--fn-join); }
+    .order-card.err .order-pos { background: var(--fn-err); }
+    .order-card.filter .order-pos { background: var(--fn-filter); }
+    .order-card.array .order-pos { background: var(--fn-array); }
+    .order-card.util .order-pos { background: var(--fn-util); }
+    .order-card.ok .order-pos { background: var(--fn-ok); }
+
+    .order-code {
+      display: block;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      padding: 0.28rem 0.5rem;
+      border-radius: 5px;
+      margin: 0.3rem 0 0.4rem;
+      overflow-wrap: anywhere;
+    }
+
+    .order-card p {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
     .syntax-strip {
       background: #0f172a;
       color: #f1f5f9;
@@ -381,67 +629,20 @@
     }
 
     .tok {
-      padding: 0.1rem 0.35rem;
+      padding: 0.1rem 0.34rem;
       border-radius: 4px;
       font-weight: 700;
     }
 
-    .tok-if { background: rgba(59, 130, 246, 0.28); color: #93c5fd; }
-    .tok-join { background: rgba(20, 184, 166, 0.28); color: #5eead4; }
-    .tok-err { background: rgba(245, 158, 11, 0.28); color: #fcd34d; }
+    .tok-if { background: rgba(59, 130, 246, 0.30); color: #93c5fd; }
+    .tok-join { background: rgba(20, 184, 166, 0.30); color: #5eead4; }
+    .tok-err { background: rgba(245, 158, 11, 0.30); color: #fcd34d; }
     .tok-filter { background: rgba(139, 92, 246, 0.32); color: #d8b4fe; }
-    .tok-array { background: rgba(244, 63, 94, 0.28); color: #fda4af; }
+    .tok-array { background: rgba(244, 63, 94, 0.30); color: #fda4af; }
     .tok-util { background: rgba(99, 102, 241, 0.32); color: #c7d2fe; }
-    .tok-ok { background: rgba(16, 185, 129, 0.28); color: #6ee7b7; }
+    .tok-ok { background: rgba(16, 185, 129, 0.30); color: #6ee7b7; }
     .tok-dim { color: #94a3b8; font-weight: 400; }
 
-    /* Tarjetas de "Qué se escribe en cada parte" */
-    .parts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.65rem;
-      margin-bottom: 1rem;
-    }
-
-    .part-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--primary);
-      border-radius: 8px;
-      padding: 0.7rem 0.8rem;
-      font-size: 0.85rem;
-    }
-
-    .part-card.if { border-top-color: var(--fn-if); background: var(--fn-if-bg); }
-    .part-card.join { border-top-color: var(--fn-join); background: var(--fn-join-bg); }
-    .part-card.err { border-top-color: var(--fn-err); background: var(--fn-err-bg); }
-    .part-card.filter { border-top-color: var(--fn-filter); background: var(--fn-filter-bg); }
-    .part-card.array { border-top-color: var(--fn-array); background: var(--fn-array-bg); }
-    .part-card.util { border-top-color: var(--fn-util); background: var(--fn-util-bg); }
-    .part-card.ok { border-top-color: var(--fn-ok); background: var(--fn-ok-bg); }
-
-    .part-write {
-      display: block;
-      font-family: "Cascadia Code", Consolas, monospace;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #0f172a;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      padding: 0.25rem 0.45rem;
-      border-radius: 5px;
-      margin: 0.35rem 0 0.4rem;
-      overflow-wrap: anywhere;
-    }
-
-    .part-card p {
-      margin: 0;
-      color: var(--text);
-      line-height: 1.45;
-      font-size: 0.83rem;
-    }
-
-    /* Esquema de agrupación (Cómo se envuelven las 14 líneas) */
     .group-map {
       background: #f8fafc;
       border: 1.5px dashed #94a3b8;
@@ -456,22 +657,23 @@
     }
 
     .gm-row {
-      padding: 0.22rem 0.55rem;
+      padding: 0.24rem 0.55rem;
       border-radius: 5px;
       margin-bottom: 0.3rem;
       color: var(--text);
     }
 
     .gm-row:last-child { margin-bottom: 0; }
-    .gm-i1 { margin-left: 1.1rem; }
-    .gm-i2 { margin-left: 2.2rem; }
-    .gm-i3 { margin-left: 3.3rem; }
+    .gm-i1 { margin-left: 1.15rem; }
+    .gm-i2 { margin-left: 2.3rem; }
+    .gm-i3 { margin-left: 3.45rem; }
 
     .gm-if { background: var(--fn-if-bg); border-left: 3px solid var(--fn-if); }
     .gm-join { background: var(--fn-join-bg); border-left: 3px solid var(--fn-join); }
     .gm-util { background: var(--fn-util-bg); border-left: 3px solid var(--fn-util); }
     .gm-err { background: var(--fn-err-bg); border-left: 3px solid var(--fn-err); }
     .gm-filter { background: var(--fn-filter-bg); border-left: 3px solid var(--fn-filter); }
+
     .gm-note {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.78rem;
@@ -480,132 +682,246 @@
       font-weight: 600;
     }
 
-    /* Traza paso a paso con el ejemplo real */
-    .trace-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    /* ===== DIAGRAMA DE FLUJO (FLOWCHART PURO CSS) ===== */
+    .flowchart {
+      background: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+      background-size: 16px 16px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      align-items: center;
+      margin-bottom: 0.9rem;
     }
 
-    .trace-item {
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      gap: 0.65rem;
-      align-items: start;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.65rem 0.8rem;
+    .fc-node {
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
       font-size: 0.86rem;
+      line-height: 1.45;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
     }
 
-    .trace-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
+    .fc-start {
+      max-width: 340px;
+      border-radius: 999px;
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 0.1rem;
+      font-weight: 700;
+      padding: 0.45rem 1.15rem;
+      font-size: 0.84rem;
     }
 
-    .trace-body strong {
-      color: var(--primary);
-    }
-
-    .trace-out {
-      display: inline-block;
-      margin-top: 0.3rem;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      padding: 0.18rem 0.5rem;
-      font-family: "Cascadia Code", Consolas, monospace;
-      font-size: 0.79rem;
-      color: #0f172a;
-      overflow-wrap: anywhere;
-    }
-
-    .trace-out.err-val {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: #991b1b;
-    }
-
-    .f-result {
-      margin-top: 0.9rem;
+    .fc-end {
+      max-width: 520px;
+      border-radius: 999px;
       background: #0f172a;
       color: #f8fafc;
-      border-radius: 8px;
-      padding: 0.65rem 0.9rem;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .f-result-label {
-      background: #0f766e;
-      color: #ffffff;
-      font-size: 0.72rem;
       font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.15rem 0.5rem;
-      border-radius: 5px;
-      letter-spacing: 0.04em;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.84rem;
+      border: 2px solid #0f766e;
     }
 
-    .f-result code {
-      font-family: "Cascadia Code", Consolas, monospace;
+    .fc-end code {
       color: #5eead4;
-      font-weight: 600;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-weight: 700;
     }
 
-    /* Bifurcación SI */
-    .f-branch-grid {
+    .fc-decision {
+      background: var(--fn-if-bg);
+      border: 2px solid var(--fn-if);
+      color: var(--text);
+      position: relative;
+      border-radius: 12px;
+    }
+
+    .fc-decision.err {
+      background: var(--fn-err-bg);
+      border-color: var(--fn-err);
+    }
+
+    .fc-node-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      color: #ffffff;
+      background: var(--fn-if);
+      margin-bottom: 0.3rem;
+    }
+
+    .fc-decision.err .fc-node-label { background: var(--fn-err); }
+    .fc-proc.filter .fc-node-label { background: var(--fn-filter); }
+    .fc-proc.array .fc-node-label { background: var(--fn-array); }
+    .fc-proc.join .fc-node-label { background: var(--fn-join); }
+    .fc-proc.util .fc-node-label { background: var(--fn-util); }
+    .fc-proc.ok .fc-node-label { background: var(--fn-ok); }
+
+    .fc-proc {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      color: var(--text);
+    }
+
+    .fc-proc.filter { background: var(--fn-filter-bg); border-color: var(--fn-filter-bd); }
+    .fc-proc.array { background: var(--fn-array-bg); border-color: var(--fn-array-bd); }
+    .fc-proc.join { background: var(--fn-join-bg); border-color: var(--fn-join-bd); }
+    .fc-proc.util { background: var(--fn-util-bg); border-color: var(--fn-util-bd); }
+    .fc-proc.ok { background: var(--fn-ok-bg); border-color: var(--fn-ok-bd); }
+
+    .fc-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0.12rem 0;
+      user-select: none;
+    }
+
+    .fc-arrow::before {
+      content: "";
+      width: 2px;
+      height: 16px;
+      background: #64748b;
+    }
+
+    .fc-arrow::after {
+      content: "";
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 7px solid #64748b;
+    }
+
+    .fc-split {
+      width: 100%;
+      max-width: 720px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      margin-top: 0.5rem;
+      gap: 0.85rem;
+      margin-top: 0.25rem;
+      position: relative;
+      padding-top: 0.75rem;
     }
 
-    .f-branch {
-      border-radius: 8px;
-      padding: 0.75rem 0.9rem;
-      font-size: 0.85rem;
-      border: 1.5px solid var(--border);
+    .fc-split::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 25%;
+      right: 25%;
+      height: 2px;
+      background: #64748b;
     }
 
-    .f-branch.yes {
-      background: var(--fn-ok-bg);
-      border-color: var(--fn-ok-bd);
+    .fc-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
     }
 
-    .f-branch.no {
-      background: #f8fafc;
-      border-color: #cbd5e1;
+    .fc-col::before {
+      content: "";
+      position: absolute;
+      top: -0.75rem;
+      left: 50%;
+      width: 2px;
+      height: 0.75rem;
+      background: #64748b;
     }
 
-    .f-branch-badge {
+    .fc-edge {
       display: inline-block;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 0.12rem 0.5rem;
-      border-radius: 999px;
-      margin-bottom: 0.35rem;
       text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
     }
 
-    .f-branch.yes .f-branch-badge { background: var(--fn-ok); color: #ffffff; }
-    .f-branch.no .f-branch-badge { background: var(--primary); color: #ffffff; }
+    .fc-edge.true { background: var(--fn-ok); color: #ffffff; }
+    .fc-edge.false { background: var(--fn-no); color: #ffffff; }
+
+    .fc-leaf {
+      width: 100%;
+      border-radius: 9px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.83rem;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    .fc-leaf.true { background: var(--fn-ok-bg); border-color: var(--fn-ok-bd); }
+    .fc-leaf.false { background: #ffffff; border-color: #cbd5e1; }
+    .fc-leaf.false-tinted { background: var(--fn-no-bg); border-color: var(--fn-no-bd); }
+
+    .fc-loop {
+      width: 100%;
+      border: 2px dashed var(--fn-err);
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 10px;
+      padding: 0.85rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .fc-loop-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--fn-err);
+      color: #ffffff;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+      text-align: center;
+    }
+
+    .fc-mini-split {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-top: 0.35rem;
+    }
+
+    .fc-mini-box {
+      border-radius: 7px;
+      padding: 0.48rem 0.6rem;
+      font-size: 0.79rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+
+    .fc-mini-box.true { background: var(--fn-ok-bg); border-color: var(--fn-ok-bd); }
+    .fc-mini-box.false { background: #f8fafc; border-color: #cbd5e1; }
+
+    .fc-mini-box strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+
+    .fc-mini-box.true strong { color: var(--fn-ok); }
+    .fc-mini-box.false strong { color: var(--fn-no); }
 
     /* Tablas */
     .table-wrap {
@@ -622,7 +938,12 @@
       border-collapse: collapse;
       margin: 0;
       font-size: 0.9rem;
-      min-width: 540px;
+      min-width: 520px;
+    }
+
+    table.compact {
+      min-width: 380px;
+      font-size: 0.84rem;
     }
 
     th, td {
@@ -719,12 +1040,14 @@
     @media (max-width: 860px) {
       .layout {
         grid-template-columns: 1fr;
-        gap: 1.25rem;
-        margin: 1.25rem auto;
+        gap: 1.1rem;
+        margin: 1.1rem auto;
       }
 
-      nav.toc {
-        position: static;
+      nav.toc,
+      .layout.menu-collapsed nav.toc {
+        width: 100%;
+        top: 0.5rem;
       }
 
       nav.toc ul {
@@ -740,13 +1063,13 @@
       nav.toc a {
         background: var(--bg);
         border: 1px solid var(--border);
-        font-size: 0.85rem;
+        font-size: 0.84rem;
         padding: 0.35rem 0.65rem;
       }
     }
 
     /* Celular */
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       header {
         padding: 2rem 1rem;
       }
@@ -766,7 +1089,7 @@
 
       .layout {
         padding: 0 0.75rem 2.5rem;
-        margin: 1rem auto;
+        margin: 0.9rem auto;
       }
 
       main section {
@@ -794,12 +1117,25 @@
         padding: 0.85rem 0.75rem;
       }
 
-      .parts-grid {
+      .dict-grid,
+      .order-steps,
+      .fc-split,
+      .fc-mini-split {
         grid-template-columns: 1fr;
       }
 
-      .f-branch-grid {
-        grid-template-columns: 1fr;
+      .fc-split {
+        padding-top: 0.25rem;
+      }
+
+      .fc-split::before,
+      .fc-col::before {
+        width: 0;
+        height: 0;
+      }
+
+      .flowchart {
+        padding: 0.9rem 0.65rem;
       }
 
       .gm-i1 { margin-left: 0.55rem; }
@@ -814,19 +1150,6 @@
       .syntax-strip {
         padding: 0.75rem;
         font-size: 0.77rem;
-      }
-
-      .trace-item {
-        grid-template-columns: 24px 1fr;
-        gap: 0.5rem;
-        padding: 0.55rem 0.65rem;
-        font-size: 0.83rem;
-      }
-
-      .trace-num {
-        width: 22px;
-        height: 22px;
-        font-size: 0.72rem;
       }
 
       .code-header {
@@ -858,24 +1181,36 @@
   <p>Aprende a construir desde cero un sistema automatizado de seguimiento de encuestas docentes por sede y horario, combinando <strong>fórmulas nativas de Google Sheets</strong> y <strong>JavaScript (Google Apps Script)</strong>.</p>
   <div class="badge-row">
     <span class="badge">17 Pestañas Conectadas</span>
-    <span class="badge">Fórmulas Nativas (FILTER + TEXTJOIN)</span>
+    <span class="badge">Fórmulas Reales + Diagramas de Flujo</span>
+    <span class="badge">Diccionario de Funciones</span>
     <span class="badge">Apps Script (onEdit + onOpen)</span>
-    <span class="badge">Sincronización Bidireccional</span>
   </div>
 </header>
 
-<div class="layout">
-  <nav class="toc">
-    <h3>Contenido</h3>
-    <ul>
-      <li><a href="#arquitectura">1. Arquitectura y el "Porqué"</a></li>
-      <li><a href="#paso1">2. Estructura de Pestañas</a></li>
-      <li><a href="#paso2">3. Pestañas de Horarios</a></li>
-      <li><a href="#paso3">4. Catálogo "Aplicadores"</a></li>
-      <li><a href="#paso4">5. Tableros de Control (Fórmulas)</a></li>
-      <li><a href="#paso5">6. Automatización (Apps Script)</a></li>
-      <li><a href="#paso6">7. Pruebas y Puesta en Marcha</a></li>
-    </ul>
+<div class="layout" id="pageLayout">
+  <nav class="toc" aria-label="Índice de contenido">
+    <details id="tocDetails" open>
+      <summary class="toc-toggle">
+        <span class="toc-toggle-left">
+          <span class="toc-icon">☰</span>
+          <span>Contenido</span>
+        </span>
+        <span class="toc-action-hint">
+          <span id="tocStateText">Ocultar</span>
+          <span class="toc-chevron">▾</span>
+        </span>
+      </summary>
+      <ul>
+        <li><a href="#arquitectura">1. Arquitectura y el "Porqué"</a></li>
+        <li><a href="#paso1">2. Estructura de Pestañas</a></li>
+        <li><a href="#paso2">3. Pestañas de Horarios</a></li>
+        <li><a href="#paso3">4. Catálogo "Aplicadores"</a></li>
+        <li><a href="#paso4">5. Tableros de Control (Fórmulas)</a></li>
+        <li><a href="#diccionario">6. Diccionario de Funciones</a></li>
+        <li><a href="#paso5">7. Automatización (Apps Script)</a></li>
+        <li><a href="#paso6">8. Pruebas y Puesta en Marcha</a></li>
+      </ul>
+    </details>
   </nav>
 
   <main>
@@ -960,7 +1295,7 @@
             </tr>
             <tr>
               <td><strong>Fila 2 (A2:H2 combinada)</strong></td>
-              <td>Barra de navegación rápida</td>
+              <td>Barra de navegación rápida (<code class="inline">Volver a: ← Control Principal | ← Control Ejido • Horarios...</code>)</td>
               <td>Inserta enlaces a las demás pestañas con <code class="inline">Ctrl + K</code> → <em>Hojas y rangos con nombre</em>.</td>
             </tr>
             <tr>
@@ -1003,12 +1338,13 @@
     <!-- SECCIÓN 4 -->
     <section id="paso3">
       <h2>4. Paso 3: Configurar el Catálogo <code class="inline">Aplicadores</code></h2>
-      <p>En la pestaña <code class="inline">Aplicadores</code>, coloca el título en la fila 1, enlaces de retorno en la fila 2, y en la <strong>fila 3</strong> los siguientes encabezados:</p>
+      <p>En la pestaña <code class="inline">Aplicadores</code>, coloca el título <code class="inline">CATÁLOGO DINÁMICO DE ENTREVISTADORES Y SALONES</code> en la fila 1, enlaces de retorno en la fila 2, y en la <strong>fila 3</strong> los siguientes encabezados:</p>
       <ul>
-        <li><strong>Columna A (A3):</strong> <code class="inline">Entrevistadores individuales</code> (ej. Adryeli García, Flavio Aguilar, Jesús Iván, Raquel).</li>
-        <li><strong>Columna B (B3):</strong> <code class="inline">Equipos / Varios entrevistadores</code> (ej. Melissa y Elsa, Jesús Iván y Omar Hernández).</li>
-        <li><strong>Columna C (C3):</strong> <code class="inline">Lista desplegable: ¿Quién aplicó?</code> — Aquí se unen A y B automáticamente.</li>
-        <li><strong>Columna D (D3):</strong> <code class="inline">Salones (N = Ejido | Otros = Principal)</code> — Lista ordenada de salones activos (B05, C02, N05, etc.).</li>
+        <li><strong>Columna A (A3):</strong> <code class="inline">Entrevistadores individuales</code> (ej. Adryeli García, Ángel Gabriel Ramírez, Elsa, Flavio Aguilar, Jesús Iván, Melissa, Omar Hernández, Raquel).</li>
+        <li><strong>Columna B (B3):</strong> <code class="inline">Equipos / Varios entrevistadores</code> (ej. Melissa y Elsa, Jesús Iván y Omar Hernández, Raquel, Melissa y Elsa).</li>
+        <li><strong>Columna C (C3):</strong> <code class="inline">Lista desplegable: ¿Quién aplicó?</code> — Aquí se unen A y B automáticamente con la fórmula real en <code class="inline">C4</code>.</li>
+        <li><strong>Columna D (D3):</strong> <code class="inline">Salones (N = Ejido | Otros = Principal)</code> — Lista ordenada de salones activos (<code class="inline">B05</code>, <code class="inline">B21</code>, <code class="inline">C02</code>... <code class="inline">N05</code>... <code class="inline">N42</code>).</li>
+        <li><strong>Columna E (E3, opcional):</strong> <code class="inline">Cómo funciona</code> — Notas rápidas de referencia para el equipo sobre qué hace cada columna.</li>
       </ul>
 
       <div class="why-box">
@@ -1018,71 +1354,85 @@
 
       <div class="code-wrapper">
         <div class="code-header">
-          <span>Fórmula en Aplicadores!C4 (Lista desplegable unificada)</span>
+          <span>Fórmula real en Aplicadores!C4 (Lista desplegable unificada)</span>
           <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
         </div>
         <pre>=SORT(UNIQUE(FILTER({A4:A; B4:B}, {A4:A; B4:B}&lt;&gt;"")))</pre>
       </div>
 
-      <!-- DESGLOSE DIDÁCTICO APLICADORES!C4 -->
+      <!-- DESGLOSE + DIAGRAMA DE FLUJO APLICADORES!C4 -->
       <div class="f-guide">
         <div class="f-guide-head">
-          <span class="f-guide-title">Cómo leer y armar la fórmula de Aplicadores!C4</span>
-          <span class="f-guide-badge">4 funciones encadenadas</span>
+          <span class="f-guide-title">Agrupación y Diagrama de Flujo — Aplicadores!C4</span>
+          <span class="f-guide-badge">4 funciones en cadena</span>
         </div>
 
-        <div class="sub-heading">1. Qué se escribe en cada parte</div>
+        <div class="sub-heading">1. Qué se escribe primero (de afuera hacia adentro al teclear)</div>
         <div class="syntax-strip">
           =<span class="tok tok-join">SORT(</span><span class="tok tok-ok">UNIQUE(</span><span class="tok tok-filter">FILTER(</span><span class="tok tok-util">{A4:A; B4:B}</span>, <span class="tok tok-util">{A4:A; B4:B}</span>&lt;&gt;""<span class="tok tok-filter">)</span><span class="tok tok-ok">)</span><span class="tok tok-join">)</span>
         </div>
 
-        <div class="parts-grid">
-          <div class="part-card util">
-            <span class="fn-tag util">Apilado vertical</span>
-            <code class="part-write">{A4:A; B4:B}</code>
-            <p>Las llaves con <strong>punto y coma (;)</strong> ponen toda la columna B justo debajo de la columna A como una sola lista.</p>
+        <div class="order-steps">
+          <div class="order-card join">
+            <span class="order-pos">1° Se abre</span>
+            <code class="order-code">SORT( ... )</code>
+            <p>Envuelve todo para que el resultado final quede ordenado alfabéticamente (A → Z).</p>
           </div>
-          <div class="part-card filter">
-            <span class="fn-tag filter">FILTER(lista, condición)</span>
-            <code class="part-write">{A4:A; B4:B}&lt;&gt;""</code>
-            <p>El símbolo <code class="inline">&lt;&gt;</code> significa <strong>"distinto de"</strong>. Deja pasar solo las celdas que <em>no</em> estén vacías.</p>
+          <div class="order-card ok">
+            <span class="order-pos">2° Adentro</span>
+            <code class="order-code">UNIQUE( ... )</code>
+            <p>Elimina cualquier nombre o equipo duplicado antes de ordenar.</p>
           </div>
-          <div class="part-card ok">
-            <span class="fn-tag ok">UNIQUE(lista)</span>
-            <code class="part-write">UNIQUE(...)</code>
-            <p>Envuelve el resultado filtrado y elimina cualquier nombre que aparezca repetido.</p>
+          <div class="order-card filter">
+            <span class="order-pos">3° Adentro</span>
+            <code class="order-code">FILTER( lista , lista&lt;&gt;"" )</code>
+            <p>Primero recibe la lista y después de la coma la condición: <em>distinto de vacío</em> (<code class="inline">&lt;&gt;""</code>).</p>
           </div>
-          <div class="part-card join">
-            <span class="fn-tag join">SORT(lista)</span>
-            <code class="part-write">SORT(...)</code>
-            <p>Envuelve todo al final y ordena la lista resultante alfabéticamente de la A a la Z.</p>
+          <div class="order-card util">
+            <span class="order-pos">4° Núcleo</span>
+            <code class="order-code">{A4:A; B4:B}</code>
+            <p>El punto y coma (<code class="inline">;</code>) apila la Col. B justo debajo de la Col. A en una sola columna.</p>
           </div>
         </div>
 
-        <div class="sub-heading">2. Cómo se agrupan y calculan (de adentro hacia afuera)</div>
-        <ol class="trace-list">
-          <li class="trace-item">
-            <span class="trace-num">1</span>
-            <div class="trace-body">
-              <strong>Apila A y B:</strong> Junta individuales y equipos en una sola columna (con espacios en blanco en medio).
-              <div><span class="trace-out">["Raquel", "Flavio", "", ..., "Melissa y Elsa", "Flavio", ""]</span></div>
+        <div class="sub-heading">2. Diagrama de flujo (orden real en que Google Sheets la ejecuta)</div>
+        <div class="flowchart">
+          <div class="fc-node fc-start">Inicio: Leer Col. A (individuales) y Col. B (equipos)</div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-proc util">
+            <span class="fc-node-label">Paso 1 · {A4:A; B4:B}</span><br>
+            Apila ambas columnas en una sola lista vertical (incluye celdas vacías).
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-decision">
+            <span class="fc-node-label">Decisión FILTER</span><br>
+            Para cada celda de la lista: <strong>¿Es distinta de vacío (<code class="inline">&lt;&gt;""</code>)?</strong>
+          </div>
+          <div class="fc-split">
+            <div class="fc-col">
+              <span class="fc-edge true">✔ Si es Verdadero (Tiene nombre)</span>
+              <div class="fc-leaf true">Se conserva el nombre y pasa al siguiente paso.</div>
             </div>
-          </li>
-          <li class="trace-item">
-            <span class="trace-num">2</span>
-            <div class="trace-body">
-              <strong>FILTER borra los huecos vacíos:</strong>
-              <div><span class="trace-out">["Raquel", "Flavio", "Melissa y Elsa", "Flavio"]</span></div>
+            <div class="fc-col">
+              <span class="fc-edge false">✖ Si es Falso (Celda vacía)</span>
+              <div class="fc-leaf false-tinted">Se descarta para que no aparezcan huecos en el menú.</div>
             </div>
-          </li>
-          <li class="trace-item">
-            <span class="trace-num">3</span>
-            <div class="trace-body">
-              <strong>UNIQUE borra duplicados</strong> y <strong>SORT ordena A → Z:</strong>
-              <div><span class="trace-out">["Flavio", "Melissa y Elsa", "Raquel"]</span></div>
-            </div>
-          </li>
-        </ol>
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-proc ok">
+            <span class="fc-node-label">Paso 3 · UNIQUE</span><br>
+            Borra repetidos y deja cada entrevistador o equipo una sola vez.
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-proc join">
+            <span class="fc-node-label">Paso 4 · SORT</span><br>
+            Ordena alfabéticamente de la A a la Z.
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-end">
+            Salida en C4:C → <code>Adryeli García | Ángel Gabriel Ramírez | ... | Raquel</code>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1091,79 +1441,114 @@
       <h2>5. Paso 4: Construir los Tableros <code class="inline">Control Principal</code> y <code class="inline">Control Ejido</code></h2>
       <p>Ambos tableros son estructuralmente idénticos; lo único que cambia es el valor de la celda parámetro <code class="inline">F3</code> (<code class="inline">Principal</code> en una pestaña y <code class="inline">Ejido</code> en la otra).</p>
 
-      <h3>A. Encabezado Dinámico y Tarjetas KPI (Filas 1 a 3)</h3>
+      <h3>A. Encabezado Dinámico, Tarjetas KPI (Filas 1 a 3) y Navegación (Fila 4)</h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Celda</th>
+              <th>Celda / Fila</th>
               <th>Etiqueta (Fila 2)</th>
-              <th>Fórmula (Fila 3 o Fila 1)</th>
-              <th>¿Por qué se hace así?</th>
+              <th>Fórmula real en Control de encuestas</th>
+              <th>¿Qué hace?</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>A1</strong></td>
-              <td><em>Banner superior</em></td>
+              <td><em>Banner superior (A1:F1)</em></td>
               <td><code class="inline">="CONTROL DE ENCUESTAS — " &amp; MAYUSC(F3) &amp; "   •   " &amp; SI(D3=1, "COMPLETADO", "EN PROCESO") &amp; " (" &amp; TEXTO(D3, "0.0%") &amp; ")"</code></td>
-              <td>Muestra el estado global al instante sin tener que leer la tabla.</td>
+              <td>Genera el título vivo: ej. <code class="inline">CONTROL DE ENCUESTAS — PRINCIPAL • EN PROCESO (72.1%)</code>.</td>
             </tr>
             <tr>
               <td><strong>A3</strong></td>
               <td>DOCENTES</td>
               <td><code class="inline">=CONTARA(B6:B)</code></td>
-              <td>Cuenta cuántos docentes únicos hay en la sede.</td>
+              <td>Cuenta cuántos docentes únicos hay en la sede (ej. <code class="inline">43</code>).</td>
             </tr>
             <tr>
               <td><strong>B3</strong></td>
               <td>EVALUADOS</td>
               <td><code class="inline">=CONTAR.SI(D6:D, VERDADERO)</code></td>
-              <td>Cuenta las casillas marcadas en la columna D.</td>
+              <td>Cuenta las casillas marcadas en la columna D (ej. <code class="inline">31</code>).</td>
             </tr>
             <tr>
               <td><strong>C3</strong></td>
               <td>PENDIENTES</td>
               <td><code class="inline">=A3-B3</code></td>
-              <td>Calcula cuántos docentes faltan por encuestar.</td>
+              <td>Resta evaluados al total de docentes (ej. <code class="inline">12</code>).</td>
             </tr>
             <tr>
               <td><strong>D3</strong></td>
               <td>% AVANCE</td>
               <td><code class="inline">=SI.ERROR(B3/A3, 0)</code></td>
-              <td>Evita el error <code class="inline">#¡DIV/0!</code> cuando la tabla está vacía. Dar formato de Porcentaje.</td>
+              <td>Divide evaluados entre total sin arrojar <code class="inline">#¡DIV/0!</code> si la tabla está vacía (ej. <code class="inline">72.1%</code>).</td>
             </tr>
             <tr>
               <td><strong>E3</strong></td>
               <td>CON NOTAS</td>
               <td><code class="inline">=CONTAR.SI(F6:F, "&lt;&gt;")</code></td>
-              <td>Indica cuántos docentes tienen incidencias registradas en comentarios.</td>
+              <td>Cuenta cuántos docentes tienen alertas en la columna F (ej. <code class="inline">4</code>).</td>
             </tr>
             <tr>
               <td><strong>F3</strong></td>
               <td>SEDE</td>
               <td>Texto fijo: <code class="inline">Principal</code> (o <code class="inline">Ejido</code>)</td>
-              <td>Actúa como llave de filtrado para todas las fórmulas de la tabla.</td>
+              <td>Llave de filtrado que usan todas las fórmulas de la fila 6 hacia abajo.</td>
+            </tr>
+            <tr>
+              <td><strong>Fila 4 (A4:F4)</strong></td>
+              <td><em>Barra de navegación</em></td>
+              <td>Texto con hipervínculos: <code class="inline">Horarios: 7-8 · 8-9 · ... · 20-21 | Catálogo Aplicadores y Salones</code></td>
+              <td>Permite saltar rápido a cualquier horario. Por esta fila, los encabezados van en <strong>Fila 5</strong> y los datos arrancan en <strong>Fila 6</strong>.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h3>B. Fórmulas de la Tabla Principal (Fila 6 hacia abajo)</h3>
+      <!-- Mini diagrama del Banner A1 -->
+      <div class="f-guide standalone">
+        <div class="f-guide-head">
+          <span class="f-guide-title">Diagrama de Flujo del Banner Dinámico — Celda A1</span>
+          <span class="f-guide-badge">SI(D3=1, Verdadero, Falso)</span>
+        </div>
+        <div class="flowchart" style="margin-bottom:0;">
+          <div class="fc-node fc-start">Inicio: Leer Sede (F3) y % Avance (D3)</div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-decision">
+            <span class="fc-node-label">Decisión SI</span><br>
+            <strong>¿<code class="inline">D3 = 1</code>?</strong> (es decir, ¿el avance llegó al 100%?)
+          </div>
+          <div class="fc-split">
+            <div class="fc-col">
+              <span class="fc-edge true">✔ Si es Verdadero (100%)</span>
+              <div class="fc-leaf true">Inserta el texto <strong>"COMPLETADO"</strong> en el título.</div>
+            </div>
+            <div class="fc-col">
+              <span class="fc-edge false">✖ Si es Falso (&lt; 100%)</span>
+              <div class="fc-leaf false">Inserta el texto <strong>"EN PROCESO"</strong> en el título.</div>
+            </div>
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-end">
+            Une con <code class="inline">&amp;</code> → <code>CONTROL DE ENCUESTAS — PRINCIPAL • EN PROCESO (72.1%)</code>
+          </div>
+        </div>
+      </div>
+
+      <h3>B. Fórmulas Reales de la Tabla Principal (Fila 6 hacia abajo)</h3>
       <p>En la <strong>fila 5</strong> coloca los encabezados: <code class="inline">A5: No.</code> | <code class="inline">B5: Docente</code> | <code class="inline">C5: Horarios y Salones</code> | <code class="inline">D5: Evaluado</code> | <code class="inline">E5: ¿Quién aplicó?</code> | <code class="inline">F5: Pestaña / Horario con nota</code>.</p>
 
       <div class="why-box">
-        <strong>El secreto para entender C6, E6 y F6 sin abrumarse:</strong><br>
-        Aunque se vean largas, <strong>NO son fórmulas complejas gigantes</strong>: cada una es <strong>una sola línea corta repetida 14 veces</strong> (una por cada pestaña de horario, de <code class="inline">7-8</code> a <code class="inline">20-21</code>), porque Google Sheets no puede buscar en 14 pestañas a la vez en un solo bloque. Si entiendes <strong>una línea</strong> y cómo se envuelven las 14, ya las dominas todas.
+        <strong>¿Tienes dudas sobre alguna función individual?</strong> Consulta la <a href="#diccionario" style="color:var(--primary); font-weight:700;">Sección 6: Diccionario de Funciones</a>, donde se explica por separado cómo funciona cada herramienta (<code class="inline">ARRAYFORMULA</code>, <code class="inline">FILTER</code>, <code class="inline">TEXTJOIN</code>, <code class="inline">SI</code>, <code class="inline">SI.ERROR</code>, <code class="inline">UNIQUE</code>, etc.).
       </div>
 
-      <!-- TABLA DE EJEMPLO REAL -->
+      <!-- TABLA DE EJEMPLO REAL DEL DOCUMENTO -->
       <div class="example-card">
         <div class="example-card-title">
-          <span class="example-pill">Ejemplo guía</span>
-          Datos de prueba para seguir paso a paso las fórmulas C6, E6 y F6
+          <span class="example-pill">Ejemplo real del documento</span>
+          Datos reales de Control Ejido para rastrear las fórmulas A6, C6, E6 y F6
         </div>
-        <p>Supón que estás en <strong>Control Principal</strong> (<code class="inline">$F$3 = "Principal"</code>), en la fila 6 (<code class="inline">B6 = "Juan Pérez"</code>), y tus pestañas de horario contienen esto:</p>
+        <p>Usaremos un registro real de <strong>Control Ejido</strong> (<code class="inline">$F$3 = "Ejido"</code>): la docente <strong>ELIANA SARAHÍ SÁNCHEZ GONZÁLEZ</strong>. En las pestañas de horarios tiene estos registros:</p>
         <div class="table-wrap" style="margin-bottom:0;">
           <table>
             <thead>
@@ -1179,23 +1564,31 @@
             <tbody>
               <tr>
                 <td><strong>7-8</strong></td>
-                <td>Principal</td>
-                <td>Juan Pérez</td>
-                <td><code class="inline">D7</code></td>
-                <td>Flavio</td>
-                <td><em>(vacío)</em></td>
-              </tr>
-              <tr>
-                <td><strong>8-9</strong></td>
-                <td>Principal</td>
-                <td>Juan Pérez</td>
-                <td><em>(vacío)</em></td>
-                <td>Flavio</td>
-                <td><code class="inline">Llegó tarde</code></td>
+                <td colspan="5"><em>No tiene clase en esta pestaña (sirve para ver cómo actúa <code class="inline">SI.ERROR</code>)</em></td>
               </tr>
               <tr>
                 <td><strong>9-10</strong></td>
-                <td colspan="5"><em>Juan Pérez no tiene clase en este horario</em></td>
+                <td>Ejido</td>
+                <td>ELIANA SARAHÍ SÁNCHEZ GONZÁLEZ</td>
+                <td><code class="inline">N07</code></td>
+                <td>Jesús Iván y Omar Hernández</td>
+                <td><code class="inline">No se encontraba en el aula</code></td>
+              </tr>
+              <tr>
+                <td><strong>10-11</strong></td>
+                <td>Ejido</td>
+                <td>ELIANA SARAHÍ SÁNCHEZ GONZÁLEZ</td>
+                <td><code class="inline">N37</code></td>
+                <td><em>(vacío)</em></td>
+                <td><code class="inline">No se encontraba en el aula</code></td>
+              </tr>
+              <tr>
+                <td><strong>11-12</strong></td>
+                <td>Ejido</td>
+                <td>ELIANA SARAHÍ SÁNCHEZ GONZÁLEZ</td>
+                <td><code class="inline">N05</code></td>
+                <td>Jesús Iván</td>
+                <td><code class="inline">Salón incorrecto</code></td>
               </tr>
             </tbody>
           </table>
@@ -1216,7 +1609,7 @@
       <!-- ==================== CELDA A6 ==================== -->
       <div class="code-wrapper">
         <div class="code-header">
-          <span>Celda A6 — Numeración automática</span>
+          <span>Celda A6 — Numeración automática (fórmula real)</span>
           <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
         </div>
         <pre>=SI(B6="", "", FILA()-5)</pre>
@@ -1224,43 +1617,58 @@
 
       <div class="f-guide">
         <div class="f-guide-head">
-          <span class="f-guide-title">Desglose de Celda A6</span>
-          <span class="f-guide-badge">Fórmula simple</span>
+          <span class="f-guide-title">Agrupación y Diagrama de Flujo — Celda A6</span>
+          <span class="f-guide-badge">SI(condición, verdadero, falso)</span>
         </div>
 
-        <div class="sub-heading">1. Qué se escribe en cada parte</div>
+        <div class="sub-heading">1. Qué se pone primero al escribirla</div>
         <div class="syntax-strip">
           =<span class="tok tok-if">SI(</span> <span class="tok tok-util">B6=""</span> , <span class="tok tok-ok">""</span> , <span class="tok tok-join">FILA()-5</span> <span class="tok tok-if">)</span>
         </div>
 
-        <div class="parts-grid">
-          <div class="part-card util">
-            <span class="fn-tag util">1° Condición</span>
-            <code class="part-write">B6=""</code>
-            <p>Pregunta: <em>"¿La celda del docente (B6) está vacía?"</em></p>
+        <div class="order-steps">
+          <div class="order-card util">
+            <span class="order-pos">1° Condición</span>
+            <code class="order-code">B6=""</code>
+            <p>Pregunta si la celda del docente en esa fila está vacía.</p>
           </div>
-          <div class="part-card ok">
-            <span class="fn-tag ok">2° Si es verdadero</span>
-            <code class="part-write">""</code>
-            <p>Deja la celda en blanco para que no salgan números en filas sin docente.</p>
+          <div class="order-card ok">
+            <span class="order-pos">2° Si es VERDADERO</span>
+            <code class="order-code">""</code>
+            <p>Deja la celda en blanco para que no aparezcan números en filas sin datos.</p>
           </div>
-          <div class="part-card join">
-            <span class="fn-tag join">3° Si es falso</span>
-            <code class="part-write">FILA()-5</code>
-            <p>Toma el número de fila actual y le resta 5 (las filas de encabezado de arriba).</p>
+          <div class="order-card join">
+            <span class="order-pos">3° Si es FALSO</span>
+            <code class="order-code">FILA()-5</code>
+            <p>Resta 5 al número de fila actual (porque las filas 1 a 5 son encabezados y navegación).</p>
           </div>
         </div>
 
-        <div class="f-result">
-          <span class="f-result-label">Con Juan Pérez (Fila 6)</span>
-          <code>B6 no está vacío → 6 - 5 = 1</code>
+        <div class="sub-heading">2. Diagrama de flujo</div>
+        <div class="flowchart" style="margin-bottom:0;">
+          <div class="fc-node fc-start">Inicio: Leer celda B6 (Docente)</div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-decision">
+            <span class="fc-node-label">Decisión SI</span><br>
+            <strong>¿<code class="inline">B6 = ""</code>?</strong> (¿Está vacía la celda del docente?)
+          </div>
+          <div class="fc-split">
+            <div class="fc-col">
+              <span class="fc-edge true">✔ Si es Verdadero (Está vacía)</span>
+              <div class="fc-leaf true">Devuelve <code class="inline">""</code> → Celda A6 queda en blanco.</div>
+            </div>
+            <div class="fc-col">
+              <span class="fc-edge false">✖ Si es Falso (Tiene nombre)</span>
+              <div class="fc-leaf false">Calcula <code class="inline">FILA() - 5</code>:<br>Fila 6 → <strong>1</strong> · Fila 7 → <strong>2</strong> · Fila 13 → <strong>8</strong></div>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- ==================== CELDA C6 ==================== -->
       <div class="code-wrapper">
         <div class="code-header">
-          <span>Celda C6 — Consolidación de Horarios y Salones (las 14 pestañas)</span>
+          <span>Celda C6 — Consolidación de Horarios y Salones (fórmula real de las 14 pestañas)</span>
           <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
         </div>
         <pre>=SI(B6="", "", TEXTJOIN(", ", VERDADERO,
@@ -1283,11 +1691,21 @@
 
       <div class="f-guide">
         <div class="f-guide-head">
-          <span class="f-guide-title">Cómo se construye Celda C6 (una sola línea + agrupación)</span>
-          <span class="f-guide-badge">1 línea × 14 pestañas</span>
+          <span class="f-guide-title">Agrupación y Diagrama de Flujo — Celda C6</span>
+          <span class="f-guide-badge">1 bloque base × 14 pestañas</span>
         </div>
 
-        <div class="sub-heading">1. Qué se escribe dentro de UNA sola línea (ej. pestaña 7-8)</div>
+        <div class="sub-heading">1. Qué se pone primero: cómo se agrupan las capas</div>
+        <div class="group-map">
+          <div class="gm-row gm-if"><strong>1° =SI(</strong> B6="" , "" , <span class="gm-note">← Primero protege filas vacías (si B6="", devuelve "")</span></div>
+          <div class="gm-row gm-join gm-i1"><strong>2° TEXTJOIN(</strong> ", " , VERDADERO , <span class="gm-note">← Abre el contenedor que unirá las 14 pestañas con coma</span></div>
+          <div class="gm-row gm-err gm-i2"><strong>3°</strong> [ Bloque pestaña <strong>7-8</strong> ] , <span class="gm-note">← Cada pestaña se separa con coma (,)</span></div>
+          <div class="gm-row gm-err gm-i2"><strong>3°</strong> [ Bloque pestaña <strong>8-9</strong> ] , … hasta <strong>20-21</strong></div>
+          <div class="gm-row gm-join gm-i1"><strong>)</strong> <span class="gm-note">← Cierra TEXTJOIN</span></div>
+          <div class="gm-row gm-if"><strong>)</strong> <span class="gm-note">← Cierra SI principal</span></div>
+        </div>
+
+        <div class="sub-heading">2. Qué va dentro de UNA sola pestaña (ej. pestaña <code class="inline">'7-8'</code>)</div>
         <div class="syntax-strip">
           <span class="tok tok-err">SI.ERROR(</span>
             <span class="tok tok-filter">FILTER(</span>
@@ -1299,76 +1717,87 @@
           <span class="tok tok-err">)</span>
         </div>
 
-        <div class="parts-grid">
-          <div class="part-card array">
-            <span class="fn-tag array">Qué texto armar (Col. D)</span>
-            <code class="part-write">ARRAYFORMULA("7-8 (" &amp; SI($D$4:$D="", "S/S", $D$4:$D) &amp; ")")</code>
-            <p>Toma cada salón de la Col. D y lo mete entre paréntesis junto a la hora. Si no hay salón, escribe <code class="inline">S/S</code> (Sin Salón).</p>
+        <div class="order-steps">
+          <div class="order-card err">
+            <span class="order-pos">1° Se abre</span>
+            <code class="order-code">SI.ERROR( fórmula , "" )</code>
+            <p>Envuelve el <code class="inline">FILTER</code> para que, si el docente no tiene clase en esa hora, el error <code class="inline">#N/A</code> se vuelva <code class="inline">""</code>.</p>
           </div>
-          <div class="part-card filter">
-            <span class="fn-tag filter">Regla 1 y Regla 2 de FILTER</span>
-            <code class="part-write">'7-8'!$A$4:$A=$F$3 , '7-8'!$B$4:$B=B6</code>
-            <p>Solo deja pasar filas donde la <strong>Sede (Col. A)</strong> sea igual a <code class="inline">$F$3</code> y el <strong>Docente (Col. B)</strong> sea igual a <code class="inline">B6</code>.</p>
+          <div class="order-card filter">
+            <span class="order-pos">2° Adentro</span>
+            <code class="order-code">FILTER( qué_mostrar , filtro1 , filtro2 )</code>
+            <p>Primero va el texto a devolver; luego <strong>Sede = $F$3</strong> (<code class="inline">'7-8'!$A$4:$A=$F$3</code>) y <strong>Docente = B6</strong> (<code class="inline">'7-8'!$B$4:$B=B6</code>).</p>
           </div>
-          <div class="part-card err">
-            <span class="fn-tag err">Valor si no encuentra nada</span>
-            <code class="part-write">SI.ERROR( ... , "" )</code>
-            <p>Si el maestro no da clase a esa hora, <code class="inline">FILTER</code> arroja <code class="inline">#N/A</code>. Aquí le dices: <em>"cámbialo por vacío"</em>.</p>
+          <div class="order-card array">
+            <span class="order-pos">3° Qué mostrar</span>
+            <code class="order-code">ARRAYFORMULA("7-8 (" &amp; SI('7-8'!$D$4:$D="", "S/S", '7-8'!$D$4:$D) &amp; ")")</code>
+            <p>Aplica el <code class="inline">SI</code> a toda la columna D: si el salón está vacío pone <code class="inline">"S/S"</code>; si no, pone el salón real.</p>
           </div>
         </div>
 
-        <div class="sub-heading">2. Cómo se agrupan las 14 líneas juntas</div>
-        <div class="group-map">
-          <div class="gm-row gm-if"><strong>=SI(</strong> B6="", "", <span class="gm-note">← Capa exterior: si no hay docente, no calcula nada</span></div>
-          <div class="gm-row gm-join gm-i1"><strong>TEXTJOIN(</strong> ", ", VERDADERO, <span class="gm-note">← Pega las 14 líneas con coma e ignora vacíos</span></div>
-          <div class="gm-row gm-err gm-i2">[ Línea de la pestaña <strong>7-8</strong> ] ,</div>
-          <div class="gm-row gm-err gm-i2">[ Línea de la pestaña <strong>8-9</strong> ] ,</div>
-          <div class="gm-row gm-err gm-i2">… <em>(así hasta la pestaña 20-21, separadas por coma)</em></div>
-          <div class="gm-row gm-join gm-i1"><strong>)</strong></div>
-          <div class="gm-row gm-if"><strong>)</strong></div>
-        </div>
+        <div class="sub-heading">3. Diagrama de flujo completo (qué pasa si es Verdadero o Falso)</div>
+        <div class="flowchart" style="margin-bottom:0;">
+          <div class="fc-node fc-start">Inicio: Evaluar fila del docente (B6) y Sede ($F$3)</div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-decision">
+            <span class="fc-node-label">Decisión 1 · SI exterior</span><br>
+            <strong>¿<code class="inline">B6 = ""</code>?</strong> (¿No hay docente escrito?)
+          </div>
+          <div class="fc-split">
+            <div class="fc-col">
+              <span class="fc-edge true">✔ Si es Verdadero</span>
+              <div class="fc-leaf true">Termina inmediatamente y devuelve <code class="inline">""</code> (celda vacía).</div>
+            </div>
+            <div class="fc-col">
+              <span class="fc-edge false">✖ Si es Falso (Sí hay docente)</span>
+              <div class="fc-loop">
+                <span class="fc-loop-title">Se ejecuta en cada una de las 14 pestañas (7-8 a 20-21)</span>
 
-        <div class="sub-heading">3. Ejecución paso a paso con Juan Pérez (de adentro hacia afuera)</div>
-        <ol class="trace-list">
-          <li class="trace-item">
-            <span class="trace-num">1</span>
-            <div class="trace-body">
-              <strong>ARRAYFORMULA + SI</strong> formatea la columna de salones en cada pestaña:
-              <div><span class="trace-out">7-8 → "7-8 (D7)"</span> <span class="trace-out">8-9 → "8-9 (S/S)"</span></div>
-            </div>
-          </li>
-          <li class="trace-item">
-            <span class="trace-num">2</span>
-            <div class="trace-body">
-              <strong>FILTER</strong> busca únicamente a <em>Juan Pérez</em> en <em>Principal</em>:
-              <div><span class="trace-out">7-8 → "7-8 (D7)"</span> <span class="trace-out">8-9 → "8-9 (S/S)"</span> <span class="trace-out err-val">9-10 → #N/A</span></div>
-            </div>
-          </li>
-          <li class="trace-item">
-            <span class="trace-num">3</span>
-            <div class="trace-body">
-              <strong>SI.ERROR</strong> atrapa el <code class="inline">#N/A</code> de las pestañas donde no tuvo clase y lo vuelve texto vacío:
-              <div><span class="trace-out">7-8 → "7-8 (D7)"</span> <span class="trace-out">8-9 → "8-9 (S/S)"</span> <span class="trace-out">9-10 → ""</span></div>
-            </div>
-          </li>
-          <li class="trace-item">
-            <span class="trace-num">4</span>
-            <div class="trace-body">
-              <strong>TEXTJOIN(", ", VERDADERO, ...)</strong> junta todo e ignora los <code class="inline">""</code> vacíos.
-            </div>
-          </li>
-        </ol>
+                <div class="fc-node fc-proc array" style="padding:0.55rem 0.7rem;">
+                  <span class="fc-node-label">ARRAYFORMULA + SI interno</span><br>
+                  ¿Col. D (Salón) = <code class="inline">""</code>?
+                  <div class="fc-mini-split">
+                    <div class="fc-mini-box true"><strong>✔ Verdadero</strong>Usa <code class="inline">"S/S"</code> → ej. <code class="inline">9-10 (S/S)</code></div>
+                    <div class="fc-mini-box false"><strong>✖ Falso</strong>Usa salón → ej. <code class="inline">9-10 (N07)</code></div>
+                  </div>
+                </div>
 
-        <div class="f-result">
-          <span class="f-result-label">Resultado en C6</span>
-          <code>7-8 (D7), 8-9 (S/S)</code>
+                <div class="fc-arrow"></div>
+
+                <div class="fc-node fc-proc filter" style="padding:0.55rem 0.7rem;">
+                  <span class="fc-node-label">FILTER</span><br>
+                  Busca filas donde <strong>Col. A = $F$3</strong> y <strong>Col. B = B6</strong>.
+                </div>
+
+                <div class="fc-arrow"></div>
+
+                <div class="fc-node fc-decision err" style="padding:0.55rem 0.7rem;">
+                  <span class="fc-node-label">Decisión 2 · SI.ERROR</span><br>
+                  ¿<code class="inline">FILTER</code> arrojó error <code class="inline">#N/A</code> (sin clase en esa hora)?
+                  <div class="fc-mini-split">
+                    <div class="fc-mini-box true"><strong>✔ Verdadero (Error)</strong>Lo cambia a <code class="inline">""</code> (ej. pestaña 7-8)</div>
+                    <div class="fc-mini-box false"><strong>✖ Falso (Sí halló)</strong>Entrega <code class="inline">9-10 (N07)</code></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-proc join">
+            <span class="fc-node-label">TEXTJOIN(", ", VERDADERO, ...)</span><br>
+            Reúne las 14 salidas, ignora todos los <code class="inline">""</code> vacíos (<code class="inline">VERDADERO</code>) y pega los horarios con coma.
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-end">
+            Resultado real (Eliana Sarahí) → <code>9-10 (N07), 10-11 (N37), 11-12 (N05)</code>
+          </div>
         </div>
       </div>
 
       <!-- ==================== CELDA E6 ==================== -->
       <div class="code-wrapper">
         <div class="code-header">
-          <span>Celda E6 — Consolidación de "¿Quién aplicó?" (sin duplicados)</span>
+          <span>Celda E6 — Consolidación de "¿Quién aplicó?" sin duplicados (fórmula real)</span>
           <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
         </div>
         <pre>=SI(B6="", "", TEXTJOIN(" / ", VERDADERO, UNIQUE({
@@ -1391,11 +1820,23 @@
 
       <div class="f-guide">
         <div class="f-guide-head">
-          <span class="f-guide-title">Cómo se construye Celda E6 (igual que C6, pero sin duplicados)</span>
+          <span class="f-guide-title">Agrupación y Diagrama de Flujo — Celda E6</span>
           <span class="f-guide-badge">Usa { ; } + UNIQUE</span>
         </div>
 
-        <div class="sub-heading">1. Qué se escribe dentro de UNA sola línea</div>
+        <div class="sub-heading">1. Qué se pone primero: cómo se agrupan las capas</div>
+        <div class="group-map">
+          <div class="gm-row gm-if"><strong>1° =SI(</strong> B6="" , "" , <span class="gm-note">← Protege filas vacías</span></div>
+          <div class="gm-row gm-join gm-i1"><strong>2° TEXTJOIN(</strong> " / " , VERDADERO , <span class="gm-note">← Unirá aplicadores distintos con diagonal " / "</span></div>
+          <div class="gm-row gm-util gm-i2"><strong>3° UNIQUE( {</strong> <span class="gm-note">← Abre llaves { } para apilar los 14 resultados y quitar repetidos</span></div>
+          <div class="gm-row gm-err gm-i3"><strong>4°</strong> [ Bloque pestaña <strong>7-8</strong> ] <strong>;</strong> <span class="gm-note">← ¡Ojo! Aquí van separados por punto y coma (;)</span></div>
+          <div class="gm-row gm-err gm-i3"><strong>4°</strong> [ Bloque pestaña <strong>8-9</strong> ] <strong>;</strong> … hasta <strong>20-21</strong></div>
+          <div class="gm-row gm-util gm-i2"><strong>} )</strong> <span class="gm-note">← Cierra llaves y UNIQUE</span></div>
+          <div class="gm-row gm-join gm-i1"><strong>)</strong> <span class="gm-note">← Cierra TEXTJOIN</span></div>
+          <div class="gm-row gm-if"><strong>)</strong> <span class="gm-note">← Cierra SI principal</span></div>
+        </div>
+
+        <div class="sub-heading">2. Qué va dentro de UNA sola pestaña</div>
         <div class="syntax-strip">
           <span class="tok tok-err">SI.ERROR(</span>
             <span class="tok tok-filter">FILTER(</span>
@@ -1408,71 +1849,78 @@
           <span class="tok tok-err">)</span>
         </div>
 
-        <div class="parts-grid">
-          <div class="part-card ok">
-            <span class="fn-tag ok">Columna a extraer</span>
-            <code class="part-write">'7-8'!$G$4:$G</code>
-            <p>Trae directamente el nombre de la columna <strong>G (¿Quién aplicó?)</strong>, sin agregar paréntesis ni texto extra.</p>
+        <div class="order-steps">
+          <div class="order-card ok">
+            <span class="order-pos">1° Qué extraer</span>
+            <code class="order-code">'7-8'!$G$4:$G</code>
+            <p>Trae el valor directo de la columna <strong>G (¿Quién aplicó?)</strong>.</p>
           </div>
-          <div class="part-card filter">
-            <span class="fn-tag filter">3° Filtro adicional</span>
-            <code class="part-write">'7-8'!$G$4:$G&lt;&gt;""</code>
-            <p>Además de Sede y Docente, exige que la celda del aplicador <strong>no esté vacía</strong>.</p>
+          <div class="order-card filter">
+            <span class="order-pos">2° Tres filtros</span>
+            <code class="order-code">Sede=$F$3 , Docente=B6 , Col.G&lt;&gt;""</code>
+            <p>Solo toma filas del docente en esta sede que <strong>sí tengan aplicador escrito</strong>.</p>
           </div>
-          <div class="part-card util">
-            <span class="fn-tag util">¿Por qué lleva punto y coma (;)?</span>
-            <code class="part-write">UNIQUE({ línea1 ; línea2 ; ... })</code>
-            <p>En <strong>C6</strong> las líneas se separan con <code class="inline">,</code>. Aquí se encierran en <code class="inline">{ ; }</code> para apilarlas en una sola columna y que <code class="inline">UNIQUE</code> pueda borrar repetidos.</p>
+          <div class="order-card util">
+            <span class="order-pos">3° Por qué { ; }</span>
+            <code class="order-code">UNIQUE({ ... ; ... })</code>
+            <p><code class="inline">UNIQUE</code> necesita una sola columna; las llaves con <code class="inline">;</code> apilan verticalmente las 14 salidas.</p>
           </div>
         </div>
 
-        <div class="sub-heading">2. Cómo se agrupan las 14 líneas juntas</div>
-        <div class="group-map">
-          <div class="gm-row gm-if"><strong>=SI(</strong> B6="", "",</div>
-          <div class="gm-row gm-join gm-i1"><strong>TEXTJOIN(</strong> " / ", VERDADERO, <span class="gm-note">← Une aplicadores distintos con diagonal</span></div>
-          <div class="gm-row gm-util gm-i2"><strong>UNIQUE( {</strong> <span class="gm-note">← Apila los 14 resultados y borra nombres repetidos</span></div>
-          <div class="gm-row gm-err gm-i3">[ Línea de la pestaña <strong>7-8</strong> ] <strong>;</strong></div>
-          <div class="gm-row gm-err gm-i3">[ Línea de la pestaña <strong>8-9</strong> ] <strong>;</strong></div>
-          <div class="gm-row gm-err gm-i3">… <em>(hasta 20-21, separadas por punto y coma ";")</em></div>
-          <div class="gm-row gm-util gm-i2"><strong>} )</strong></div>
-          <div class="gm-row gm-join gm-i1"><strong>)</strong></div>
-          <div class="gm-row gm-if"><strong>)</strong></div>
-        </div>
-
-        <div class="sub-heading">3. Ejecución paso a paso con Juan Pérez</div>
-        <ol class="trace-list">
-          <li class="trace-item">
-            <span class="trace-num">1</span>
-            <div class="trace-body">
-              <strong>Las 14 líneas dentro de <code class="inline">{ ; }</code></strong> devuelven una lista vertical (Flavio aparece dos veces porque aplicó en 7-8 y 8-9):
-              <div><span class="trace-out">["Flavio", "Flavio", ""]</span></div>
+        <div class="sub-heading">3. Diagrama de flujo completo</div>
+        <div class="flowchart" style="margin-bottom:0;">
+          <div class="fc-node fc-start">Inicio: Leer B6 (Docente) y $F$3 (Sede)</div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-decision">
+            <span class="fc-node-label">Decisión 1 · SI exterior</span><br>
+            <strong>¿<code class="inline">B6 = ""</code>?</strong>
+          </div>
+          <div class="fc-split">
+            <div class="fc-col">
+              <span class="fc-edge true">✔ Si es Verdadero</span>
+              <div class="fc-leaf true">Devuelve <code class="inline">""</code> y termina.</div>
             </div>
-          </li>
-          <li class="trace-item">
-            <span class="trace-num">2</span>
-            <div class="trace-body">
-              <strong>UNIQUE</strong> elimina el duplicado:
-              <div><span class="trace-out">["Flavio", ""]</span></div>
+            <div class="fc-col">
+              <span class="fc-edge false">✖ Si es Falso</span>
+              <div class="fc-loop">
+                <span class="fc-loop-title">En cada una de las 14 pestañas</span>
+                <div class="fc-node fc-proc filter" style="padding:0.55rem 0.7rem;">
+                  <span class="fc-node-label">FILTER (3 reglas)</span><br>
+                  Trae <strong>Col. G</strong> donde Sede = <code class="inline">$F$3</code>, Docente = <code class="inline">B6</code> y Col. G <code class="inline">&lt;&gt;""</code>.
+                </div>
+                <div class="fc-arrow"></div>
+                <div class="fc-node fc-decision err" style="padding:0.55rem 0.7rem;">
+                  <span class="fc-node-label">SI.ERROR</span><br>
+                  ¿No hubo aplicador (<code class="inline">#N/A</code>)?
+                  <div class="fc-mini-split">
+                    <div class="fc-mini-box true"><strong>✔ Verdadero</strong>Devuelve <code class="inline">""</code> (ej. 7-8 y 10-11)</div>
+                    <div class="fc-mini-box false"><strong>✖ Falso</strong>Entrega nombre (ej. 9-10 y 11-12)</div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </li>
-          <li class="trace-item">
-            <span class="trace-num">3</span>
-            <div class="trace-body">
-              <strong>TEXTJOIN(" / ", VERDADERO, ...)</strong> ignora el vacío y une lo que quede con <code class="inline">" / "</code>.
-            </div>
-          </li>
-        </ol>
-
-        <div class="f-result">
-          <span class="f-result-label">Resultado en E6</span>
-          <code>Flavio</code> <span style="color:#94a3b8; font-size:0.8rem;">(si hubiera otro aplicador: Flavio / Melissa)</span>
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-proc util">
+            <span class="fc-node-label">{ ; } + UNIQUE</span><br>
+            Apila las 14 salidas en una columna y <strong>elimina aplicadores repetidos</strong>.
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-proc join">
+            <span class="fc-node-label">TEXTJOIN(" / ", VERDADERO, ...)</span><br>
+            Ignora vacíos y une los nombres únicos separados por <code class="inline">" / "</code>.
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-end">
+            Resultado real (Eliana Sarahí) → <code>Jesús Iván y Omar Hernández / Jesús Iván</code>
+          </div>
         </div>
       </div>
 
       <!-- ==================== CELDA F6 ==================== -->
       <div class="code-wrapper">
         <div class="code-header">
-          <span>Celda F6 — Detector de Pestañas con Notas/Comentarios</span>
+          <span>Celda F6 — Detector de Pestañas con Notas/Comentarios (fórmula real)</span>
           <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
         </div>
         <pre>=SI(B6="", "", SI(TEXTJOIN(", ", VERDADERO,
@@ -1510,82 +1958,362 @@
 
       <div class="f-guide">
         <div class="f-guide-head">
-          <span class="f-guide-title">Cómo se construye Celda F6 (y por qué el bloque aparece dos veces)</span>
-          <span class="f-guide-badge">Contador + Prefijo condicional</span>
+          <span class="f-guide-title">Agrupación y Diagrama de Flujo — Celda F6</span>
+          <span class="f-guide-badge">2 niveles de SI + Contador</span>
         </div>
 
-        <div class="sub-heading">1. Qué se escribe dentro de UNA sola línea (ej. pestaña 8-9)</div>
+        <div class="sub-heading">1. Qué se pone primero (y por qué aparece el bloque dos veces)</div>
+        <div class="group-map">
+          <div class="gm-row gm-if"><strong>1° =SI(</strong> B6="" , "" , <span class="gm-note">← SI #1: si no hay docente, sale vacío</span></div>
+          <div class="gm-row gm-if gm-i1"><strong>2° SI(</strong> <span class="tok tok-join" style="font-size:0.78rem;">LISTA DE HORAS CON NOTA</span> = "" , <span class="gm-note">← SI #2 (Condición): revisa si la lista quedó vacía</span></div>
+          <div class="gm-row gm-filter gm-i2"><strong>""</strong> , <span class="gm-note">← Si es VERDADERO (no hay notas): deja F6 en blanco</span></div>
+          <div class="gm-row gm-join gm-i2"><strong>"Ver nota: " &amp;</strong> <span class="tok tok-join" style="font-size:0.78rem;">LISTA DE HORAS CON NOTA</span> <span class="gm-note">← Si es FALSO (sí hay notas): pega el prefijo</span></div>
+          <div class="gm-row gm-if gm-i1"><strong>)</strong> <span class="gm-note">← Cierra SI #2</span></div>
+          <div class="gm-row gm-if"><strong>)</strong> <span class="gm-note">← Cierra SI #1</span></div>
+        </div>
+
+        <div class="sub-heading">2. Qué va dentro de UNA sola pestaña (ej. pestaña <code class="inline">'9-10'</code>)</div>
         <div class="syntax-strip">
           <span class="tok tok-if">SI(</span>
             <span class="tok tok-filter">CONTAR.SI.CONJUNTO(</span>
-              '8-9'!$A$4:$A, $F$3,
-              '8-9'!$B$4:$B, B6,
-              '8-9'!$H$4:$H, "&lt;&gt;"
+              '9-10'!$A$4:$A, $F$3,
+              '9-10'!$B$4:$B, B6,
+              '9-10'!$H$4:$H, "&lt;&gt;"
             <span class="tok tok-filter">)&gt;0</span>,
-            <span class="tok tok-ok">"8-9"</span>,
+            <span class="tok tok-ok">"9-10"</span>,
             <span class="tok tok-dim">""</span>
           <span class="tok tok-if">)</span>
         </div>
 
-        <div class="parts-grid">
-          <div class="part-card filter">
-            <span class="fn-tag filter">CONTAR.SI.CONJUNTO</span>
-            <code class="part-write">rango1, valor1, rango2, valor2, rango3, "&lt;&gt;"</code>
-            <p>Cuenta cuántas filas de esa pestaña son de la Sede (<code class="inline">$F$3</code>), del Docente (<code class="inline">B6</code>) y tienen <strong>algo escrito</strong> en Col. H (Comentarios).</p>
+        <div class="order-steps">
+          <div class="order-card filter">
+            <span class="order-pos">1° Condición</span>
+            <code class="order-code">CONTAR.SI.CONJUNTO(Sede, $F$3, Docente, B6, Col.H, "&lt;&gt;") &gt; 0</code>
+            <p>Cuenta cuántas filas del docente en esa pestaña tienen <strong>algo escrito</strong> en Col. H (Comentarios) y revisa si es mayor a 0.</p>
           </div>
-          <div class="part-card if">
-            <span class="fn-tag if">SI( conteo &gt; 0 )</span>
-            <code class="part-write">... &gt; 0 , "8-9" , ""</code>
-            <p>No copia el texto del comentario: si encontró al menos 1 nota (<code class="inline">&gt;0</code>), escribe el nombre de la pestaña (<code class="inline">"8-9"</code>); si no, deja vacío.</p>
+          <div class="order-card ok">
+            <span class="order-pos">2° Si es VERDADERO</span>
+            <code class="order-code">"9-10"</code>
+            <p>Devuelve solo el nombre de la pestaña para avisar dónde está la nota.</p>
+          </div>
+          <div class="order-card if">
+            <span class="order-pos">3° Si es FALSO</span>
+            <code class="order-code">""</code>
+            <p>No hubo comentario en esa hora, así que entrega texto vacío para que <code class="inline">TEXTJOIN</code> lo ignore.</p>
           </div>
         </div>
 
-        <div class="sub-heading">2. Cómo se agrupan y por qué se repite el bloque de 14 líneas dos veces</div>
-        <div class="group-map">
-          <div class="gm-row gm-if"><strong>=SI(</strong> B6="", "",</div>
-          <div class="gm-row gm-if gm-i1"><strong>SI(</strong> <span class="tok tok-join" style="font-size:0.78rem;">BLOQUE DE 14 LÍNEAS</span> = "", <span class="gm-note">← Bloque 1: solo revisa si quedó vacío</span></div>
-          <div class="gm-row gm-filter gm-i2"><strong>""</strong> , <span class="gm-note">← Si NO hubo notas, deja F6 limpio (no imprime "Ver nota:" solo)</span></div>
-          <div class="gm-row gm-join gm-i2"><strong>"Ver nota: " &amp;</strong> <span class="tok tok-join" style="font-size:0.78rem;">BLOQUE DE 14 LÍNEAS</span> <span class="gm-note">← Bloque 2: si SÍ hubo notas, pega el prefijo</span></div>
-          <div class="gm-row gm-if gm-i1"><strong>)</strong></div>
-          <div class="gm-row gm-if"><strong>)</strong></div>
-        </div>
-
-        <div class="sub-heading">3. Ejecución paso a paso con Juan Pérez</div>
-        <ol class="trace-list">
-          <li class="trace-item">
-            <span class="trace-num">1</span>
-            <div class="trace-body">
-              <strong>Cada línea cuenta comentarios en Col. H:</strong>
-              <div><span class="trace-out">7-8 → cuenta 0 → ""</span> <span class="trace-out">8-9 → cuenta 1 (&gt;0) → "8-9"</span> <span class="trace-out">9-10 → cuenta 0 → ""</span></div>
+        <div class="sub-heading">3. Diagrama de flujo completo</div>
+        <div class="flowchart" style="margin-bottom:0;">
+          <div class="fc-node fc-start">Inicio: Revisar notas del docente (B6) en Sede ($F$3)</div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-decision">
+            <span class="fc-node-label">Decisión 1 · SI exterior</span><br>
+            <strong>¿<code class="inline">B6 = ""</code>?</strong>
+          </div>
+          <div class="fc-split">
+            <div class="fc-col">
+              <span class="fc-edge true">✔ Si es Verdadero</span>
+              <div class="fc-leaf true">Devuelve <code class="inline">""</code> y termina.</div>
             </div>
-          </li>
-          <li class="trace-item">
-            <span class="trace-num">2</span>
-            <div class="trace-body">
-              <strong>TEXTJOIN(", ", VERDADERO, ...)</strong> junta las pestañas con nota:
-              <div><span class="trace-out">"8-9"</span></div>
+            <div class="fc-col">
+              <span class="fc-edge false">✖ Si es Falso</span>
+              <div class="fc-loop">
+                <span class="fc-loop-title">En cada una de las 14 pestañas</span>
+                <div class="fc-node fc-proc filter" style="padding:0.55rem 0.7rem;">
+                  <span class="fc-node-label">CONTAR.SI.CONJUNTO</span><br>
+                  Cuenta filas con Sede = <code class="inline">$F$3</code>, Docente = <code class="inline">B6</code> y Col. H <code class="inline">&lt;&gt;""</code>.
+                </div>
+                <div class="fc-arrow"></div>
+                <div class="fc-node fc-decision" style="padding:0.55rem 0.7rem;">
+                  <span class="fc-node-label">Decisión 2 · SI interno</span><br>
+                  ¿El conteo es <strong>&gt; 0</strong>?
+                  <div class="fc-mini-split">
+                    <div class="fc-mini-box true"><strong>✔ Verdadero</strong>Devuelve <code class="inline">"9-10"</code>, <code class="inline">"10-11"</code>, <code class="inline">"11-12"</code></div>
+                    <div class="fc-mini-box false"><strong>✖ Falso (0 notas)</strong>Devuelve <code class="inline">""</code> (ej. 7-8)</div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </li>
-          <li class="trace-item">
-            <span class="trace-num">3</span>
-            <div class="trace-body">
-              <strong>El SI exterior</strong> comprueba que <code class="inline">"8-9"</code> no está vacío, así que le antepone <code class="inline">"Ver nota: "</code>.
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-proc join">
+            <span class="fc-node-label">TEXTJOIN(", ", VERDADERO, ...)</span><br>
+            Arma la lista de pestañas con nota (ej. <code class="inline">"9-10, 10-11, 11-12"</code> o <code class="inline">""</code>).
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-decision">
+            <span class="fc-node-label">Decisión 3 · SI del prefijo</span><br>
+            <strong>¿La lista resultante quedó vacía (<code class="inline">= ""</code>)?</strong>
+          </div>
+          <div class="fc-split">
+            <div class="fc-col">
+              <span class="fc-edge true">✔ Si es Verdadero (Sin notas)</span>
+              <div class="fc-leaf true">Deja F6 en blanco (<code class="inline">""</code>) para que la tarjeta <strong>CON NOTAS</strong> no la cuente.</div>
             </div>
-          </li>
-        </ol>
-
-        <div class="f-result">
-          <span class="f-result-label">Resultado en F6</span>
-          <code>Ver nota: 8-9</code>
+            <div class="fc-col">
+              <span class="fc-edge false">✖ Si es Falso (Sí hay notas)</span>
+              <div class="fc-leaf false">Antepone <code class="inline">"Ver nota: " &amp;</code> delante de la lista de pestañas.</div>
+            </div>
+          </div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node fc-end">
+            Resultado real (Eliana Sarahí) → <code>Ver nota: 9-10, 10-11, 11-12</code>
+          </div>
         </div>
       </div>
 
       <p><strong>Formato Condicional (Fila verde al evaluar):</strong> Selecciona <code class="inline">A6:F100</code> → <em>Formato → Formato condicional</em> → <em>La fórmula personalizada es</em>: <code class="inline">=$D6=VERDADERO</code> → Fondo verde suave (<code class="inline">#d9ead3</code>).</p>
     </section>
 
-    <!-- SECCIÓN 6 -->
+    <!-- SECCIÓN 6: DICCIONARIO DE FUNCIONES -->
+    <section id="diccionario">
+      <h2>6. Diccionario de Funciones: Qué Hace y Cómo Funciona Cada Una</h2>
+      <p>Aquí tienes explicada <strong>por separado</strong> cada función y símbolo que aparece en las fórmulas de <strong>Control de encuestas</strong>, para que puedas consultarlas de forma independiente y entender exactamente por qué se usa cada pieza.</p>
+
+      <div class="dict-grid">
+        <!-- ARRAYFORMULA (Tarjeta ancha destacada) -->
+        <article class="dict-card array full">
+          <div class="dict-head">
+            <span class="fn-tag array">ARRAYFORMULA</span>
+            <span class="dict-where">Usada en: C6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Permite que fórmulas hechas para <em>una sola celda</em> (como <code class="inline">SI</code> o el operador <code class="inline">&amp;</code>) se ejecuten automáticamente sobre <strong>toda una columna completa</strong> a la vez, creando una columna virtual en memoria.</p>
+          <div class="dict-syntax">=ARRAYFORMULA("7-8 (" &amp; SI('7-8'!$D$4:$D="", "S/S", '7-8'!$D$4:$D) &amp; ")")</div>
+          <div class="dict-how">
+            <strong>¿Cómo funciona por dentro?</strong> Funciona igual que un <strong>ciclo <code class="inline">for</code></strong> en programación:
+            <ul>
+              <li>Sin <code class="inline">ARRAYFORMULA</code>, tanto <code class="inline">SI</code> como <code class="inline">&amp;</code> solo evaluarían la primera fila (<code class="inline">D4</code>).</li>
+              <li>Al envolverlos en <code class="inline">ARRAYFORMULA</code>, Google Sheets repite el cálculo en <code class="inline">D4</code>, <code class="inline">D5</code>, <code class="inline">D6</code>... hasta el final de la columna.</li>
+              <li>Entrega a <code class="inline">FILTER</code> una columna virtual con el <strong>mismo número de filas</strong> que las columnas de Sede (<code class="inline">$A$4:$A</code>) y Docente (<code class="inline">$B$4:$B</code>), para que queden alineadas fila por fila.</li>
+            </ul>
+            <div class="table-wrap" style="margin:0.65rem 0 0;">
+              <table class="compact">
+                <thead>
+                  <tr>
+                    <th>Fila</th>
+                    <th>Col. D real (<code class="inline">$D$4:$D</code>)</th>
+                    <th>Resultado del <code class="inline">SI</code></th>
+                    <th>Salida virtual del <code class="inline">ARRAYFORMULA</code></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>4</strong></td>
+                    <td><code class="inline">C13</code></td>
+                    <td><code class="inline">C13</code></td>
+                    <td><code class="inline">7-8 (C13)</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>5</strong></td>
+                    <td><em>(vacío)</em></td>
+                    <td><code class="inline">S/S</code></td>
+                    <td><code class="inline">7-8 (S/S)</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>6</strong></td>
+                    <td><code class="inline">B21</code></td>
+                    <td><code class="inline">B21</code></td>
+                    <td><code class="inline">7-8 (B21)</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- FILTER -->
+        <article class="dict-card filter">
+          <div class="dict-head">
+            <span class="fn-tag filter">FILTER</span>
+            <span class="dict-where">Usada en: Aplicadores!C4, C6, E6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Extrae únicamente las filas de un rango que cumplen una o varias condiciones al mismo tiempo.</p>
+          <div class="dict-syntax">=FILTER(rango_a_devolver, condición1, [condición2, ...])</div>
+          <div class="dict-how">
+            <strong>¿Cómo funciona?</strong> Compara fila por fila cada condición. Si todas dan <code class="inline">VERDADERO</code> en esa fila, deja pasar el dato. Si <strong>ninguna fila cumple</strong>, arroja el error <code class="inline">#N/A</code> (por eso siempre la envolvemos con <code class="inline">SI.ERROR</code>).
+          </div>
+          <div class="dict-example">
+            <strong>En C6:</strong> De las filas de <code class="inline">7-8</code>, solo deja pasar las que coinciden con la Sede (<code class="inline">$F$3</code>) y el Docente (<code class="inline">B6</code>).
+          </div>
+        </article>
+
+        <!-- SI -->
+        <article class="dict-card if">
+          <div class="dict-head">
+            <span class="fn-tag if">SI</span>
+            <span class="dict-where">Usada en: A1, A6, C6, E6, F6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Toma una decisión: evalúa una pregunta y elige entre dos caminos posibles.</p>
+          <div class="dict-syntax">=SI(condición, valor_si_VERDADERO, valor_si_FALSO)</div>
+          <div class="dict-how">
+            <strong>¿Cómo funciona?</strong> Siempre lleva 3 partes separadas por comas:
+            <ul>
+              <li><strong>1° Pregunta:</strong> ej. <code class="inline">B6=""</code> (¿está vacía?).</li>
+              <li><strong>2° Si SÍ se cumple:</strong> ej. devuelve <code class="inline">""</code>.</li>
+              <li><strong>3° Si NO se cumple:</strong> ej. calcula <code class="inline">FILA()-5</code>.</li>
+            </ul>
+          </div>
+          <div class="dict-example">
+            <strong>En A1:</strong> Si <code class="inline">D3=1</code> (100%) muestra <code class="inline">"COMPLETADO"</code>; si no, <code class="inline">"EN PROCESO"</code>.
+          </div>
+        </article>
+
+        <!-- SI.ERROR -->
+        <article class="dict-card err">
+          <div class="dict-head">
+            <span class="fn-tag err">SI.ERROR</span>
+            <span class="dict-where">Usada en: D3, C6, E6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Actúa como escudo: si una fórmula falla (<code class="inline">#N/A</code>, <code class="inline">#¡DIV/0!</code>), reemplaza el error por un valor limpio.</p>
+          <div class="dict-syntax">=SI.ERROR(fórmula_que_puede_fallar, valor_de_respaldo)</div>
+          <div class="dict-how">
+            <strong>¿Cómo funciona?</strong> Ejecuta el primer argumento. Si funciona bien, entrega su resultado intacto; si produce cualquier error, entrega el segundo argumento (como <code class="inline">""</code> o <code class="inline">0</code>).
+          </div>
+          <div class="dict-example">
+            <strong>En D3:</strong> <code class="inline">=SI.ERROR(B3/A3, 0)</code> evita <code class="inline">#¡DIV/0!</code> cuando todavía hay 0 docentes.
+          </div>
+        </article>
+
+        <!-- TEXTJOIN -->
+        <article class="dict-card join">
+          <div class="dict-head">
+            <span class="fn-tag join">TEXTJOIN</span>
+            <span class="dict-where">Usada en: C6, E6, F6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Une múltiples textos o listas en una sola celda, colocando un separador entre ellos.</p>
+          <div class="dict-syntax">=TEXTJOIN(separador, ignorar_vacíos, texto1, [texto2, ...])</div>
+          <div class="dict-how">
+            <strong>¿Cómo funciona?</strong> Su segundo parámetro (<code class="inline">VERDADERO</code>) es clave: salta todas las celdas vacías <code class="inline">""</code> para que nunca aparezcan comas sueltas como <code class="inline">", , 9-10 (N07), ,"</code>.
+          </div>
+          <div class="dict-example">
+            <strong>En C6 y E6:</strong> Usa <code class="inline">", "</code> para separar horarios y <code class="inline">" / "</code> para separar aplicadores distintos.
+          </div>
+        </article>
+
+        <!-- LLAVES { ; } -->
+        <article class="dict-card util">
+          <div class="dict-head">
+            <span class="fn-tag util">{ ; } Matrices</span>
+            <span class="dict-where">Usada en: Aplicadores!C4, E6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Las llaves <code class="inline">{ }</code> con punto y coma (<code class="inline">;</code>) apilan varios rangos o fórmulas uno debajo del otro en una sola columna virtual.</p>
+          <div class="dict-syntax">={rango_arriba; rango_abajo}</div>
+          <div class="dict-how">
+            <strong>¿Cómo funciona?</strong> En Google Sheets, la coma (<code class="inline">,</code>) dentro de llaves coloca columnas lado a lado, mientras que el punto y coma (<code class="inline">;</code>) las apila verticalmente. Todas las piezas deben tener el mismo número de columnas (1 columna en nuestro caso).
+          </div>
+          <div class="dict-example">
+            <strong>En Aplicadores!C4:</strong> <code class="inline">{A4:A; B4:B}</code> junta individuales y equipos en una sola lista.
+          </div>
+        </article>
+
+        <!-- UNIQUE -->
+        <article class="dict-card ok">
+          <div class="dict-head">
+            <span class="fn-tag ok">UNIQUE</span>
+            <span class="dict-where">Usada en: Aplicadores!C4, E6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Recibe una columna de valores y devuelve únicamente los elementos distintos, borrando cualquier duplicado.</p>
+          <div class="dict-syntax">=UNIQUE(rango_o_lista)</div>
+          <div class="dict-how">
+            <strong>¿Cómo funciona?</strong> Conserva la primera aparición de cada texto y descarta las repeticiones siguientes. Por eso requiere que los datos lleguen apilados en una sola columna (con <code class="inline">{ ; }</code>).
+          </div>
+          <div class="dict-example">
+            <strong>En E6:</strong> Si Flavio aplicó al mismo docente a las 7-8 y a las 8-9, <code class="inline">UNIQUE</code> deja solo un <code class="inline">Flavio</code>.
+          </div>
+        </article>
+
+        <!-- SORT -->
+        <article class="dict-card join">
+          <div class="dict-head">
+            <span class="fn-tag join">SORT</span>
+            <span class="dict-where">Usada en: Aplicadores!C4</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Ordena automáticamente una lista o tabla de forma ascendente (A → Z o menor a mayor).</p>
+          <div class="dict-syntax">=SORT(rango)</div>
+          <div class="dict-how">
+            <strong>¿Cómo funciona?</strong> Sin argumentos extra, ordena la primera columna de la A a la Z dinámicamente cada vez que se agrega un nuevo nombre en el catálogo.
+          </div>
+          <div class="dict-example">
+            <strong>En Aplicadores!C4:</strong> Mantiene ordenado alfabéticamente el menú desplegable de <em>¿Quién aplicó?</em>.
+          </div>
+        </article>
+
+        <!-- CONTAR.SI.CONJUNTO -->
+        <article class="dict-card filter">
+          <div class="dict-head">
+            <span class="fn-tag filter">CONTAR.SI.CONJUNTO</span>
+            <span class="dict-where">Usada en: F6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Cuenta cuántas filas cumplen <strong>múltiples condiciones a la vez</strong> (a diferencia de <code class="inline">CONTAR.SI</code>, que solo acepta una).</p>
+          <div class="dict-syntax">=CONTAR.SI.CONJUNTO(rango1, criterio1, rango2, criterio2, ...)</div>
+          <div class="dict-how">
+            <strong>¿Cómo funciona?</strong> Recibe pares de <em>(columna, condición)</em>. Devuelve un número entero (<code class="inline">0, 1, 2...</code>) que nunca produce error <code class="inline">#N/A</code>.
+          </div>
+          <div class="dict-example">
+            <strong>En F6:</strong> Cuenta filas con Sede = <code class="inline">$F$3</code>, Docente = <code class="inline">B6</code> y Comentarios <code class="inline">"&lt;&gt;"</code> (no vacío). Si el conteo es <code class="inline">&gt;0</code>, avisa esa pestaña.
+          </div>
+        </article>
+
+        <!-- CONTARA y CONTAR.SI -->
+        <article class="dict-card ok">
+          <div class="dict-head">
+            <span class="fn-tag ok">CONTARA / CONTAR.SI</span>
+            <span class="dict-where">Usada en: A3, B3, E3</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> Calculan los contadores numéricos de las tarjetas KPI superiores.</p>
+          <div class="dict-syntax">=CONTARA(B6:B)   |   =CONTAR.SI(D6:D, VERDADERO)</div>
+          <div class="dict-how">
+            <strong>Diferencia clave:</strong>
+            <ul>
+              <li><code class="inline">CONTARA</code> cuenta toda celda que no esté vacía (texto o números).</li>
+              <li><code class="inline">CONTAR.SI</code> cuenta solo las celdas que cumplen una regla (como <code class="inline">VERDADERO</code> en casillas o <code class="inline">"&lt;&gt;"</code> para celdas con texto).</li>
+            </ul>
+          </div>
+          <div class="dict-example">
+            <strong>En Control Principal:</strong> <code class="inline">A3</code> cuenta 43 docentes, <code class="inline">B3</code> cuenta 31 casillas marcadas y <code class="inline">E3</code> cuenta 4 alertas de nota.
+          </div>
+        </article>
+
+        <!-- FILA -->
+        <article class="dict-card util">
+          <div class="dict-head">
+            <span class="fn-tag util">FILA</span>
+            <span class="dict-where">Usada en: A6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Devuelve el número de fila en el que está escrita la fórmula.</p>
+          <div class="dict-syntax">=FILA()</div>
+          <div class="dict-how">
+            <strong>¿Cómo funciona?</strong> Al dejar los paréntesis vacíos, mira su propia ubicación: en <code class="inline">A6</code> vale <code class="inline">6</code>, en <code class="inline">A7</code> vale <code class="inline">7</code>. Así la numeración nunca se rompe aunque insertes o borres filas.
+          </div>
+          <div class="dict-example">
+            <strong>En A6:</strong> <code class="inline">FILA() - 5</code> genera automáticamente <code class="inline">1, 2, 3...</code> a partir de la fila 6.
+          </div>
+        </article>
+
+        <!-- &, MAYUSC y TEXTO -->
+        <article class="dict-card array">
+          <div class="dict-head">
+            <span class="fn-tag array">&amp; · MAYUSC · TEXTO</span>
+            <span class="dict-where">Usada en: A1, C6, F6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> Son las herramientas para construir mensajes dinámicos mezclando texto fijo con resultados de celdas.</p>
+          <div class="dict-syntax">="... " &amp; MAYUSC(F3) &amp; " (" &amp; TEXTO(D3, "0.0%") &amp; ")"</div>
+          <div class="dict-how">
+            <strong>Cada pieza:</strong>
+            <ul>
+              <li><code class="inline">&amp;</code> (ampersand): Pega textos uno detrás de otro.</li>
+              <li><code class="inline">MAYUSC(F3)</code>: Convierte <code class="inline">"Principal"</code> en <code class="inline">"PRINCIPAL"</code>.</li>
+              <li><code class="inline">TEXTO(D3, "0.0%")</code>: Formatea el decimal <code class="inline">0.7209</code> como <code class="inline">"72.1%"</code> antes de pegarlo en el título.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7 -->
     <section id="paso5">
-      <h2>6. Paso 5: Automatización con JavaScript (Google Apps Script)</h2>
+      <h2>7. Paso 5: Automatización con JavaScript (Google Apps Script)</h2>
       <p>Ve a <strong>Extensiones → Apps Script</strong>, borra el contenido inicial de <code class="inline">Código.gs</code> y pega el siguiente script completo. Este código resuelve 4 problemas que las fórmulas nativas no pueden hacer:</p>
       <ol class="steps">
         <li><strong>Regla de Salones (<code class="inline">N = Ejido</code> | Resto = <code class="inline">Principal</code>):</strong> Al escribir <code class="inline">n34</code> en la col. D, lo convierte a <code class="inline">N34</code> y asigna automáticamente la sede en la col. A.</li>
@@ -1876,9 +2604,9 @@ function levenshtein(a, b) {
       </div>
     </section>
 
-    <!-- SECCIÓN 7 -->
+    <!-- SECCIÓN 8 -->
     <section id="paso6">
-      <h2>7. Paso 6: Pruebas y Puesta en Marcha</h2>
+      <h2>8. Paso 6: Pruebas y Puesta en Marcha</h2>
       <div class="warn-box">
         <strong>Permisos de Google Apps Script:</strong> La primera vez que ejecutes una opción del menú <code class="inline">⚡ Encuestas</code>, Google te pedirá autorización. Haz clic en <em>Revisar permisos → Configuración avanzada → Ir a Proyecto sin título (no seguro) → Permitir</em>. Esto solo ocurre porque el script es privado y tuyo.
       </div>
@@ -1905,6 +2633,36 @@ function levenshtein(a, b) {
       setTimeout(() => btn.innerText = original, 1600);
     });
   }
+
+  // Control del menú contraíble (escritorio y celular)
+  (function () {
+    const layout = document.getElementById('pageLayout');
+    const tocDetails = document.getElementById('tocDetails');
+    const tocStateText = document.getElementById('tocStateText');
+
+    function syncMenuState() {
+      const isOpen = tocDetails.open;
+      layout.classList.toggle('menu-collapsed', !isOpen);
+      tocStateText.textContent = isOpen ? 'Ocultar' : 'Mostrar';
+    }
+
+    // En celular/tablet inicia contraído para mostrar el contenido de inmediato
+    if (window.innerWidth <= 860) {
+      tocDetails.open = false;
+    }
+    syncMenuState();
+
+    tocDetails.addEventListener('toggle', syncMenuState);
+
+    // En móvil, al tocar un enlace del menú se pliega automáticamente
+    tocDetails.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 860) {
+          tocDetails.open = false;
+        }
+      });
+    });
+  })();
 </script>
 </body>
 </html>

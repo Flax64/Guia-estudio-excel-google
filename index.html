@@ -187,6 +187,10 @@
       font-size: 0.92rem;
     }
 
+    .breakdown-box.standalone {
+      margin: 1rem 0 1.25rem;
+    }
+
     .breakdown-box .breakdown-title {
       font-weight: 700;
       color: var(--primary);
@@ -530,6 +534,28 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="warn-box">
+        <strong>¿Por qué el menú desplegable aparece vacío en este paso?</strong><br>
+        Es normal que al configurar <code class="inline">=Aplicadores!$C$4:$C</code> todavía no veas opciones en el desplegable: la columna <strong>C</strong> de la pestaña <code class="inline">Aplicadores</code> aún está vacía. Solo haz clic en <strong>Aceptar</strong>, abre <strong>Opciones avanzadas</strong> → marca <strong>Mostrar una advertencia</strong> → <strong>Listo</strong>. Las opciones aparecerán automáticamente en cuanto completes el <strong>Paso 3</strong> (escribir al menos un nombre en <code class="inline">A4</code> y pegar la fórmula en <code class="inline">C4</code>).
+      </div>
+
+      <div class="breakdown-box standalone">
+        <span class="breakdown-title">¿Qué significa <code class="inline">$A$4:$A</code> (o <code class="inline">$C$4:$C</code>) y de qué otra forma se puede escribir?</span>
+        Significa: <strong>"toma desde la fila 4 hasta el final de la columna, sin mover esta referencia si copias la regla o fórmula a otra celda"</strong>.
+        <ul>
+          <li><code class="inline">A4:A</code> <strong>(Rango abierto):</strong> Empieza en la fila 4 (saltándose los encabezados de las filas 1 a 3) y llega hasta la última fila existente. Si agregas más nombres abajo después, se incluyen solos.</li>
+          <li><code class="inline">$</code> <strong>(Referencia absoluta):</strong> "Congela" la columna (<code class="inline">$A</code>) y la fila (<code class="inline">$4</code>) para evitar que, al aplicar la regla o arrastrar una fórmula a las filas siguientes (<code class="inline">G5</code>, <code class="inline">G6</code>...), el rango se recorra por error a <code class="inline">A5:A</code>, <code class="inline">A6:A</code>, etc.</li>
+          <li><strong>Otras formas de escribirlo:</strong>
+            <ul>
+              <li><code class="inline">$A$4:$A$1000</code> <em>(Con límite fijo)</em>: Hace lo mismo, pero se detiene en la fila 1000. Es el formato que Google Sheets genera por defecto al seleccionar un rango manualmente.</li>
+              <li><code class="inline">A4:A</code> <em>(Referencia relativa, sin <code class="inline">$</code>)</em>: No recomendable en validaciones ni fórmulas que vas a arrastrar, porque la fila inicial irá cambiando al bajar.</li>
+              <li><code class="inline">$A:$A</code> <em>(Columna completa)</em>: Toma desde la fila 1 hasta el final; no conviene aquí porque metería los encabezados dentro del menú desplegable.</li>
+              <li><strong>Intervalo con nombre</strong> (ej. <code class="inline">=ListaAplicadores</code>): Desde <em>Datos → Intervalos con nombre</em> puedes bautizar <code class="inline">Aplicadores!C4:C</code> y usar ese nombre en tus fórmulas o validaciones.</li>
+            </ul>
+          </li>
+        </ul>
       </div>
     </section>
 

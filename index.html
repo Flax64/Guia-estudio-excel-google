@@ -20,6 +20,35 @@
       --warn-bg: #fffbeb;
       --warn-border: #f59e0b;
       --radius: 10px;
+
+      /* Paleta gráfica para funciones */
+      --fn-if: #1d4ed8;
+      --fn-if-bg: #eff6ff;
+      --fn-if-bd: #93c5fd;
+
+      --fn-join: #0f766e;
+      --fn-join-bg: #f0fdfa;
+      --fn-join-bd: #5eead4;
+
+      --fn-err: #b45309;
+      --fn-err-bg: #fffbeb;
+      --fn-err-bd: #fcd34d;
+
+      --fn-filter: #6d28d9;
+      --fn-filter-bg: #f5f3ff;
+      --fn-filter-bd: #c4b5fd;
+
+      --fn-array: #be123c;
+      --fn-array-bg: #fff1f2;
+      --fn-array-bd: #fda4af;
+
+      --fn-util: #4338ca;
+      --fn-util-bg: #eef2ff;
+      --fn-util-bd: #a5b4fc;
+
+      --fn-ok: #047857;
+      --fn-ok-bg: #ecfdf5;
+      --fn-ok-bd: #6ee7b7;
     }
 
     * { box-sizing: border-box; }
@@ -207,6 +236,303 @@
       margin-bottom: 0.4rem;
     }
 
+    /* ===== DIAGRAMAS GRÁFICOS DE FÓRMULAS ===== */
+    .f-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.82rem;
+    }
+
+    .f-legend-label {
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 0.25rem;
+    }
+
+    .f-diagram {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin: -0.75rem 0 1.85rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .f-diagram-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .f-diagram-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    .f-diagram-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    /* Etiquetas de función */
+    .fn-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    .fn-tag.if { background: var(--fn-if); }
+    .fn-tag.join { background: var(--fn-join); }
+    .fn-tag.err { background: var(--fn-err); }
+    .fn-tag.filter { background: var(--fn-filter); }
+    .fn-tag.array { background: var(--fn-array); }
+    .fn-tag.util { background: var(--fn-util); }
+    .fn-tag.ok { background: var(--fn-ok); }
+
+    /* Capas anidadas (Cajas tipo cebolla) */
+    .f-layer {
+      border: 1.5px solid var(--border);
+      border-left-width: 5px;
+      border-radius: 8px;
+      padding: 0.85rem 0.95rem;
+      margin-top: 0.6rem;
+      background: #ffffff;
+    }
+
+    .f-layer:first-child { margin-top: 0; }
+
+    .f-layer.if { border-color: var(--fn-if-bd); border-left-color: var(--fn-if); background: var(--fn-if-bg); }
+    .f-layer.join { border-color: var(--fn-join-bd); border-left-color: var(--fn-join); background: var(--fn-join-bg); }
+    .f-layer.err { border-color: var(--fn-err-bd); border-left-color: var(--fn-err); background: var(--fn-err-bg); }
+    .f-layer.filter { border-color: var(--fn-filter-bd); border-left-color: var(--fn-filter); background: var(--fn-filter-bg); }
+    .f-layer.array { border-color: var(--fn-array-bd); border-left-color: var(--fn-array); background: var(--fn-array-bg); }
+    .f-layer.util { border-color: var(--fn-util-bd); border-left-color: var(--fn-util); background: var(--fn-util-bg); }
+    .f-layer.ok { border-color: var(--fn-ok-bd); border-left-color: var(--fn-ok); background: var(--fn-ok-bg); }
+
+    .f-layer-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .f-layer-role {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .f-layer-desc {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .f-args {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.4rem 0 0.55rem;
+    }
+
+    .f-arg {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 6px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .f-arg strong {
+      color: var(--primary);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: block;
+    }
+
+    /* Diagrama de flujo horizontal (Pipeline) */
+    .f-flow {
+      display: flex;
+      align-items: stretch;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .f-step {
+      flex: 1 1 150px;
+      border: 1.5px solid var(--border);
+      border-top-width: 4px;
+      border-radius: 8px;
+      padding: 0.75rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .f-step.util { border-top-color: var(--fn-util); background: var(--fn-util-bg); }
+    .f-step.filter { border-top-color: var(--fn-filter); background: var(--fn-filter-bg); }
+    .f-step.ok { border-top-color: var(--fn-ok); background: var(--fn-ok-bg); }
+    .f-step.join { border-top-color: var(--fn-join); background: var(--fn-join-bg); }
+
+    .f-step-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .f-step p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .f-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 0 0.1rem;
+      user-select: none;
+    }
+
+    /* Bifurcación SI (Árbol de decisión) */
+    .f-decision {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .f-cond-box {
+      background: var(--fn-if-bg);
+      border: 1.5px solid var(--fn-if);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .f-branch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .f-branch {
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.85rem;
+      border: 1.5px solid var(--border);
+    }
+
+    .f-branch.yes {
+      background: var(--fn-ok-bg);
+      border-color: var(--fn-ok-bd);
+    }
+
+    .f-branch.no {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .f-branch-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+    }
+
+    .f-branch.yes .f-branch-badge {
+      background: var(--fn-ok);
+      color: #ffffff;
+    }
+
+    .f-branch.no .f-branch-badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Barra de ejemplo de resultado */
+    .f-result {
+      margin-top: 0.85rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .f-result-label {
+      background: #0f766e;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+      letter-spacing: 0.04em;
+    }
+
+    .f-result code {
+      font-family: "Cascadia Code", Consolas, monospace;
+      color: #5eead4;
+      font-weight: 600;
+    }
+
+    .f-repeat-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    /* Tablas */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -386,6 +712,29 @@
       .breakdown-box {
         padding: 0.85rem 0.95rem;
         font-size: 0.88rem;
+      }
+
+      .f-diagram {
+        padding: 0.8rem 0.7rem;
+      }
+
+      .f-layer {
+        padding: 0.65rem 0.65rem;
+        border-left-width: 4px;
+      }
+
+      .f-flow {
+        flex-direction: column;
+      }
+
+      .f-arrow {
+        transform: rotate(90deg);
+        padding: 0;
+        line-height: 1;
+      }
+
+      .f-branch-grid {
+        grid-template-columns: 1fr;
       }
 
       .code-header {
@@ -582,14 +931,42 @@
         </div>
         <pre>=SORT(UNIQUE(FILTER({A4:A; B4:B}, {A4:A; B4:B}&lt;&gt;"")))</pre>
       </div>
-      <div class="breakdown-box">
-        <span class="breakdown-title">Desglose de funciones (Aplicadores!C4):</span>
-        <ul>
-          <li><code class="inline">{A4:A; B4:B}</code>: Matriz vertical que apila toda la columna <strong>A</strong> (individuales) y debajo toda la columna <strong>B</strong> (equipos) en una sola lista.</li>
-          <li><code class="inline">FILTER(..., ...&lt;&gt;"")</code>: Elimina todas las celdas vacías de esa lista apilada para dejar únicamente los nombres escritos.</li>
-          <li><code class="inline">UNIQUE(...)</code>: Quita cualquier nombre repetido para que cada opción aparezca una sola vez en el menú desplegable.</li>
-          <li><code class="inline">SORT(...)</code>: Ordena la lista final alfabéticamente de la A a la Z.</li>
-        </ul>
+
+      <!-- DIAGRAMA GRÁFICO APLICADORES!C4 -->
+      <div class="f-diagram">
+        <div class="f-diagram-head">
+          <span class="f-diagram-title">Flujo visual de la fórmula (de adentro hacia afuera)</span>
+          <span class="f-diagram-hint">Pipeline de 4 pasos</span>
+        </div>
+        <div class="f-flow">
+          <div class="f-step util">
+            <span class="f-step-num">Paso 1 · Apilar</span>
+            <span class="fn-tag util">{A4:A; B4:B}</span>
+            <p>Une verticalmente la <strong>Col. A</strong> (individuales) y debajo la <strong>Col. B</strong> (equipos) en una sola columna virtual.</p>
+          </div>
+          <div class="f-arrow">→</div>
+          <div class="f-step filter">
+            <span class="f-step-num">Paso 2 · Limpiar</span>
+            <span class="fn-tag filter">FILTER ( &lt;&gt;"" )</span>
+            <p>Descarta todas las celdas vacías para conservar únicamente los nombres escritos.</p>
+          </div>
+          <div class="f-arrow">→</div>
+          <div class="f-step ok">
+            <span class="f-step-num">Paso 3 · Sin repetidos</span>
+            <span class="fn-tag ok">UNIQUE</span>
+            <p>Elimina cualquier nombre duplicado para que cada opción salga solo una vez.</p>
+          </div>
+          <div class="f-arrow">→</div>
+          <div class="f-step join">
+            <span class="f-step-num">Paso 4 · Ordenar</span>
+            <span class="fn-tag join">SORT</span>
+            <p>Ordena alfabéticamente de la <strong>A a la Z</strong> la lista lista para el desplegable.</p>
+          </div>
+        </div>
+        <div class="f-result">
+          <span class="f-result-label">Salida en C4:C</span>
+          <code>Adryeli García | Flavio Aguilar | Melissa y Elsa | Raquel</code>
+        </div>
       </div>
     </section>
 
@@ -664,6 +1041,18 @@
         <code class="inline">BUSCARV</code> solo devuelve la <em>primera</em> coincidencia. Un docente puede dar 5 clases distintas en diferentes horarios y salones. Combinar <code class="inline">FILTER</code> (filtra por Sede <code class="inline">$F$3</code> y Docente <code class="inline">B6</code>) con <code class="inline">TEXTJOIN</code> concatena todos sus horarios en una sola celda legible, ignorando las pestañas vacías gracias a <code class="inline">SI.ERROR(..., "")</code>.
       </div>
 
+      <!-- LEYENDA VISUAL DE COLORES -->
+      <div class="f-legend">
+        <span class="f-legend-label">Código de colores en los diagramas:</span>
+        <span class="fn-tag if">SI (Decisión)</span>
+        <span class="fn-tag join">TEXTJOIN (Unir)</span>
+        <span class="fn-tag err">SI.ERROR (Escudo)</span>
+        <span class="fn-tag filter">FILTER / CONTAR (Filtro)</span>
+        <span class="fn-tag array">ARRAYFORMULA (Formato)</span>
+        <span class="fn-tag util">UNIQUE / {Matriz}</span>
+      </div>
+
+      <!-- CELDA A6 -->
       <div class="code-wrapper">
         <div class="code-header">
           <span>Celda A6 — Numeración automática</span>
@@ -671,14 +1060,30 @@
         </div>
         <pre>=SI(B6="", "", FILA()-5)</pre>
       </div>
-      <div class="breakdown-box">
-        <span class="breakdown-title">Desglose de funciones (Celda A6):</span>
-        <ul>
-          <li><code class="inline">SI(B6="", "", ...)</code>: Evalúa si la celda del docente (<code class="inline">B6</code>) está vacía. Si lo está, deja <code class="inline">A6</code> en blanco para no mostrar números en filas vacías.</li>
-          <li><code class="inline">FILA()-5</code>: Devuelve el número de la fila actual y le resta 5. Como los datos inician en la fila 6, genera automáticamente <code class="inline">1, 2, 3...</code> al arrastrar hacia abajo.</li>
-        </ul>
+
+      <div class="f-diagram">
+        <div class="f-diagram-head">
+          <span class="f-diagram-title">Diagrama de decisión — Celda A6</span>
+          <span class="f-diagram-hint">Bifurcación SI</span>
+        </div>
+        <div class="f-decision">
+          <div class="f-cond-box">
+            <span class="fn-tag if">SI</span> ¿La celda del docente <code class="inline">B6</code> está vacía (<code class="inline">B6=""</code>)?
+          </div>
+          <div class="f-branch-grid">
+            <div class="f-branch yes">
+              <span class="f-branch-badge">✔ SÍ (Verdadero)</span><br>
+              Devuelve <code class="inline">""</code> (celda en blanco). Así no aparecen números sueltos en filas sin docente.
+            </div>
+            <div class="f-branch no">
+              <span class="f-branch-badge">✖ NO (Falso)</span><br>
+              Ejecuta <code class="inline">FILA() - 5</code>. Como la tabla inicia en la fila 6: <code class="inline">6 - 5 = 1</code>, <code class="inline">7 - 5 = 2</code>, etc.
+            </div>
+          </div>
+        </div>
       </div>
 
+      <!-- CELDA C6 -->
       <div class="code-wrapper">
         <div class="code-header">
           <span>Celda C6 — Consolidación de Horarios y Salones (las 14 pestañas)</span>
@@ -701,17 +1106,70 @@
   SI.ERROR(FILTER(ARRAYFORMULA("20-21 (" &amp; SI('20-21'!$D$4:$D="", "S/S", '20-21'!$D$4:$D) &amp; ")"), '20-21'!$A$4:$A=$F$3, '20-21'!$B$4:$B=B6), "")
 ))</pre>
       </div>
-      <div class="breakdown-box">
-        <span class="breakdown-title">Desglose de funciones (Celda C6):</span>
-        <ul>
-          <li><code class="inline">SI(B6="", "", ...)</code>: Si no hay docente en <code class="inline">B6</code>, evita ejecutar la búsqueda en las 14 pestañas y deja la celda vacía.</li>
-          <li><code class="inline">ARRAYFORMULA("7-8 (" &amp; SI(...="", "S/S", ...) &amp; ")")</code>: Recorre toda la columna <strong>D</strong> (Salón) de esa pestaña y arma el texto con formato <code class="inline">Hora (Salón)</code>. Si el salón está vacío, coloca <code class="inline">S/S</code> (Sin Salón).</li>
-          <li><code class="inline">FILTER(..., $A$4:$A=$F$3, $B$4:$B=B6)</code>: Extrae únicamente las filas donde la Sede (Col. A) coincide con <code class="inline">$F$3</code> y el Docente (Col. B) coincide con <code class="inline">B6</code>.</li>
-          <li><code class="inline">SI.ERROR(..., "")</code>: Si el docente no tiene clase en ese horario, <code class="inline">FILTER</code> arroja <code class="inline">#N/A</code>; esta función lo convierte en vacío (<code class="inline">""</code>).</li>
-          <li><code class="inline">TEXTJOIN(", ", VERDADERO, ...)</code>: Une todos los resultados encontrados en las 14 pestañas separados por coma y espacio. El parámetro <code class="inline">VERDADERO</code> ignora los textos vacíos.</li>
-        </ul>
+
+      <!-- DIAGRAMA GRÁFICO C6 -->
+      <div class="f-diagram">
+        <div class="f-diagram-head">
+          <span class="f-diagram-title">Anatomía por capas — Celda C6</span>
+          <span class="f-diagram-hint">Lee de afuera hacia adentro</span>
+        </div>
+
+        <div class="f-layer if">
+          <div class="f-layer-top">
+            <span class="fn-tag if">1. SI</span>
+            <span class="f-layer-role">Guardián de fila vacía</span>
+          </div>
+          <p class="f-layer-desc">Si <code class="inline">B6=""</code> (no hay docente), devuelve <code class="inline">""</code> y evita consultar las 14 pestañas. Si sí hay docente, ejecuta:</p>
+
+          <div class="f-layer join">
+            <div class="f-layer-top">
+              <span class="fn-tag join">2. TEXTJOIN</span>
+              <span class="f-layer-role">Ensamblador de horarios</span>
+            </div>
+            <div class="f-args">
+              <div class="f-arg"><strong>Separador</strong><code class="inline">", "</code> (coma y espacio)</div>
+              <div class="f-arg"><strong>Ignorar vacíos</strong><code class="inline">VERDADERO</code> (salta horas sin clase)</div>
+            </div>
+
+            <div class="f-layer err">
+              <div class="f-layer-top">
+                <span class="fn-tag err">3. SI.ERROR</span>
+                <span class="f-layer-role">Escudo contra #N/A</span>
+                <span class="f-repeat-pill">× Se repite 14 veces (7-8 a 20-21)</span>
+              </div>
+              <p class="f-layer-desc">Si el docente no tiene clase en esa hora, <code class="inline">FILTER</code> da error <code class="inline">#N/A</code>. Esta capa atrapa el error y lo cambia por <code class="inline">""</code>.</p>
+
+              <div class="f-layer filter">
+                <div class="f-layer-top">
+                  <span class="fn-tag filter">4. FILTER</span>
+                  <span class="f-layer-role">Embudo de búsqueda en cada pestaña</span>
+                </div>
+                <div class="f-args">
+                  <div class="f-arg"><strong>Condición 1 (Sede)</strong><code class="inline">$A$4:$A = $F$3</code></div>
+                  <div class="f-arg"><strong>Condición 2 (Docente)</strong><code class="inline">$B$4:$B = B6</code></div>
+                </div>
+
+                <div class="f-layer array">
+                  <div class="f-layer-top">
+                    <span class="fn-tag array">5. ARRAYFORMULA + SI</span>
+                    <span class="f-layer-role">Formateador de hora y salón</span>
+                  </div>
+                  <p class="f-layer-desc" style="margin-bottom:0;">
+                    Recorre la columna <strong>D</strong> (Salón) y construye <code class="inline">"7-8 (" &amp; Salón &amp; ")"</code>. Si la celda del salón está vacía, escribe <code class="inline">"S/S"</code> (Sin Salón).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-result">
+          <span class="f-result-label">Resultado ejemplo</span>
+          <code>7-8 (D7), 8-9 (D6), 11-12 (S/S)</code>
+        </div>
       </div>
 
+      <!-- CELDA E6 -->
       <div class="code-wrapper">
         <div class="code-header">
           <span>Celda E6 — Consolidación de "¿Quién aplicó?" (sin duplicados)</span>
@@ -734,16 +1192,62 @@
   SI.ERROR(FILTER('20-21'!$G$4:$G, '20-21'!$A$4:$A=$F$3, '20-21'!$B$4:$B=B6, '20-21'!$G$4:$G&lt;&gt;""), "")
 })))</pre>
       </div>
-      <div class="breakdown-box">
-        <span class="breakdown-title">Desglose de funciones (Celda E6):</span>
-        <ul>
-          <li><code class="inline">FILTER($G$4:$G, $A$4:$A=$F$3, $B$4:$B=B6, $G$4:$G&lt;&gt;"")</code>: Busca en cada pestaña el nombre del aplicador (Col. G) solo si coincide la sede, el docente y además la celda del aplicador no está vacía.</li>
-          <li><code class="inline">{ ... ; ... }</code>: Las llaves con punto y coma apilan los resultados de las 14 pestañas en una sola columna virtual.</li>
-          <li><code class="inline">UNIQUE(...)</code>: Elimina duplicados (por ejemplo, si el mismo aplicador evaluó al docente en dos horarios distintos, solo aparece una vez).</li>
-          <li><code class="inline">TEXTJOIN(" / ", VERDADERO, ...)</code>: Une los aplicadores únicos separados por una diagonal (<code class="inline"> / </code>), ignorando celdas vacías.</li>
-        </ul>
+
+      <!-- DIAGRAMA GRÁFICO E6 -->
+      <div class="f-diagram">
+        <div class="f-diagram-head">
+          <span class="f-diagram-title">Anatomía por capas — Celda E6</span>
+          <span class="f-diagram-hint">Con deduplicación automática</span>
+        </div>
+
+        <div class="f-layer if">
+          <div class="f-layer-top">
+            <span class="fn-tag if">1. SI(B6="")</span>
+            <span class="f-layer-role">Si no hay docente, deja la celda en blanco</span>
+          </div>
+
+          <div class="f-layer join">
+            <div class="f-layer-top">
+              <span class="fn-tag join">2. TEXTJOIN</span>
+              <span class="f-layer-role">Une nombres con diagonal <code class="inline">" / "</code> ignorando vacíos</span>
+            </div>
+
+            <div class="f-layer util">
+              <div class="f-layer-top">
+                <span class="fn-tag util">3. UNIQUE( { ... ; ... } )</span>
+                <span class="f-layer-role">Apilado vertical + eliminador de repetidos</span>
+              </div>
+              <p class="f-layer-desc">Las llaves con <code class="inline">;</code> juntan las 14 búsquedas en una sola lista y <code class="inline">UNIQUE</code> evita que un mismo aplicador aparezca dos veces si registró al maestro en dos horas.</p>
+
+              <div class="f-layer err">
+                <div class="f-layer-top">
+                  <span class="fn-tag err">4. SI.ERROR</span>
+                  <span class="f-repeat-pill">× 14 pestañas</span>
+                </div>
+
+                <div class="f-layer filter">
+                  <div class="f-layer-top">
+                    <span class="fn-tag filter">5. FILTER</span>
+                    <span class="f-layer-role">Trae la Col. G (¿Quién aplicó?) con 3 filtros</span>
+                  </div>
+                  <div class="f-args" style="margin-bottom:0;">
+                    <div class="f-arg"><strong>Filtro 1</strong>Sede = <code class="inline">$F$3</code></div>
+                    <div class="f-arg"><strong>Filtro 2</strong>Docente = <code class="inline">B6</code></div>
+                    <div class="f-arg"><strong>Filtro 3</strong>Aplicador <code class="inline">&lt;&gt; ""</code> (no vacío)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-result">
+          <span class="f-result-label">Resultado ejemplo</span>
+          <code>Flavio Aguilar / Melissa y Elsa</code>
+        </div>
       </div>
 
+      <!-- CELDA F6 -->
       <div class="code-wrapper">
         <div class="code-header">
           <span>Celda F6 — Detector de Pestañas con Notas/Comentarios</span>
@@ -781,12 +1285,59 @@
   SI(CONTAR.SI.CONJUNTO('20-21'!$A$4:$A, $F$3, '20-21'!$B$4:$B, B6, '20-21'!$H$4:$H, "&lt;&gt;")&gt;0, "20-21", "")
 )))</pre>
       </div>
-      <div class="breakdown-box">
-        <span class="breakdown-title">Desglose de funciones (Celda F6):</span>
-        <ul>
-          <li><code class="inline">CONTAR.SI.CONJUNTO(..., $H$4:$H, "&lt;&gt;")&gt;0</code>: Cuenta cuántas filas de esa pestaña pertenecen a la sede (<code class="inline">$F$3</code>), al docente (<code class="inline">B6</code>) y tienen algún texto en la columna <strong>H</strong> (Comentarios). Si el conteo es mayor a 0, devuelve el nombre de la pestaña (ej. <code class="inline">"7-8"</code>).</li>
-          <li><code class="inline">SI(TEXTJOIN(...)="", "", "Ver nota: " &amp; TEXTJOIN(...))</code>: Primero revisa si el docente tiene al menos una nota en cualquier horario. Si no tiene ninguna, deja la celda en blanco; si tiene una o más, antepone el prefijo <code class="inline">"Ver nota: "</code> seguido de las pestañas correspondientes (ej. <code class="inline">Ver nota: 8-9, 12-13</code>).</li>
-        </ul>
+
+      <!-- DIAGRAMA GRÁFICO F6 -->
+      <div class="f-diagram">
+        <div class="f-diagram-head">
+          <span class="f-diagram-title">Anatomía visual — Celda F6 (¿Por qué se repite el bloque?)</span>
+          <span class="f-diagram-hint">Detector + Prefijo condicional</span>
+        </div>
+
+        <div class="f-layer filter">
+          <div class="f-layer-top">
+            <span class="fn-tag filter">Paso A · CONTAR.SI.CONJUNTO</span>
+            <span class="f-layer-role">Revisa cada pestaña buscando comentarios</span>
+            <span class="f-repeat-pill">× 14 pestañas</span>
+          </div>
+          <div class="f-args">
+            <div class="f-arg"><strong>Criterio 1</strong>Sede = <code class="inline">$F$3</code></div>
+            <div class="f-arg"><strong>Criterio 2</strong>Docente = <code class="inline">B6</code></div>
+            <div class="f-arg"><strong>Criterio 3</strong>Col. H (Comentarios) <code class="inline">&lt;&gt; ""</code></div>
+          </div>
+          <p class="f-layer-desc" style="margin-bottom:0;">
+            Envuelto en <code class="inline">SI(conteo &gt; 0, "7-8", "")</code>: si el docente tiene al menos un comentario en esa hora, devuelve el nombre de la pestaña; si no, devuelve vacío.
+          </p>
+        </div>
+
+        <div class="f-layer join">
+          <div class="f-layer-top">
+            <span class="fn-tag join">Paso B · TEXTJOIN(", ", VERDADERO, ...)</span>
+            <span class="f-layer-role">Junta las pestañas que sí tuvieron nota</span>
+          </div>
+          <p class="f-layer-desc" style="margin-bottom:0;">Produce algo como <code class="inline">"8-9, 12-13"</code> o <code class="inline">""</code> si no hubo ningún comentario en todo el día.</p>
+        </div>
+
+        <div class="f-layer if">
+          <div class="f-layer-top">
+            <span class="fn-tag if">Paso C · SI( resultado = "" )</span>
+            <span class="f-layer-role">Decide si agrega el prefijo "Ver nota: "</span>
+          </div>
+          <div class="f-branch-grid">
+            <div class="f-branch yes">
+              <span class="f-branch-badge">✔ Sin notas (Vacío)</span><br>
+              Deja la celda limpia (<code class="inline">""</code>) para que la tarjeta KPI <strong>CON NOTAS</strong> no la cuente.
+            </div>
+            <div class="f-branch no">
+              <span class="f-branch-badge">✖ Con notas</span><br>
+              Antepone <code class="inline">"Ver nota: " &amp;</code> a la lista de pestañas encontradas.
+            </div>
+          </div>
+        </div>
+
+        <div class="f-result">
+          <span class="f-result-label">Resultado ejemplo</span>
+          <code>Ver nota: 8-9, 12-13</code>
+        </div>
       </div>
 
       <p><strong>Formato Condicional (Fila verde al evaluar):</strong> Selecciona <code class="inline">A6:F100</code> → <em>Formato → Formato condicional</em> → <em>La fórmula personalizada es</em>: <code class="inline">=$D6=VERDADERO</code> → Fondo verde suave (<code class="inline">#d9ead3</code>).</p>

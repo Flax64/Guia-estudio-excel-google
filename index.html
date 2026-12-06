@@ -170,10 +170,6 @@
       padding: 0.15rem 0.2rem;
     }
 
-    summary.toc-toggle::-webkit-details-marker {
-      font-size: 0;
-    }
-
     .toc-toggle-left {
       display: inline-flex;
       align-items: center;
@@ -673,6 +669,7 @@
     .gm-util { background: var(--fn-util-bg); border-left: 3px solid var(--fn-util); }
     .gm-err { background: var(--fn-err-bg); border-left: 3px solid var(--fn-err); }
     .gm-filter { background: var(--fn-filter-bg); border-left: 3px solid var(--fn-filter); }
+    .gm-array { background: var(--fn-array-bg); border-left: 3px solid var(--fn-array); }
 
     .gm-note {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -718,7 +715,7 @@
     }
 
     .fc-end {
-      max-width: 520px;
+      max-width: 560px;
       border-radius: 999px;
       background: #0f172a;
       color: #f8fafc;
@@ -1006,7 +1003,7 @@
       -webkit-overflow-scrolling: touch;
       font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
       font-size: 0.84rem;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     code.inline {
@@ -1183,7 +1180,7 @@
     <span class="badge">17 Pestañas Conectadas</span>
     <span class="badge">Fórmulas Reales + Diagramas de Flujo</span>
     <span class="badge">Diccionario de Funciones</span>
-    <span class="badge">Apps Script (onEdit + onOpen)</span>
+    <span class="badge">Apps Script Comentado (JS ES6+)</span>
   </div>
 </header>
 
@@ -1250,8 +1247,8 @@
             <tr>
               <td><strong>3. Tableros de Control</strong></td>
               <td><code class="inline">Control Principal</code> y <code class="inline">Control Ejido</code></td>
-              <td>Vista ejecutiva por sede: KPIs de avance, docentes únicos, todos sus horarios/salones, estatus de evaluación y alertas de notas.</td>
-              <td>Fórmulas nativas (<code class="inline">FILTER</code>, <code class="inline">TEXTJOIN</code>, <code class="inline">CONTAR.SI</code>) + Sincronización JS</td>
+              <td>Vista ejecutiva por sede: KPIs de avance, docentes únicos, todos sus horarios/salones, estatus de evaluación y enlaces directos a notas.</td>
+              <td>Fórmulas nativas (<code class="inline">FILTER</code>, <code class="inline">TEXTJOIN</code>, <code class="inline">HIPERVINCULO</code>) + Sincronización JS</td>
             </tr>
           </tbody>
         </table>
@@ -1539,7 +1536,7 @@
       <p>En la <strong>fila 5</strong> coloca los encabezados: <code class="inline">A5: No.</code> | <code class="inline">B5: Docente</code> | <code class="inline">C5: Horarios y Salones</code> | <code class="inline">D5: Evaluado</code> | <code class="inline">E5: ¿Quién aplicó?</code> | <code class="inline">F5: Pestaña / Horario con nota</code>.</p>
 
       <div class="why-box">
-        <strong>¿Tienes dudas sobre alguna función individual?</strong> Consulta la <a href="#diccionario" style="color:var(--primary); font-weight:700;">Sección 6: Diccionario de Funciones</a>, donde se explica por separado cómo funciona cada herramienta (<code class="inline">ARRAYFORMULA</code>, <code class="inline">FILTER</code>, <code class="inline">TEXTJOIN</code>, <code class="inline">SI</code>, <code class="inline">SI.ERROR</code>, <code class="inline">UNIQUE</code>, etc.).
+        <strong>¿Tienes dudas sobre alguna función individual?</strong> Consulta la <a href="#diccionario" style="color:var(--primary); font-weight:700;">Sección 6: Diccionario de Funciones</a>, donde se explica por separado cómo funciona cada herramienta (<code class="inline">ARRAYFORMULA</code>, <code class="inline">FILTER</code>, <code class="inline">HIPERVINCULO</code>, <code class="inline">INDICE</code>, <code class="inline">TEXTJOIN</code>, <code class="inline">SI</code>, <code class="inline">SI.ERROR</code>, <code class="inline">UNIQUE</code>, etc.).
       </div>
 
       <!-- TABLA DE EJEMPLO REAL DEL DOCUMENTO -->
@@ -1602,8 +1599,8 @@
         <span class="fn-tag join">TEXTJOIN (Unir)</span>
         <span class="fn-tag err">SI.ERROR (Escudo)</span>
         <span class="fn-tag filter">FILTER / CONTAR (Filtro)</span>
-        <span class="fn-tag array">ARRAYFORMULA (Formato)</span>
-        <span class="fn-tag util">UNIQUE / {Matriz}</span>
+        <span class="fn-tag array">ARRAYFORMULA / HIPERVINCULO</span>
+        <span class="fn-tag util">UNIQUE / INDICE / {Matriz}</span>
       </div>
 
       <!-- ==================== CELDA A6 ==================== -->
@@ -1917,89 +1914,105 @@
         </div>
       </div>
 
-      <!-- ==================== CELDA F6 ==================== -->
+      <!-- ==================== CELDA F6 (FÓRMULA REAL CON HIPERVINCULO) ==================== -->
       <div class="code-wrapper">
         <div class="code-header">
-          <span>Celda F6 — Detector de Pestañas con Notas/Comentarios (fórmula real)</span>
+          <span>Celda F6 — Detector con Enlace Directo a la Nota (fórmula real con HIPERVINCULO)</span>
           <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
         </div>
         <pre>=SI(B6="", "", SI(TEXTJOIN(", ", VERDADERO,
-  SI(CONTAR.SI.CONJUNTO('7-8'!$A$4:$A, $F$3, '7-8'!$B$4:$B, B6, '7-8'!$H$4:$H, "&lt;&gt;")&gt;0, "7-8", ""),
-  SI(CONTAR.SI.CONJUNTO('8-9'!$A$4:$A, $F$3, '8-9'!$B$4:$B, B6, '8-9'!$H$4:$H, "&lt;&gt;")&gt;0, "8-9", ""),
-  SI(CONTAR.SI.CONJUNTO('9-10'!$A$4:$A, $F$3, '9-10'!$B$4:$B, B6, '9-10'!$H$4:$H, "&lt;&gt;")&gt;0, "9-10", ""),
-  SI(CONTAR.SI.CONJUNTO('10-11'!$A$4:$A, $F$3, '10-11'!$B$4:$B, B6, '10-11'!$H$4:$H, "&lt;&gt;")&gt;0, "10-11", ""),
-  SI(CONTAR.SI.CONJUNTO('11-12'!$A$4:$A, $F$3, '11-12'!$B$4:$B, B6, '11-12'!$H$4:$H, "&lt;&gt;")&gt;0, "11-12", ""),
-  SI(CONTAR.SI.CONJUNTO('12-13'!$A$4:$A, $F$3, '12-13'!$B$4:$B, B6, '12-13'!$H$4:$H, "&lt;&gt;")&gt;0, "12-13", ""),
-  SI(CONTAR.SI.CONJUNTO('13-14'!$A$4:$A, $F$3, '13-14'!$B$4:$B, B6, '13-14'!$H$4:$H, "&lt;&gt;")&gt;0, "13-14", ""),
-  SI(CONTAR.SI.CONJUNTO('14-15'!$A$4:$A, $F$3, '14-15'!$B$4:$B, B6, '14-15'!$H$4:$H, "&lt;&gt;")&gt;0, "14-15", ""),
-  SI(CONTAR.SI.CONJUNTO('15-16'!$A$4:$A, $F$3, '15-16'!$B$4:$B, B6, '15-16'!$H$4:$H, "&lt;&gt;")&gt;0, "15-16", ""),
-  SI(CONTAR.SI.CONJUNTO('16-17'!$A$4:$A, $F$3, '16-17'!$B$4:$B, B6, '16-17'!$H$4:$H, "&lt;&gt;")&gt;0, "16-17", ""),
-  SI(CONTAR.SI.CONJUNTO('17-18'!$A$4:$A, $F$3, '17-18'!$B$4:$B, B6, '17-18'!$H$4:$H, "&lt;&gt;")&gt;0, "17-18", ""),
-  SI(CONTAR.SI.CONJUNTO('18-19'!$A$4:$A, $F$3, '18-19'!$B$4:$B, B6, '18-19'!$H$4:$H, "&lt;&gt;")&gt;0, "18-19", ""),
-  SI(CONTAR.SI.CONJUNTO('19-20'!$A$4:$A, $F$3, '19-20'!$B$4:$B, B6, '19-20'!$H$4:$H, "&lt;&gt;")&gt;0, "19-20", ""),
-  SI(CONTAR.SI.CONJUNTO('20-21'!$A$4:$A, $F$3, '20-21'!$B$4:$B, B6, '20-21'!$H$4:$H, "&lt;&gt;")&gt;0, "20-21", "")
-)="", "", "Ver nota: " &amp; TEXTJOIN(", ", VERDADERO,
-  SI(CONTAR.SI.CONJUNTO('7-8'!$A$4:$A, $F$3, '7-8'!$B$4:$B, B6, '7-8'!$H$4:$H, "&lt;&gt;")&gt;0, "7-8", ""),
-  SI(CONTAR.SI.CONJUNTO('8-9'!$A$4:$A, $F$3, '8-9'!$B$4:$B, B6, '8-9'!$H$4:$H, "&lt;&gt;")&gt;0, "8-9", ""),
-  SI(CONTAR.SI.CONJUNTO('9-10'!$A$4:$A, $F$3, '9-10'!$B$4:$B, B6, '9-10'!$H$4:$H, "&lt;&gt;")&gt;0, "9-10", ""),
-  SI(CONTAR.SI.CONJUNTO('10-11'!$A$4:$A, $F$3, '10-11'!$B$4:$B, B6, '10-11'!$H$4:$H, "&lt;&gt;")&gt;0, "10-11", ""),
-  SI(CONTAR.SI.CONJUNTO('11-12'!$A$4:$A, $F$3, '11-12'!$B$4:$B, B6, '11-12'!$H$4:$H, "&lt;&gt;")&gt;0, "11-12", ""),
-  SI(CONTAR.SI.CONJUNTO('12-13'!$A$4:$A, $F$3, '12-13'!$B$4:$B, B6, '12-13'!$H$4:$H, "&lt;&gt;")&gt;0, "12-13", ""),
-  SI(CONTAR.SI.CONJUNTO('13-14'!$A$4:$A, $F$3, '13-14'!$B$4:$B, B6, '13-14'!$H$4:$H, "&lt;&gt;")&gt;0, "13-14", ""),
-  SI(CONTAR.SI.CONJUNTO('14-15'!$A$4:$A, $F$3, '14-15'!$B$4:$B, B6, '14-15'!$H$4:$H, "&lt;&gt;")&gt;0, "14-15", ""),
-  SI(CONTAR.SI.CONJUNTO('15-16'!$A$4:$A, $F$3, '15-16'!$B$4:$B, B6, '15-16'!$H$4:$H, "&lt;&gt;")&gt;0, "15-16", ""),
-  SI(CONTAR.SI.CONJUNTO('16-17'!$A$4:$A, $F$3, '16-17'!$B$4:$B, B6, '16-17'!$H$4:$H, "&lt;&gt;")&gt;0, "16-17", ""),
-  SI(CONTAR.SI.CONJUNTO('17-18'!$A$4:$A, $F$3, '17-18'!$B$4:$B, B6, '17-18'!$H$4:$H, "&lt;&gt;")&gt;0, "17-18", ""),
-  SI(CONTAR.SI.CONJUNTO('18-19'!$A$4:$A, $F$3, '18-19'!$B$4:$B, B6, '18-19'!$H$4:$H, "&lt;&gt;")&gt;0, "18-19", ""),
-  SI(CONTAR.SI.CONJUNTO('19-20'!$A$4:$A, $F$3, '19-20'!$B$4:$B, B6, '19-20'!$H$4:$H, "&lt;&gt;")&gt;0, "19-20", ""),
-  SI(CONTAR.SI.CONJUNTO('20-21'!$A$4:$A, $F$3, '20-21'!$B$4:$B, B6, '20-21'!$H$4:$H, "&lt;&gt;")&gt;0, "20-21", "")
+  SI(CONTAR.SI.CONJUNTO('7-8'!$A$4:$A, $F$3, '7-8'!$B$4:$B, B6, '7-8'!$H$4:$H, "?*", '7-8'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "7-8", ""),
+  SI(CONTAR.SI.CONJUNTO('8-9'!$A$4:$A, $F$3, '8-9'!$B$4:$B, B6, '8-9'!$H$4:$H, "?*", '8-9'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "8-9", ""),
+  SI(CONTAR.SI.CONJUNTO('9-10'!$A$4:$A, $F$3, '9-10'!$B$4:$B, B6, '9-10'!$H$4:$H, "?*", '9-10'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "9-10", ""),
+  SI(CONTAR.SI.CONJUNTO('10-11'!$A$4:$A, $F$3, '10-11'!$B$4:$B, B6, '10-11'!$H$4:$H, "?*", '10-11'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "10-11", ""),
+  SI(CONTAR.SI.CONJUNTO('11-12'!$A$4:$A, $F$3, '11-12'!$B$4:$B, B6, '11-12'!$H$4:$H, "?*", '11-12'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "11-12", ""),
+  SI(CONTAR.SI.CONJUNTO('12-13'!$A$4:$A, $F$3, '12-13'!$B$4:$B, B6, '12-13'!$H$4:$H, "?*", '12-13'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "12-13", ""),
+  SI(CONTAR.SI.CONJUNTO('13-14'!$A$4:$A, $F$3, '13-14'!$B$4:$B, B6, '13-14'!$H$4:$H, "?*", '13-14'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "13-14", ""),
+  SI(CONTAR.SI.CONJUNTO('14-15'!$A$4:$A, $F$3, '14-15'!$B$4:$B, B6, '14-15'!$H$4:$H, "?*", '14-15'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "14-15", ""),
+  SI(CONTAR.SI.CONJUNTO('15-16'!$A$4:$A, $F$3, '15-16'!$B$4:$B, B6, '15-16'!$H$4:$H, "?*", '15-16'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "15-16", ""),
+  SI(CONTAR.SI.CONJUNTO('16-17'!$A$4:$A, $F$3, '16-17'!$B$4:$B, B6, '16-17'!$H$4:$H, "?*", '16-17'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "16-17", ""),
+  SI(CONTAR.SI.CONJUNTO('17-18'!$A$4:$A, $F$3, '17-18'!$B$4:$B, B6, '17-18'!$H$4:$H, "?*", '17-18'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "17-18", ""),
+  SI(CONTAR.SI.CONJUNTO('18-19'!$A$4:$A, $F$3, '18-19'!$B$4:$B, B6, '18-19'!$H$4:$H, "?*", '18-19'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "18-19", ""),
+  SI(CONTAR.SI.CONJUNTO('19-20'!$A$4:$A, $F$3, '19-20'!$B$4:$B, B6, '19-20'!$H$4:$H, "?*", '19-20'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "19-20", ""),
+  SI(CONTAR.SI.CONJUNTO('20-21'!$A$4:$A, $F$3, '20-21'!$B$4:$B, B6, '20-21'!$H$4:$H, "?*", '20-21'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "20-21", "")
+)="", "", HIPERVINCULO(
+  SI(CONTAR.SI.CONJUNTO('7-8'!$A$4:$A, $F$3, '7-8'!$B$4:$B, B6, '7-8'!$H$4:$H, "?*", '7-8'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=1&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('7-8'!$H$4:$H), '7-8'!$A$4:$A=$F$3, '7-8'!$B$4:$B=B6, '7-8'!$H$4:$H&lt;&gt;"", '7-8'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('8-9'!$A$4:$A, $F$3, '8-9'!$B$4:$B, B6, '8-9'!$H$4:$H, "?*", '8-9'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=2&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('8-9'!$H$4:$H), '8-9'!$A$4:$A=$F$3, '8-9'!$B$4:$B=B6, '8-9'!$H$4:$H&lt;&gt;"", '8-9'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('9-10'!$A$4:$A, $F$3, '9-10'!$B$4:$B, B6, '9-10'!$H$4:$H, "?*", '9-10'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=3&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('9-10'!$H$4:$H), '9-10'!$A$4:$A=$F$3, '9-10'!$B$4:$B=B6, '9-10'!$H$4:$H&lt;&gt;"", '9-10'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('10-11'!$A$4:$A, $F$3, '10-11'!$B$4:$B, B6, '10-11'!$H$4:$H, "?*", '10-11'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=4&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('10-11'!$H$4:$H), '10-11'!$A$4:$A=$F$3, '10-11'!$B$4:$B=B6, '10-11'!$H$4:$H&lt;&gt;"", '10-11'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('11-12'!$A$4:$A, $F$3, '11-12'!$B$4:$B, B6, '11-12'!$H$4:$H, "?*", '11-12'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=5&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('11-12'!$H$4:$H), '11-12'!$A$4:$A=$F$3, '11-12'!$B$4:$B=B6, '11-12'!$H$4:$H&lt;&gt;"", '11-12'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('12-13'!$A$4:$A, $F$3, '12-13'!$B$4:$B, B6, '12-13'!$H$4:$H, "?*", '12-13'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=6&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('12-13'!$H$4:$H), '12-13'!$A$4:$A=$F$3, '12-13'!$B$4:$B=B6, '12-13'!$H$4:$H&lt;&gt;"", '12-13'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('13-14'!$A$4:$A, $F$3, '13-14'!$B$4:$B, B6, '13-14'!$H$4:$H, "?*", '13-14'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=7&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('13-14'!$H$4:$H), '13-14'!$A$4:$A=$F$3, '13-14'!$B$4:$B=B6, '13-14'!$H$4:$H&lt;&gt;"", '13-14'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('14-15'!$A$4:$A, $F$3, '14-15'!$B$4:$B, B6, '14-15'!$H$4:$H, "?*", '14-15'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=8&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('14-15'!$H$4:$H), '14-15'!$A$4:$A=$F$3, '14-15'!$B$4:$B=B6, '14-15'!$H$4:$H&lt;&gt;"", '14-15'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('15-16'!$A$4:$A, $F$3, '15-16'!$B$4:$B, B6, '15-16'!$H$4:$H, "?*", '15-16'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=9&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('15-16'!$H$4:$H), '15-16'!$A$4:$A=$F$3, '15-16'!$B$4:$B=B6, '15-16'!$H$4:$H&lt;&gt;"", '15-16'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('16-17'!$A$4:$A, $F$3, '16-17'!$B$4:$B, B6, '16-17'!$H$4:$H, "?*", '16-17'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=10&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('16-17'!$H$4:$H), '16-17'!$A$4:$A=$F$3, '16-17'!$B$4:$B=B6, '16-17'!$H$4:$H&lt;&gt;"", '16-17'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('17-18'!$A$4:$A, $F$3, '17-18'!$B$4:$B, B6, '17-18'!$H$4:$H, "?*", '17-18'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=11&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('17-18'!$H$4:$H), '17-18'!$A$4:$A=$F$3, '17-18'!$B$4:$B=B6, '17-18'!$H$4:$H&lt;&gt;"", '17-18'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('18-19'!$A$4:$A, $F$3, '18-19'!$B$4:$B, B6, '18-19'!$H$4:$H, "?*", '18-19'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=12&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('18-19'!$H$4:$H), '18-19'!$A$4:$A=$F$3, '18-19'!$B$4:$B=B6, '18-19'!$H$4:$H&lt;&gt;"", '18-19'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('19-20'!$A$4:$A, $F$3, '19-20'!$B$4:$B, B6, '19-20'!$H$4:$H, "?*", '19-20'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=13&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('19-20'!$H$4:$H), '19-20'!$A$4:$A=$F$3, '19-20'!$B$4:$B=B6, '19-20'!$H$4:$H&lt;&gt;"", '19-20'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  SI(CONTAR.SI.CONJUNTO('20-21'!$A$4:$A, $F$3, '20-21'!$B$4:$B, B6, '20-21'!$H$4:$H, "?*", '20-21'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "#gid=101&amp;range=H" &amp; SI.ERROR(INDICE(FILTER(FILA('20-21'!$H$4:$H), '20-21'!$A$4:$A=$F$3, '20-21'!$B$4:$B=B6, '20-21'!$H$4:$H&lt;&gt;"", '20-21'!$H$4:$H&lt;&gt;"Nada que comentar"), 1), 4),
+  "")))))))))))))),
+  "Ver nota: " &amp; TEXTJOIN(", ", VERDADERO,
+    SI(CONTAR.SI.CONJUNTO('7-8'!$A$4:$A, $F$3, '7-8'!$B$4:$B, B6, '7-8'!$H$4:$H, "?*", '7-8'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "7-8", ""),
+    SI(CONTAR.SI.CONJUNTO('8-9'!$A$4:$A, $F$3, '8-9'!$B$4:$B, B6, '8-9'!$H$4:$H, "?*", '8-9'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "8-9", ""),
+    SI(CONTAR.SI.CONJUNTO('9-10'!$A$4:$A, $F$3, '9-10'!$B$4:$B, B6, '9-10'!$H$4:$H, "?*", '9-10'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "9-10", ""),
+    SI(CONTAR.SI.CONJUNTO('10-11'!$A$4:$A, $F$3, '10-11'!$B$4:$B, B6, '10-11'!$H$4:$H, "?*", '10-11'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "10-11", ""),
+    SI(CONTAR.SI.CONJUNTO('11-12'!$A$4:$A, $F$3, '11-12'!$B$4:$B, B6, '11-12'!$H$4:$H, "?*", '11-12'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "11-12", ""),
+    SI(CONTAR.SI.CONJUNTO('12-13'!$A$4:$A, $F$3, '12-13'!$B$4:$B, B6, '12-13'!$H$4:$H, "?*", '12-13'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "12-13", ""),
+    SI(CONTAR.SI.CONJUNTO('13-14'!$A$4:$A, $F$3, '13-14'!$B$4:$B, B6, '13-14'!$H$4:$H, "?*", '13-14'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "13-14", ""),
+    SI(CONTAR.SI.CONJUNTO('14-15'!$A$4:$A, $F$3, '14-15'!$B$4:$B, B6, '14-15'!$H$4:$H, "?*", '14-15'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "14-15", ""),
+    SI(CONTAR.SI.CONJUNTO('15-16'!$A$4:$A, $F$3, '15-16'!$B$4:$B, B6, '15-16'!$H$4:$H, "?*", '15-16'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "15-16", ""),
+    SI(CONTAR.SI.CONJUNTO('16-17'!$A$4:$A, $F$3, '16-17'!$B$4:$B, B6, '16-17'!$H$4:$H, "?*", '16-17'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "16-17", ""),
+    SI(CONTAR.SI.CONJUNTO('17-18'!$A$4:$A, $F$3, '17-18'!$B$4:$B, B6, '17-18'!$H$4:$H, "?*", '17-18'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "17-18", ""),
+    SI(CONTAR.SI.CONJUNTO('18-19'!$A$4:$A, $F$3, '18-19'!$B$4:$B, B6, '18-19'!$H$4:$H, "?*", '18-19'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "18-19", ""),
+    SI(CONTAR.SI.CONJUNTO('19-20'!$A$4:$A, $F$3, '19-20'!$B$4:$B, B6, '19-20'!$H$4:$H, "?*", '19-20'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "19-20", ""),
+    SI(CONTAR.SI.CONJUNTO('20-21'!$A$4:$A, $F$3, '20-21'!$B$4:$B, B6, '20-21'!$H$4:$H, "?*", '20-21'!$H$4:$H, "&lt;&gt;Nada que comentar")&gt;0, "20-21", "")
+  )
 )))</pre>
+      </div>
+
+      <div class="warn-box">
+        <strong>Nota sobre los <code class="inline">#gid=...</code> al replicar en un archivo nuevo:</strong> Cada pestaña en Google Sheets tiene su propio ID único al final de la URL del navegador (ej. <code class="inline">...edit#gid=123456789</code>). Si creas el libro desde cero, sustituye <code class="inline">#gid=1</code>, <code class="inline">#gid=2</code>... <code class="inline">#gid=101</code> por el <code class="inline">gid</code> real de tus pestañas <code class="inline">7-8</code> a <code class="inline">20-21</code> para que al hacer clic en <em>Ver nota: ...</em> salte directo a la celda exacta del comentario.
       </div>
 
       <div class="f-guide">
         <div class="f-guide-head">
-          <span class="f-guide-title">Agrupación y Diagrama de Flujo — Celda F6</span>
-          <span class="f-guide-badge">2 niveles de SI + Contador</span>
+          <span class="f-guide-title">Agrupación y Diagrama de Flujo — Celda F6 (con enlace directo)</span>
+          <span class="f-guide-badge">3 grandes bloques dentro de SI + HIPERVINCULO</span>
         </div>
 
-        <div class="sub-heading">1. Qué se pone primero (y por qué aparece el bloque dos veces)</div>
+        <div class="sub-heading">1. Qué se pone primero: los 3 bloques de F6</div>
         <div class="group-map">
           <div class="gm-row gm-if"><strong>1° =SI(</strong> B6="" , "" , <span class="gm-note">← SI #1: si no hay docente, sale vacío</span></div>
-          <div class="gm-row gm-if gm-i1"><strong>2° SI(</strong> <span class="tok tok-join" style="font-size:0.78rem;">LISTA DE HORAS CON NOTA</span> = "" , <span class="gm-note">← SI #2 (Condición): revisa si la lista quedó vacía</span></div>
-          <div class="gm-row gm-filter gm-i2"><strong>""</strong> , <span class="gm-note">← Si es VERDADERO (no hay notas): deja F6 en blanco</span></div>
-          <div class="gm-row gm-join gm-i2"><strong>"Ver nota: " &amp;</strong> <span class="tok tok-join" style="font-size:0.78rem;">LISTA DE HORAS CON NOTA</span> <span class="gm-note">← Si es FALSO (sí hay notas): pega el prefijo</span></div>
+          <div class="gm-row gm-if gm-i1"><strong>2° SI(</strong> <span class="tok tok-join" style="font-size:0.78rem;">BLOQUE 1: TEXTJOIN (14 pestañas)</span> = "" , <span class="gm-note">← Revisa si el docente tiene alguna nota real</span></div>
+          <div class="gm-row gm-filter gm-i2"><strong>""</strong> , <span class="gm-note">← Si es VERDADERO (sin notas): deja F6 vacío</span></div>
+          <div class="gm-row gm-array gm-i2"><strong>3° HIPERVINCULO(</strong> <span class="gm-note">← Si es FALSO (sí tiene notas): arma un enlace clicable con 2 partes:</span></div>
+          <div class="gm-row gm-util gm-i3"><span class="tok tok-util" style="font-size:0.78rem;">BLOQUE 2: 14 SI anidados</span> , <span class="gm-note">← Parte 1 (URL): busca la 1ª pestaña y fila exacta (#gid=X&amp;range=H14)</span></div>
+          <div class="gm-row gm-join gm-i3"><strong>"Ver nota: " &amp;</strong> <span class="tok tok-join" style="font-size:0.78rem;">BLOQUE 3: TEXTJOIN (14 pestañas)</span> <span class="gm-note">← Parte 2 (Texto): muestra todas las horas con nota</span></div>
+          <div class="gm-row gm-array gm-i2"><strong>)</strong> <span class="gm-note">← Cierra HIPERVINCULO</span></div>
           <div class="gm-row gm-if gm-i1"><strong>)</strong> <span class="gm-note">← Cierra SI #2</span></div>
           <div class="gm-row gm-if"><strong>)</strong> <span class="gm-note">← Cierra SI #1</span></div>
         </div>
 
-        <div class="sub-heading">2. Qué va dentro de UNA sola pestaña (ej. pestaña <code class="inline">'9-10'</code>)</div>
+        <div class="sub-heading">2. Qué hace cada pieza interna (en una sola pestaña, ej. <code class="inline">'9-10'</code>)</div>
         <div class="syntax-strip">
-          <span class="tok tok-if">SI(</span>
-            <span class="tok tok-filter">CONTAR.SI.CONJUNTO(</span>
-              '9-10'!$A$4:$A, $F$3,
-              '9-10'!$B$4:$B, B6,
-              '9-10'!$H$4:$H, "&lt;&gt;"
-            <span class="tok tok-filter">)&gt;0</span>,
-            <span class="tok tok-ok">"9-10"</span>,
-            <span class="tok tok-dim">""</span>
-          <span class="tok tok-if">)</span>
+          <span class="tok tok-array">"#gid=3&amp;range=H"</span> &amp; <span class="tok tok-err">SI.ERROR(</span><span class="tok tok-util">INDICE(</span><span class="tok tok-filter">FILTER(</span><span class="tok tok-ok">FILA('9-10'!$H$4:$H)</span>, '9-10'!$A$4:$A=$F$3, '9-10'!$B$4:$B=B6, '9-10'!$H$4:$H&lt;&gt;"", '9-10'!$H$4:$H&lt;&gt;"Nada que comentar"<span class="tok tok-filter">)</span>, 1<span class="tok tok-util">)</span>, 4<span class="tok tok-err">)</span>
         </div>
 
         <div class="order-steps">
           <div class="order-card filter">
-            <span class="order-pos">1° Condición</span>
-            <code class="order-code">CONTAR.SI.CONJUNTO(Sede, $F$3, Docente, B6, Col.H, "&lt;&gt;") &gt; 0</code>
-            <p>Cuenta cuántas filas del docente en esa pestaña tienen <strong>algo escrito</strong> en Col. H (Comentarios) y revisa si es mayor a 0.</p>
+            <span class="order-pos">Filtro inteligente</span>
+            <code class="order-code">"?*" , "&lt;&gt;Nada que comentar"</code>
+            <p><code class="inline">"?*"</code> exige al menos 1 carácter real (ignora vacíos) y <code class="inline">"&lt;&gt;Nada que comentar"</code> descarta notas genéricas sin incidencia.</p>
           </div>
-          <div class="order-card ok">
-            <span class="order-pos">2° Si es VERDADERO</span>
-            <code class="order-code">"9-10"</code>
-            <p>Devuelve solo el nombre de la pestaña para avisar dónde está la nota.</p>
+          <div class="order-card util">
+            <span class="order-pos">Localizador de fila</span>
+            <code class="order-code">INDICE(FILTER(FILA(...), ...), 1)</code>
+            <p><code class="inline">FILTER</code> devuelve los números de fila donde el maestro tiene comentario; <code class="inline">INDICE(..., 1)</code> toma la <strong>primera</strong> fila encontrada.</p>
           </div>
-          <div class="order-card if">
-            <span class="order-pos">3° Si es FALSO</span>
-            <code class="order-code">""</code>
-            <p>No hubo comentario en esa hora, así que entrega texto vacío para que <code class="inline">TEXTJOIN</code> lo ignore.</p>
+          <div class="order-card array">
+            <span class="order-pos">Salto directo</span>
+            <code class="order-code">"#gid=3&amp;range=H" &amp; fila</code>
+            <p>Construye un enlace interno (ej. <code class="inline">#gid=3&amp;range=H17</code>) para que al dar clic te lleve directo a la celda exacta de la nota.</p>
           </div>
         </div>
 
@@ -2019,46 +2032,44 @@
             <div class="fc-col">
               <span class="fc-edge false">✖ Si es Falso</span>
               <div class="fc-loop">
-                <span class="fc-loop-title">En cada una de las 14 pestañas</span>
+                <span class="fc-loop-title">Bloque 1 · Escaneo en las 14 pestañas</span>
                 <div class="fc-node fc-proc filter" style="padding:0.55rem 0.7rem;">
-                  <span class="fc-node-label">CONTAR.SI.CONJUNTO</span><br>
-                  Cuenta filas con Sede = <code class="inline">$F$3</code>, Docente = <code class="inline">B6</code> y Col. H <code class="inline">&lt;&gt;""</code>.
+                  <span class="fc-node-label">CONTAR.SI.CONJUNTO (4 reglas)</span><br>
+                  Sede = <code class="inline">$F$3</code>, Docente = <code class="inline">B6</code>, Col. H = <code class="inline">"?*"</code> y <code class="inline">&lt;&gt;"Nada que comentar"</code>.
                 </div>
                 <div class="fc-arrow"></div>
                 <div class="fc-node fc-decision" style="padding:0.55rem 0.7rem;">
-                  <span class="fc-node-label">Decisión 2 · SI interno</span><br>
-                  ¿El conteo es <strong>&gt; 0</strong>?
+                  <span class="fc-node-label">¿Conteo &gt; 0?</span>
                   <div class="fc-mini-split">
                     <div class="fc-mini-box true"><strong>✔ Verdadero</strong>Devuelve <code class="inline">"9-10"</code>, <code class="inline">"10-11"</code>, <code class="inline">"11-12"</code></div>
-                    <div class="fc-mini-box false"><strong>✖ Falso (0 notas)</strong>Devuelve <code class="inline">""</code> (ej. 7-8)</div>
+                    <div class="fc-mini-box false"><strong>✖ Falso</strong>Devuelve <code class="inline">""</code> (ej. 7-8)</div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
           <div class="fc-arrow"></div>
-          <div class="fc-node fc-proc join">
-            <span class="fc-node-label">TEXTJOIN(", ", VERDADERO, ...)</span><br>
-            Arma la lista de pestañas con nota (ej. <code class="inline">"9-10, 10-11, 11-12"</code> o <code class="inline">""</code>).
-          </div>
-          <div class="fc-arrow"></div>
           <div class="fc-node fc-decision">
-            <span class="fc-node-label">Decisión 3 · SI del prefijo</span><br>
-            <strong>¿La lista resultante quedó vacía (<code class="inline">= ""</code>)?</strong>
+            <span class="fc-node-label">Decisión 2 · SI principal</span><br>
+            <strong>¿La lista de pestañas con nota quedó vacía (<code class="inline">= ""</code>)?</strong>
           </div>
           <div class="fc-split">
             <div class="fc-col">
-              <span class="fc-edge true">✔ Si es Verdadero (Sin notas)</span>
+              <span class="fc-edge true">✔ Si es Verdadero (Sin notas reales)</span>
               <div class="fc-leaf true">Deja F6 en blanco (<code class="inline">""</code>) para que la tarjeta <strong>CON NOTAS</strong> no la cuente.</div>
             </div>
             <div class="fc-col">
               <span class="fc-edge false">✖ Si es Falso (Sí hay notas)</span>
-              <div class="fc-leaf false">Antepone <code class="inline">"Ver nota: " &amp;</code> delante de la lista de pestañas.</div>
+              <div class="fc-leaf false">
+                Arma <code class="inline">HIPERVINCULO(URL, Texto)</code>:<br>
+                • <strong>URL (Bloque 2):</strong> Toma la 1ª pestaña con nota (<code class="inline">9-10</code> → <code class="inline">#gid=3</code>) y busca su fila exacta con <code class="inline">INDICE(FILTER(FILA(...)))</code>.<br>
+                • <strong>Texto (Bloque 3):</strong> Une todas las pestañas con <code class="inline">"Ver nota: "</code>.
+              </div>
             </div>
           </div>
           <div class="fc-arrow"></div>
           <div class="fc-node fc-end">
-            Resultado real (Eliana Sarahí) → <code>Ver nota: 9-10, 10-11, 11-12</code>
+            Enlace clicable real → <code>Ver nota: 9-10, 10-11, 11-12</code> (salta a <code>#gid=3&amp;range=H17</code>)
           </div>
         </div>
       </div>
@@ -2126,7 +2137,7 @@
         <article class="dict-card filter">
           <div class="dict-head">
             <span class="fn-tag filter">FILTER</span>
-            <span class="dict-where">Usada en: Aplicadores!C4, C6, E6</span>
+            <span class="dict-where">Usada en: Aplicadores!C4, C6, E6, F6</span>
           </div>
           <p class="dict-summary"><strong>¿Qué hace?</strong> Extrae únicamente las filas de un rango que cumplen una o varias condiciones al mismo tiempo.</p>
           <div class="dict-syntax">=FILTER(rango_a_devolver, condición1, [condición2, ...])</div>
@@ -2134,7 +2145,7 @@
             <strong>¿Cómo funciona?</strong> Compara fila por fila cada condición. Si todas dan <code class="inline">VERDADERO</code> en esa fila, deja pasar el dato. Si <strong>ninguna fila cumple</strong>, arroja el error <code class="inline">#N/A</code> (por eso siempre la envolvemos con <code class="inline">SI.ERROR</code>).
           </div>
           <div class="dict-example">
-            <strong>En C6:</strong> De las filas de <code class="inline">7-8</code>, solo deja pasar las que coinciden con la Sede (<code class="inline">$F$3</code>) y el Docente (<code class="inline">B6</code>).
+            <strong>En C6 y F6:</strong> De las filas de cada pestaña, deja pasar solo las que coinciden con la Sede (<code class="inline">$F$3</code>) y el Docente (<code class="inline">B6</code>).
           </div>
         </article>
 
@@ -2163,12 +2174,12 @@
         <article class="dict-card err">
           <div class="dict-head">
             <span class="fn-tag err">SI.ERROR</span>
-            <span class="dict-where">Usada en: D3, C6, E6</span>
+            <span class="dict-where">Usada en: D3, C6, E6, F6</span>
           </div>
           <p class="dict-summary"><strong>¿Qué hace?</strong> Actúa como escudo: si una fórmula falla (<code class="inline">#N/A</code>, <code class="inline">#¡DIV/0!</code>), reemplaza el error por un valor limpio.</p>
           <div class="dict-syntax">=SI.ERROR(fórmula_que_puede_fallar, valor_de_respaldo)</div>
           <div class="dict-how">
-            <strong>¿Cómo funciona?</strong> Ejecuta el primer argumento. Si funciona bien, entrega su resultado intacto; si produce cualquier error, entrega el segundo argumento (como <code class="inline">""</code> o <code class="inline">0</code>).
+            <strong>¿Cómo funciona?</strong> Ejecuta el primer argumento. Si funciona bien, entrega su resultado intacto; si produce cualquier error, entrega el segundo argumento (como <code class="inline">""</code>, <code class="inline">0</code> o la fila <code class="inline">4</code> de respaldo en <code class="inline">F6</code>).
           </div>
           <div class="dict-example">
             <strong>En D3:</strong> <code class="inline">=SI.ERROR(B3/A3, 0)</code> evita <code class="inline">#¡DIV/0!</code> cuando todavía hay 0 docentes.
@@ -2188,6 +2199,38 @@
           </div>
           <div class="dict-example">
             <strong>En C6 y E6:</strong> Usa <code class="inline">", "</code> para separar horarios y <code class="inline">" / "</code> para separar aplicadores distintos.
+          </div>
+        </article>
+
+        <!-- HIPERVINCULO -->
+        <article class="dict-card array">
+          <div class="dict-head">
+            <span class="fn-tag array">HIPERVINCULO</span>
+            <span class="dict-where">Usada en: F6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Convierte una celda en un enlace clicable que apunta a una web o a una celda exacta dentro del mismo libro.</p>
+          <div class="dict-syntax">=HIPERVINCULO(url_o_ancla, texto_visible)</div>
+          <div class="dict-how">
+            <strong>¿Cómo funciona internamente en Sheets?</strong> Si la URL empieza con <code class="inline">#gid=ID&amp;range=H17</code>, Google Sheets salta directamente a la pestaña con ese <code class="inline">gid</code> y selecciona la celda <code class="inline">H17</code> sin abrir otra pestaña del navegador.
+          </div>
+          <div class="dict-example">
+            <strong>En F6:</strong> Muestra <code class="inline">Ver nota: 9-10, 10-11, 11-12</code> y al hacer clic te lleva directo al comentario en la pestaña <code class="inline">9-10</code>.
+          </div>
+        </article>
+
+        <!-- INDICE -->
+        <article class="dict-card util">
+          <div class="dict-head">
+            <span class="fn-tag util">INDICE</span>
+            <span class="dict-where">Usada en: F6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Extrae el elemento que ocupa una posición específica dentro de una lista o tabla.</p>
+          <div class="dict-syntax">=INDICE(lista_o_rango, posición_fila)</div>
+          <div class="dict-how">
+            <strong>¿Por qué se usa en F6?</strong> Porque un docente podría tener dos clases en la misma hora con comentarios y <code class="inline">FILTER</code> devolvería 2 números de fila (ej. <code class="inline">14</code> y <code class="inline">15</code>). <code class="inline">INDICE(..., 1)</code> garantiza tomar siempre <strong>el primer número de fila</strong> para armar un solo enlace válido.
+          </div>
+          <div class="dict-example">
+            <strong>En F6:</strong> <code class="inline">INDICE(FILTER(FILA(...), ...), 1)</code> devuelve un único número (ej. <code class="inline">17</code>) para formar <code class="inline">range=H17</code>.
           </div>
         </article>
 
@@ -2239,19 +2282,21 @@
           </div>
         </article>
 
-        <!-- CONTAR.SI.CONJUNTO -->
+        <!-- CONTAR.SI.CONJUNTO y "?*" -->
         <article class="dict-card filter">
           <div class="dict-head">
-            <span class="fn-tag filter">CONTAR.SI.CONJUNTO</span>
+            <span class="fn-tag filter">CONTAR.SI.CONJUNTO · "?*"</span>
             <span class="dict-where">Usada en: F6</span>
           </div>
           <p class="dict-summary"><strong>¿Qué hace?</strong> Cuenta cuántas filas cumplen <strong>múltiples condiciones a la vez</strong> (a diferencia de <code class="inline">CONTAR.SI</code>, que solo acepta una).</p>
           <div class="dict-syntax">=CONTAR.SI.CONJUNTO(rango1, criterio1, rango2, criterio2, ...)</div>
           <div class="dict-how">
-            <strong>¿Cómo funciona?</strong> Recibe pares de <em>(columna, condición)</em>. Devuelve un número entero (<code class="inline">0, 1, 2...</code>) que nunca produce error <code class="inline">#N/A</code>.
-          </div>
-          <div class="dict-example">
-            <strong>En F6:</strong> Cuenta filas con Sede = <code class="inline">$F$3</code>, Docente = <code class="inline">B6</code> y Comentarios <code class="inline">"&lt;&gt;"</code> (no vacío). Si el conteo es <code class="inline">&gt;0</code>, avisa esa pestaña.
+            <strong>¿Qué significa el comodín <code class="inline">"?*"</code>?</strong>
+            <ul>
+              <li><code class="inline">?</code> representa cualquier carácter obligatorio (al menos 1 letra).</li>
+              <li><code class="inline">*</code> representa cualquier cantidad de caracteres adicionales.</li>
+              <li>Juntos (<code class="inline">"?*"</code>) significan <em>"cualquier texto que NO esté vacío"</em>. Combinado con <code class="inline">"&lt;&gt;Nada que comentar"</code>, solo cuenta comentarios útiles.</li>
+            </ul>
           </div>
         </article>
 
@@ -2279,15 +2324,16 @@
         <article class="dict-card util">
           <div class="dict-head">
             <span class="fn-tag util">FILA</span>
-            <span class="dict-where">Usada en: A6</span>
+            <span class="dict-where">Usada en: A6, F6</span>
           </div>
-          <p class="dict-summary"><strong>¿Qué hace?</strong> Devuelve el número de fila en el que está escrita la fórmula.</p>
-          <div class="dict-syntax">=FILA()</div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Devuelve el número de fila de la celda actual (si va vacía) o la lista de números de fila de un rango.</p>
+          <div class="dict-syntax">=FILA()   |   =FILA('7-8'!$H$4:$H)</div>
           <div class="dict-how">
-            <strong>¿Cómo funciona?</strong> Al dejar los paréntesis vacíos, mira su propia ubicación: en <code class="inline">A6</code> vale <code class="inline">6</code>, en <code class="inline">A7</code> vale <code class="inline">7</code>. Así la numeración nunca se rompe aunque insertes o borres filas.
-          </div>
-          <div class="dict-example">
-            <strong>En A6:</strong> <code class="inline">FILA() - 5</code> genera automáticamente <code class="inline">1, 2, 3...</code> a partir de la fila 6.
+            <strong>Dos usos en este proyecto:</strong>
+            <ul>
+              <li>En <strong>A6</strong>: <code class="inline">FILA()-5</code> mira su propia fila (<code class="inline">6, 7, 8...</code>) para numerar <code class="inline">1, 2, 3...</code>.</li>
+              <li>En <strong>F6</strong>: <code class="inline">FILA('7-8'!$H$4:$H)</code> genera <code class="inline">[4, 5, 6, ...]</code> para que <code class="inline">FILTER</code> nos diga en qué fila exacta está el comentario.</li>
+            </ul>
           </div>
         </article>
 
@@ -2311,10 +2357,10 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 7 -->
+    <!-- SECCIÓN 7: APPS SCRIPT COMENTADO PARA APRENDER JS -->
     <section id="paso5">
       <h2>7. Paso 5: Automatización con JavaScript (Google Apps Script)</h2>
-      <p>Ve a <strong>Extensiones → Apps Script</strong>, borra el contenido inicial de <code class="inline">Código.gs</code> y pega el siguiente script completo. Este código resuelve 4 problemas que las fórmulas nativas no pueden hacer:</p>
+      <p>Ve a <strong>Extensiones → Apps Script</strong>, borra el contenido inicial de <code class="inline">Código.gs</code> y pega el siguiente script completo. Incluye comentarios detallados línea por línea para entender qué hace cada instrucción y <strong>por qué</strong> se escribe así en JavaScript moderno (ES6+):</p>
       <ol class="steps">
         <li><strong>Regla de Salones (<code class="inline">N = Ejido</code> | Resto = <code class="inline">Principal</code>):</strong> Al escribir <code class="inline">n34</code> en la col. D, lo convierte a <code class="inline">N34</code> y asigna automáticamente la sede en la col. A.</li>
         <li><strong>Sincronización dinámica de docentes:</strong> Si agregas, editas o cambias de sede a un docente en un horario, se actualiza automáticamente en <code class="inline">Control Principal</code> y/o <code class="inline">Control Ejido</code> sin perder las casillas ya marcadas.</li>
@@ -2324,166 +2370,272 @@
 
       <div class="code-wrapper">
         <div class="code-header">
-          <span>Código.gs — Google Apps Script completo</span>
+          <span>Código.gs — Google Apps Script completo (comentado para aprender JavaScript)</span>
           <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
         </div>
         <pre>/**
- * Sincronización automática y catálogo inteligente para "Control de encuestas"
+ * ============================================================================
+ * CONTROL DE ENCUESTAS — Google Apps Script (JavaScript)
+ * ============================================================================
+ * Este script corre en los servidores de Google y usa JavaScript moderno (ES6+)
+ * junto con la API `SpreadsheetApp` para manipular Google Sheets.
  */
+
+// `const` declara variables que NO se pueden reasignar después.
+// Por convención, las constantes globales fijas se escriben en MAYÚSCULAS.
+
+// Arreglo (Array): lista ordenada de textos (strings) con los nombres exactos de las pestañas.
 const HORARIOS = [
   '7-8','8-9','9-10','10-11','11-12','12-13','13-14',
   '14-15','15-16','16-17','17-18','18-19','19-20','20-21'
 ];
+
+// Objeto (Object): pares clave -&gt; valor. Sirve como "diccionario" para traducir
+// el nombre corto de la sede al nombre exacto de su pestaña de control.
 const CONTROLES = {
   Principal: 'Control Principal',
   Ejido: 'Control Ejido'
 };
+
 const HOJA_CATALOGO = 'Aplicadores';
 
 /**
- * 1) Menú personalizado al abrir el documento
+ * ----------------------------------------------------------------------------
+ * 1) onOpen(): Disparador reservado de Apps Script
+ * ----------------------------------------------------------------------------
+ * Google Sheets busca automáticamente una función llamada exactamente `onOpen`
+ * y la ejecuta cada vez que alguien abre el archivo.
  */
 function onOpen() {
+  // Encadenamiento de métodos (Method Chaining): cada método devuelve el mismo
+  // objeto menú para poder seguir llamando `.addItem()` uno tras otro sin
+  // crear variables intermedias.
   SpreadsheetApp.getUi()
     .createMenu('⚡ Encuestas')
+    // 1er argumento: texto visible | 2do argumento: nombre de la función a ejecutar
     .addItem('🔄 Sincronizar tablas Control ahora', 'sincronizarTablasControl')
     .addItem('🏫 Actualizar catálogo de salones', 'actualizarCatalogoSalones')
-    .addToUi();
+    .addToUi(); // Pinta el menú en la barra superior de Sheets
 }
 
 /**
- * 2) Disparador automático al editar cualquier celda
+ * ----------------------------------------------------------------------------
+ * 2) onEdit(e): Disparador automático al editar cualquier celda
+ * ----------------------------------------------------------------------------
+ * El parámetro `e` es un "objeto de evento" que Google entrega automáticamente
+ * con información de qué celda se editó (`e.range`), qué valor tenía, etc.
  */
 function onEdit(e) {
+  // Cláusula de guarda (Guard Clause): `!e || !e.range` significa
+  // "si NO existe `e` O (`||`) NO existe `e.range`".
+  // `return;` detiene la función de inmediato para evitar errores si alguien
+  // ejecuta `onEdit` manualmente desde el editor sin haber editado una celda.
   if (!e || !e.range) return;
-  const sheet = e.range.getSheet();
-  const nombreHoja = sheet.getName();
-  const fila = e.range.getRow();
-  const col = e.range.getColumn();
 
-  // A) Ediciones en pestañas de HORARIOS (fila >= 4)
-  if (HORARIOS.includes(nombreHoja) && fila >= 4) {
-    // Columna D (4): Salón -> Normaliza y asigna Sede (N = Ejido | Resto = Principal)
+  // Extraemos referencias útiles para no repetir `e.range...` muchas veces.
+  const sheet = e.range.getSheet();   // Pestaña donde ocurrió la edición
+  const nombreHoja = sheet.getName(); // Nombre de esa pestaña (string)
+  const fila = e.range.getRow();      // Número de fila editada (empieza en 1)
+  const col = e.range.getColumn();    // Número de columna editada (A=1, B=2, D=4...)
+
+  // A) Ediciones en pestañas de HORARIOS (fila &gt;= 4 para ignorar encabezados)
+  // `.includes()` devuelve `true` si `nombreHoja` existe dentro del arreglo `HORARIOS`.
+  // `&amp;&amp;` es el operador lógico "Y": ambas condiciones deben cumplirse.
+  if (HORARIOS.includes(nombreHoja) &amp;&amp; fila &gt;= 4) {
+
+    // `===` es igualdad estricta: compara valor Y tipo (4 === 4 es true; 4 === "4" es false).
+    // Columna D (4): Salón -&gt; Normaliza a mayúsculas y asigna Sede automáticamente.
     if (col === 4) {
+      // `e.range.getValue() || ''`: operador OR como valor por defecto; si la celda
+      // está vacía/null/undefined, usa `''` para evitar que `String()` devuelva `"null"`.
+      // `.trim()` quita espacios al inicio/final; `.toUpperCase()` pasa a MAYÚSCULAS.
       const salonRaw = String(e.range.getValue() || '').trim().toUpperCase();
+
+      // En JS un string con texto es "truthy" (verdadero) y `""` es "falsy" (falso).
+      // Por eso `if (salonRaw)` solo entra si realmente quedó texto después de limpiar.
       if (salonRaw) {
         e.range.setValue(salonRaw);
+
+        // Operador ternario (`condición ? valorSiTrue : valorSiFalse`):
+        // Es un `if/else` compacto en una sola línea.
+        // `.startsWith('N')` revisa si el salón empieza con la letra 'N'.
         const sede = salonRaw.startsWith('N') ? 'Ejido' : 'Principal';
+
+        // Escribe la sede en la misma `fila`, columna 1 (Columna A).
         sheet.getRange(fila, 1).setValue(sede);
         actualizarCatalogoSalones();
         sincronizarTablasControl();
       }
     }
-    // Columna A (1) o B (2): Sede o Docente -> Resincroniza tableros Control
+
+    // Columna A (1) o (`||`) Columna B (2): Sede o Docente -&gt; Resincroniza tableros Control
     if (col === 1 || col === 2) {
       sincronizarTablasControl();
     }
-    // Columna F (6): Evaluado -> Sincroniza casilla en todas las pestañas
+
+    // Columna F (6): Evaluado (casilla de verificación) -&gt; Sincroniza en todas las pestañas
     if (col === 6) {
       const docente = String(sheet.getRange(fila, 2).getValue() || '').trim();
+      // `Boolean(...)` asegura que el valor sea estrictamente `true` o `false`.
       if (docente) sincronizarEvaluado(docente, Boolean(e.range.getValue()));
     }
-    // Columna G (7): ¿Quién aplicó? -> Catálogo inteligente
+
+    // Columna G (7): ¿Quién aplicó? -&gt; Corrige errores de dedo y actualiza catálogo
     if (col === 7) {
       normalizarAplicadores(e.range);
     }
   }
 
-  // B) Ediciones en TABLEROS CONTROL (fila >= 6, Columna D = Evaluado)
-  if ((nombreHoja === CONTROLES.Principal || nombreHoja === CONTROLES.Ejido) && fila >= 6 && col === 4) {
+  // B) Ediciones en TABLEROS CONTROL (fila &gt;= 6, Columna D = Evaluado)
+  // Los paréntesis agrupan el `||` para que primero evalúe si es cualquiera de los
+  // dos tableros, y después verifique `&amp;&amp; fila &gt;= 6 &amp;&amp; col === 4`.
+  if ((nombreHoja === CONTROLES.Principal || nombreHoja === CONTROLES.Ejido) &amp;&amp; fila &gt;= 6 &amp;&amp; col === 4) {
     const docente = String(sheet.getRange(fila, 2).getValue() || '').trim();
     if (docente) sincronizarEvaluado(docente, Boolean(e.range.getValue()));
   }
 }
 
 /**
- * 3) Sincroniza la casilla "Evaluado" de un docente en todos los horarios y ambos tableros
+ * ----------------------------------------------------------------------------
+ * 3) sincronizarEvaluado(docenteObjetivo, estado)
+ * ----------------------------------------------------------------------------
+ * Recorre las 14 pestañas de horarios y ambos tableros Control para poner
+ * el mismo estado (`true`/`false`) en todas las filas donde aparezca el docente.
  */
 function sincronizarEvaluado(docenteObjetivo, estado) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.getActiveSpreadsheet(); // El libro completo actual
+  // Normalizamos una sola vez fuera de los ciclos para no repetir trabajo innecesario.
   const clave = normalizarTexto(docenteObjetivo);
 
-  // Actualizar en las 14 pestañas horarias (Col B = Docente, Col F = Evaluado)
-  HORARIOS.forEach(h => {
+  // `.forEach(h =&gt; { ... })` recorre cada elemento del arreglo `HORARIOS`.
+  // `h =&gt; { ... }` es una "función flecha" (Arrow Function), una forma corta de escribir `function(h) { ... }`.
+  HORARIOS.forEach(h =&gt; {
     const sh = ss.getSheetByName(h);
-    if (!sh || sh.getLastRow() < 4) return;
+    // Dentro de `.forEach()`, `return` salta únicamente a la siguiente pestaña (no detiene toda la función).
+    if (!sh || sh.getLastRow() &lt; 4) return;
+
+    // `getRange(filaInicio, colInicio, numFilas, numCols).getValues()`
+    // SIEMPRE devuelve una matriz 2D (arreglo de filas, y cada fila es un arreglo de columnas):
+    // ej. [ ['Juan'], ['María'], ['Pedro'] ]
     const datos = sh.getRange(4, 2, sh.getLastRow() - 3, 1).getValues();
-    datos.forEach((r, idx) => {
+
+    // El segundo parámetro `idx` es el índice base-0 (0, 1, 2...).
+    // Como empezamos a leer en la fila 4, la fila real en Sheets es `4 + idx`.
+    datos.forEach((r, idx) =&gt; {
+      // `r[0]` toma la primera (y única) columna de esa fila.
       if (normalizarTexto(r[0]) === clave) {
-        sh.getRange(4 + idx, 6).setValue(estado);
+        sh.getRange(4 + idx, 6).setValue(estado); // Columna 6 = F (Evaluado)
       }
     });
   });
 
-  // Actualizar en Control Principal y Control Ejido (Col B = Docente, Col D = Evaluado)
-  Object.values(CONTROLES).forEach(nombreCtrl => {
+  // `Object.values(CONTROLES)` convierte los valores del objeto en un arreglo:
+  // ['Control Principal', 'Control Ejido'] para poder recorrerlos con `.forEach()`.
+  Object.values(CONTROLES).forEach(nombreCtrl =&gt; {
     const sh = ss.getSheetByName(nombreCtrl);
-    if (!sh || sh.getLastRow() < 6) return;
+    if (!sh || sh.getLastRow() &lt; 6) return;
+
     const datos = sh.getRange(6, 2, sh.getLastRow() - 5, 1).getValues();
-    datos.forEach((r, idx) => {
+    datos.forEach((r, idx) =&gt; {
       if (normalizarTexto(r[0]) === clave) {
-        sh.getRange(6 + idx, 4).setValue(estado);
+        sh.getRange(6 + idx, 4).setValue(estado); // Columna 4 = D (Evaluado)
       }
     });
   });
 }
 
 /**
- * 4) Reconstruye dinámicamente las listas de docentes en Control Principal y Control Ejido
- *    conservando el estado de sus casillas "Evaluado"
+ * ----------------------------------------------------------------------------
+ * 4) sincronizarTablasControl()
+ * ----------------------------------------------------------------------------
+ * Reconstruye las listas de docentes únicos en Control Principal y Control Ejido
+ * ordenadas alfabéticamente, conservando quién ya estaba marcado como evaluado.
  */
 function sincronizarTablasControl() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  // `new Set()` es una estructura de datos de JS que guarda valores ÚNICOS:
+  // si intentas agregar el mismo docente 5 veces, el Set solo lo guarda 1 vez.
   const docentesPorSede = { Principal: new Set(), Ejido: new Set() };
+
+  // Objeto usado como "mapa" (hash map): `{ "juan perez": true }`.
+  // Buscar en un objeto por clave es instantáneo O(1).
   const estadoEvaluado = {};
 
-  // Recolectar docentes activos y su estado desde los 14 horarios
-  HORARIOS.forEach(h => {
+  // Paso 1: Recolectar docentes activos y su estado desde los 14 horarios
+  HORARIOS.forEach(h =&gt; {
     const sh = ss.getSheetByName(h);
-    if (!sh || sh.getLastRow() < 4) return;
+    if (!sh || sh.getLastRow() &lt; 4) return;
+
+    // Leemos de la Col. 1 (A) a la Col. 6 (F) en una sola llamada por rendimiento
+    // (leer en bloque es mucho más rápido que leer celda por celda).
     const filas = sh.getRange(4, 1, sh.getLastRow() - 3, 6).getValues();
-    filas.forEach(([sede, docente, , , , evaluado]) => {
+
+    // Desestructuración de arreglos (`[sede, docente, , , , evaluado]`):
+    // Extrae directamente las posiciones 0, 1 y 5 de cada fila a variables con nombre.
+    // Las comas vacías `, , ,` saltan las columnas C, D y E que aquí no necesitamos.
+    filas.forEach(([sede, docente, , , , evaluado]) =&gt; {
       const s = String(sede || '').trim();
       const d = String(docente || '').trim();
+
+      // `docentesPorSede[s]` accede dinámicamente a `Principal` o `Ejido` usando corchetes.
+      // Si la sede no es válida o no hay docente, saltamos esta fila.
       if (!d || !docentesPorSede[s]) return;
-      docentesPorSede[s].add(d);
+
+      docentesPorSede[s].add(d); // `.add()` agrega al Set sin duplicar
       if (evaluado === true) estadoEvaluado[normalizarTexto(d)] = true;
     });
   });
 
-  // Actualizar cada tablero conservando estatus previo
-  Object.entries(CONTROLES).forEach(([sede, nombreCtrl]) => {
+  // Paso 2: Escribir cada tablero conservando estatus previo
+  // `Object.entries(CONTROLES)` devuelve pares `[clave, valor]`:
+  // [ ['Principal', 'Control Principal'], ['Ejido', 'Control Ejido'] ]
+  Object.entries(CONTROLES).forEach(([sede, nombreCtrl]) =&gt; {
     const sh = ss.getSheetByName(nombreCtrl);
     if (!sh) return;
 
-    // Leer estados actuales del tablero para no perder casillas marcadas
-    if (sh.getLastRow() >= 6) {
+    // Respaldamos los checkboxes ya marcados en el tablero antes de limpiar
+    if (sh.getLastRow() &gt;= 6) {
+      // Leemos 3 columnas desde la Col. 2 (B=doc, C=horarios [se ignora], D=evalActual)
       const actuales = sh.getRange(6, 2, sh.getLastRow() - 5, 3).getValues();
-      actuales.forEach(([doc, , evalActual]) => {
-        if (doc && evalActual === true) estadoEvaluado[normalizarTexto(doc)] = true;
+      actuales.forEach(([doc, , evalActual]) =&gt; {
+        if (doc &amp;&amp; evalActual === true) estadoEvaluado[normalizarTexto(doc)] = true;
       });
     }
 
-    const listaOrdenada = Array.from(docentesPorSede[sede]).sort((a, b) => a.localeCompare(b, 'es'));
+    // `Array.from(set)` convierte el Set de vuelta en un Arreglo para poder ordenarlo.
+    // `.sort((a, b) =&gt; a.localeCompare(b, 'es'))` ordena correctamente en español
+    // (respetando acentos y la letra Ñ, algo que `.sort()` sin argumentos hace mal).
+    const listaOrdenada = Array.from(docentesPorSede[sede]).sort((a, b) =&gt; a.localeCompare(b, 'es'));
+
+    // `Math.max(...)` asegura que limpiemos todas las filas viejas y nunca pasemos 0 a `getRange`.
     const maxFilas = Math.max(sh.getLastRow() - 5, listaOrdenada.length, 1);
 
-    // Limpiar solo columna B (Docente) y D (Evaluado) sin tocar fórmulas en A, C, E, F
+    // Limpiamos SOLO Col. B y Col. D para no destruir las fórmulas nativas en A, C, E y F.
     sh.getRange(6, 2, maxFilas, 1).clearContent();
     sh.getRange(6, 4, maxFilas, 1).clearContent();
 
-    if (listaOrdenada.length > 0) {
-      const colDocentes = listaOrdenada.map(d => [d]);
-      const colChecks = listaOrdenada.map(d => [Boolean(estadoEvaluado[normalizarTexto(d)])]);
+    if (listaOrdenada.length &gt; 0) {
+      // `.map()` transforma cada elemento del arreglo en otro formato.
+      // `setValues()` exige una matriz 2D, así que convertimos `['Ana', 'Luis']`
+      // en `[ ['Ana'], ['Luis'] ]` (cada elemento envuelto en `[d]`).
+      const colDocentes = listaOrdenada.map(d =&gt; [d]);
+      const colChecks = listaOrdenada.map(d =&gt; [Boolean(estadoEvaluado[normalizarTexto(d)])]);
+
       sh.getRange(6, 2, listaOrdenada.length, 1).setValues(colDocentes);
       const rangoChecks = sh.getRange(6, 4, listaOrdenada.length, 1);
-      rangoChecks.insertCheckboxes();
+      rangoChecks.insertCheckboxes(); // Convierte las celdas en casillas interactivas
       rangoChecks.setValues(colChecks);
     }
   });
 }
 
 /**
- * 5) Catálogo inteligente de aplicadores (acepta varios separados por ",", "/", ";" o " y ")
+ * ----------------------------------------------------------------------------
+ * 5) normalizarAplicadores(range)
+ * ----------------------------------------------------------------------------
+ * Limpia lo escrito en "¿Quién aplicó?", separa equipos, corrige errores de
+ * dedo con distancia de Levenshtein y da de alta nuevos nombres en `Aplicadores`.
  */
 function normalizarAplicadores(range) {
   const valor = String(range.getValue() || '').trim();
@@ -2493,32 +2645,50 @@ function normalizarAplicadores(range) {
   const cat = ss.getSheetByName(HOJA_CATALOGO);
   if (!cat) return;
 
-  // Leer entrevistadores individuales (Col A desde fila 4)
   const lastA = Math.max(cat.getLastRow(), 4);
+
+  // `let` (en lugar de `const`) se usa cuando se planea reasignar la variable;
+  // `.flat()` aplana la matriz 2D `[ ['Ana'], ['Luis'], [''] ]` a `['Ana', 'Luis', '']`.
+  // `.filter(Boolean)` truco clásico de JS: elimina todos los valores vacíos/falsy (`""`, `null`).
   let individuales = cat.getRange(4, 1, lastA - 3, 1).getValues().flat().filter(Boolean);
 
-  // Separar entrada en personas
-  const partes = valor.split(/\s*(?:,|\/|;|\sy\s|\se\s)\s*/i).map(p => p.trim()).filter(Boolean);
-  const resueltos = partes.map(p => {
+  // Expresión Regular (RegExp) dentro de `.split(...)`:
+  // `\s*` = cero o más espacios
+  // `(?:,|\/|;|\sy\s|\se\s)` = separadores posibles: coma, diagonal `/`, punto y coma, " y ", " e "
+  // Bandera `i` = insensible a mayúsculas/minúsculas (detecta " Y " o " y ").
+  const partes = valor
+    .split(/\s*(?:,|\/|;|\sy\s|\se\s)\s*/i)
+    .map(p =&gt; p.trim())
+    .filter(Boolean);
+
+  // Para cada nombre separado, buscamos el más parecido en el catálogo.
+  const resueltos = partes.map(p =&gt; {
     const match = buscarMasParecido(p, individuales);
-    if (match) return match;
-    // Alta automática si es nuevo
+    if (match) return match; // Si encontró coincidencia, devuelve el nombre oficial
+
+    // Si es alguien completamente nuevo, lo agregamos al arreglo y a la Col. A del catálogo.
     individuales.push(p);
     cat.getRange(4 + individuales.length - 1, 1).setValue(p);
     return p;
   });
 
-  // Formatear salida limpia: "A y B" o "A, B y C"
+  // Formateo gramatical en español según cuántas personas aplicaron:
+  // 1 persona  -&gt; "Raquel"
+  // 2 personas -&gt; "Melissa y Elsa"
+  // 3+         -&gt; "Raquel, Melissa y Elsa"
   let resultadoFinal = resueltos[0];
-  if (resueltos.length === 2) resultadoFinal = resueltos.join(' y ');
-  else if (resueltos.length > 2) {
+  if (resueltos.length === 2) {
+    resultadoFinal = resueltos.join(' y ');
+  } else if (resueltos.length &gt; 2) {
+    // `.slice(0, -1)` toma todos los elementos MENOS el último.
     resultadoFinal = resueltos.slice(0, -1).join(', ') + ' y ' + resueltos[resueltos.length - 1];
   }
 
+  // Sobrescribe la celda editada con el texto ya limpio y estandarizado.
   range.setValue(resultadoFinal);
 
-  // Si es equipo (2+ personas), darlo de alta en Col B si no existe
-  if (resueltos.length >= 2) {
+  // Si fue un equipo (2 o más personas), lo registra en Col. B de `Aplicadores` si no existía.
+  if (resueltos.length &gt;= 2) {
     const equipos = cat.getRange(4, 2, Math.max(cat.getLastRow() - 3, 1), 1).getValues().flat().filter(Boolean);
     if (!equipos.includes(resultadoFinal)) {
       cat.getRange(4 + equipos.length, 2).setValue(resultadoFinal);
@@ -2527,63 +2697,114 @@ function normalizarAplicadores(range) {
 }
 
 /**
- * 6) Reúne todos los salones activos en Aplicadores!D4:D
+ * ----------------------------------------------------------------------------
+ * 6) actualizarCatalogoSalones()
+ * ----------------------------------------------------------------------------
+ * Reúne todos los salones únicos de las 14 pestañas y los escribe ordenados
+ * en `Aplicadores!D4:D`.
  */
 function actualizarCatalogoSalones() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const cat = ss.getSheetByName(HOJA_CATALOGO);
   if (!cat) return;
-  const salones = new Set();
 
-  HORARIOS.forEach(h => {
+  const salones = new Set(); // Evita duplicados automáticamente
+
+  HORARIOS.forEach(h =&gt; {
     const sh = ss.getSheetByName(h);
-    if (!sh || sh.getLastRow() < 4) return;
-    sh.getRange(4, 4, sh.getLastRow() - 3, 1).getValues().flat().forEach(s => {
+    if (!sh || sh.getLastRow() &lt; 4) return;
+
+    // Columna 4 = D (Salón)
+    sh.getRange(4, 4, sh.getLastRow() - 3, 1).getValues().flat().forEach(s =&gt; {
       const limpio = String(s || '').trim().toUpperCase();
       if (limpio) salones.add(limpio);
     });
   });
 
   const ordenados = Array.from(salones).sort();
-  if (cat.getLastRow() >= 4) cat.getRange(4, 4, cat.getLastRow() - 3, 1).clearContent();
-  if (ordenados.length > 0) {
-    cat.getRange(4, 4, ordenados.length, 1).setValues(ordenados.map(s => [s]));
+  if (cat.getLastRow() &gt;= 4) cat.getRange(4, 4, cat.getLastRow() - 3, 1).clearContent();
+  if (ordenados.length &gt; 0) {
+    cat.getRange(4, 4, ordenados.length, 1).setValues(ordenados.map(s =&gt; [s]));
   }
 }
 
-/* --- Utilidades de texto y similitud --- */
+/**
+ * ----------------------------------------------------------------------------
+ * 7) Utilidades de texto y búsqueda difusa (Fuzzy Search)
+ * ----------------------------------------------------------------------------
+ */
+
+// Convierte "Jesús Iván " -&gt; "jesus ivan" para comparar sin importar mayúsculas ni acentos.
 function normalizarTexto(txt) {
-  return String(txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  return String(txt || '')
+    .toLowerCase()
+    // `.normalize('NFD')` separa letras acentuadas en 2 caracteres: 'á' -&gt; 'a' + '´'
+    .normalize('NFD')
+    // `.replace(/[\u0300-\u036f]/g, '')` borra únicamente los signos diacríticos (acentos/tildes).
+    // La bandera `g` (global) reemplaza TODAS las apariciones, no solo la primera.
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
 }
 
+// Busca en `catalogo` el nombre más cercano a `entrada` (permite hasta 2 errores de dedo).
 function buscarMasParecido(entrada, catalogo) {
   const normIn = normalizarTexto(entrada);
   let mejor = null;
+  // `Infinity` es un número especial en JS mayor que cualquier otro número;
+  // garantiza que la primera distancia válida siempre sea menor que `mejorDist`.
   let mejorDist = Infinity;
-  catalogo.forEach(item => {
+
+  catalogo.forEach(item =&gt; {
     const normItem = normalizarTexto(item);
+
+    // Coincidencia exacta o por prefijo (ej. escribir "Flavio" coincide con "Flavio Aguilar")
     if (normItem === normIn || normItem.startsWith(normIn)) {
-      mejor = item; mejorDist = 0; return;
+      mejor = item;
+      mejorDist = 0;
+      return;
     }
+
+    // Si no hubo coincidencia directa, medimos qué tan parecidas son las palabras.
     const d = levenshtein(normIn, normItem);
-    if (d < mejorDist && d <= 2) { // Tolerancia de hasta 2 errores de dedo
+    if (d &lt; mejorDist &amp;&amp; d &lt;= 2) { // Tolerancia máxima: 2 letras diferentes
       mejorDist = d;
       mejor = item;
     }
   });
-  return mejor;
+
+  return mejor; // Devuelve el nombre oficial encontrado o `null` si nadie se parecía
 }
 
+/**
+ * Algoritmo de Distancia de Levenshtein (Programación Dinámica)
+ * Calcula el mínimo número de ediciones (insertar, borrar o sustituir 1 letra)
+ * para transformar el texto `a` en el texto `b`.
+ * Ejemplo: levenshtein("melisa", "melissa") === 1 (solo falta una "s").
+ */
 function levenshtein(a, b) {
-  const m = Array.from({ length: b.length + 1 }, (_, i) => [i]);
-  for (let j = 0; j <= a.length; j++) m[0][j] = j;
-  for (let i = 1; i <= b.length; i++) {
-    for (let j = 1; j <= a.length; j++) {
+  // Crea una matriz (tabla) donde cada fila `i` empieza con `[i]` (costo de borrar letras).
+  // `Array.from({ length: N }, (_, i) =&gt; [i])` crea `[ [0], [1], [2], ... ]`.
+  // El guion bajo `_` indica por convención un parámetro que no se va a usar.
+  const m = Array.from({ length: b.length + 1 }, (_, i) =&gt; [i]);
+
+  // Llena la primera fila `[0, 1, 2, 3, ...]` (costo de insertar letras).
+  for (let j = 0; j &lt;= a.length; j++) m[0][j] = j;
+
+  // Ciclos `for` anidados: comparan cada letra de `b` contra cada letra de `a`.
+  for (let i = 1; i &lt;= b.length; i++) {
+    for (let j = 1; j &lt;= a.length; j++) {
+      // Si las letras son iguales, no cuesta nada (copia el valor diagonal `m[i-1][j-1]`).
+      // Si son distintas, toma el camino más barato (`Math.min`) entre:
+      //   - Sustituir: m[i-1][j-1] + 1
+      //   - Insertar:  m[i][j-1] + 1
+      //   - Borrar:    m[i-1][j] + 1
       m[i][j] = b[i - 1] === a[j - 1]
         ? m[i - 1][j - 1]
         : Math.min(m[i - 1][j - 1] + 1, m[i][j - 1] + 1, m[i - 1][j] + 1);
     }
   }
+
+  // La esquina inferior derecha de la tabla contiene la distancia final mínima.
   return m[b.length][a.length];
 }</pre>
       </div>

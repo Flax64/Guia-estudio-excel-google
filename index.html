@@ -169,6 +169,32 @@
       margin: 1rem 0 1.25rem;
     }
 
+    .breakdown-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: -0.75rem 0 1.75rem;
+      font-size: 0.92rem;
+    }
+
+    .breakdown-box .breakdown-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .breakdown-box ul {
+      margin: 0.25rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .breakdown-box li {
+      margin-bottom: 0.4rem;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -407,6 +433,15 @@
         </div>
         <pre>=SORT(UNIQUE(FILTER({A4:A; B4:B}, {A4:A; B4:B}&lt;&gt;"")))</pre>
       </div>
+      <div class="breakdown-box">
+        <span class="breakdown-title">Desglose de funciones (Aplicadores!C4):</span>
+        <ul>
+          <li><code class="inline">{A4:A; B4:B}</code>: Matriz vertical que apila toda la columna <strong>A</strong> (individuales) y debajo toda la columna <strong>B</strong> (equipos) en una sola lista.</li>
+          <li><code class="inline">FILTER(..., ...&lt;&gt;"")</code>: Elimina todas las celdas vacías de esa lista apilada para dejar únicamente los nombres escritos.</li>
+          <li><code class="inline">UNIQUE(...)</code>: Quita cualquier nombre repetido para que cada opción aparezca una sola vez en el menú desplegable.</li>
+          <li><code class="inline">SORT(...)</code>: Ordena la lista final alfabéticamente de la A a la Z.</li>
+        </ul>
+      </div>
     </section>
 
     <!-- SECCIÓN 5 -->
@@ -485,6 +520,13 @@
         </div>
         <pre>=SI(B6="", "", FILA()-5)</pre>
       </div>
+      <div class="breakdown-box">
+        <span class="breakdown-title">Desglose de funciones (Celda A6):</span>
+        <ul>
+          <li><code class="inline">SI(B6="", "", ...)</code>: Evalúa si la celda del docente (<code class="inline">B6</code>) está vacía. Si lo está, deja <code class="inline">A6</code> en blanco para no mostrar números en filas vacías.</li>
+          <li><code class="inline">FILA()-5</code>: Devuelve el número de la fila actual y le resta 5. Como los datos inician en la fila 6, genera automáticamente <code class="inline">1, 2, 3...</code> al arrastrar hacia abajo.</li>
+        </ul>
+      </div>
 
       <div class="code-wrapper">
         <div class="code-header">
@@ -508,6 +550,16 @@
   SI.ERROR(FILTER(ARRAYFORMULA("20-21 (" &amp; SI('20-21'!$D$4:$D="", "S/S", '20-21'!$D$4:$D) &amp; ")"), '20-21'!$A$4:$A=$F$3, '20-21'!$B$4:$B=B6), "")
 ))</pre>
       </div>
+      <div class="breakdown-box">
+        <span class="breakdown-title">Desglose de funciones (Celda C6):</span>
+        <ul>
+          <li><code class="inline">SI(B6="", "", ...)</code>: Si no hay docente en <code class="inline">B6</code>, evita ejecutar la búsqueda en las 14 pestañas y deja la celda vacía.</li>
+          <li><code class="inline">ARRAYFORMULA("7-8 (" &amp; SI(...="", "S/S", ...) &amp; ")")</code>: Recorre toda la columna <strong>D</strong> (Salón) de esa pestaña y arma el texto con formato <code class="inline">Hora (Salón)</code>. Si el salón está vacío, coloca <code class="inline">S/S</code> (Sin Salón).</li>
+          <li><code class="inline">FILTER(..., $A$4:$A=$F$3, $B$4:$B=B6)</code>: Extrae únicamente las filas donde la Sede (Col. A) coincide con <code class="inline">$F$3</code> y el Docente (Col. B) coincide con <code class="inline">B6</code>.</li>
+          <li><code class="inline">SI.ERROR(..., "")</code>: Si el docente no tiene clase en ese horario, <code class="inline">FILTER</code> arroja <code class="inline">#N/A</code>; esta función lo convierte en vacío (<code class="inline">""</code>).</li>
+          <li><code class="inline">TEXTJOIN(", ", VERDADERO, ...)</code>: Une todos los resultados encontrados en las 14 pestañas separados por coma y espacio. El parámetro <code class="inline">VERDADERO</code> ignora los textos vacíos.</li>
+        </ul>
+      </div>
 
       <div class="code-wrapper">
         <div class="code-header">
@@ -530,6 +582,15 @@
   SI.ERROR(FILTER('19-20'!$G$4:$G, '19-20'!$A$4:$A=$F$3, '19-20'!$B$4:$B=B6, '19-20'!$G$4:$G&lt;&gt;""), "");
   SI.ERROR(FILTER('20-21'!$G$4:$G, '20-21'!$A$4:$A=$F$3, '20-21'!$B$4:$B=B6, '20-21'!$G$4:$G&lt;&gt;""), "")
 })))</pre>
+      </div>
+      <div class="breakdown-box">
+        <span class="breakdown-title">Desglose de funciones (Celda E6):</span>
+        <ul>
+          <li><code class="inline">FILTER($G$4:$G, $A$4:$A=$F$3, $B$4:$B=B6, $G$4:$G&lt;&gt;"")</code>: Busca en cada pestaña el nombre del aplicador (Col. G) solo si coincide la sede, el docente y además la celda del aplicador no está vacía.</li>
+          <li><code class="inline">{ ... ; ... }</code>: Las llaves con punto y coma apilan los resultados de las 14 pestañas en una sola columna virtual.</li>
+          <li><code class="inline">UNIQUE(...)</code>: Elimina duplicados (por ejemplo, si el mismo aplicador evaluó al docente en dos horarios distintos, solo aparece una vez).</li>
+          <li><code class="inline">TEXTJOIN(" / ", VERDADERO, ...)</code>: Une los aplicadores únicos separados por una diagonal (<code class="inline"> / </code>), ignorando celdas vacías.</li>
+        </ul>
       </div>
 
       <div class="code-wrapper">
@@ -568,6 +629,13 @@
   SI(CONTAR.SI.CONJUNTO('19-20'!$A$4:$A, $F$3, '19-20'!$B$4:$B, B6, '19-20'!$H$4:$H, "&lt;&gt;")&gt;0, "19-20", ""),
   SI(CONTAR.SI.CONJUNTO('20-21'!$A$4:$A, $F$3, '20-21'!$B$4:$B, B6, '20-21'!$H$4:$H, "&lt;&gt;")&gt;0, "20-21", "")
 )))</pre>
+      </div>
+      <div class="breakdown-box">
+        <span class="breakdown-title">Desglose de funciones (Celda F6):</span>
+        <ul>
+          <li><code class="inline">CONTAR.SI.CONJUNTO(..., $H$4:$H, "&lt;&gt;")&gt;0</code>: Cuenta cuántas filas de esa pestaña pertenecen a la sede (<code class="inline">$F$3</code>), al docente (<code class="inline">B6</code>) y tienen algún texto en la columna <strong>H</strong> (Comentarios). Si el conteo es mayor a 0, devuelve el nombre de la pestaña (ej. <code class="inline">"7-8"</code>).</li>
+          <li><code class="inline">SI(TEXTJOIN(...)="", "", "Ver nota: " &amp; TEXTJOIN(...))</code>: Primero revisa si el docente tiene al menos una nota en cualquier horario. Si no tiene ninguna, deja la celda en blanco; si tiene una o más, antepone el prefijo <code class="inline">"Ver nota: "</code> seguido de las pestañas correspondientes (ej. <code class="inline">Ver nota: 8-9, 12-13</code>).</li>
+        </ul>
       </div>
 
       <p><strong>Formato Condicional (Fila verde al evaluar):</strong> Selecciona <code class="inline">A6:F100</code> → <em>Formato → Formato condicional</em> → <em>La fórmula personalizada es</em>: <code class="inline">=$D6=VERDADERO</code> → Fondo verde suave (<code class="inline">#d9ead3</code>).</p>
@@ -815,7 +883,7 @@ function actualizarCatalogoSalones() {
 
 /* --- Utilidades de texto y similitud --- */
 function normalizarTexto(txt) {
-  return String(txt || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  return String(txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 }
 
 function buscarMasParecido(entrada, catalogo) {
@@ -848,6 +916,21 @@ function levenshtein(a, b) {
   }
   return m[b.length][a.length];
 }</pre>
+      </div>
+
+      <div class="breakdown-box">
+        <span class="breakdown-title">Desglose de cada función en Código.gs:</span>
+        <ul>
+          <li><code class="inline">onOpen()</code>: Se ejecuta automáticamente al abrir el archivo y agrega el menú superior <strong>⚡ Encuestas</strong> para ejecutar sincronizaciones manuales cuando se necesite.</li>
+          <li><code class="inline">onEdit(e)</code>: Es el "vigilante" principal; se dispara cada vez que alguien edita una celda. Detecta en qué pestaña y columna ocurrió el cambio y llama a la función correspondiente (normalizar salón, asignar sede, sincronizar casillas o corregir aplicadores).</li>
+          <li><code class="inline">sincronizarEvaluado(docenteObjetivo, estado)</code>: Recorre las 14 pestañas de horarios y ambos tableros de control buscando al docente editado para marcar o desmarcar todas sus casillas <em>Evaluado</em> al mismo tiempo.</li>
+          <li><code class="inline">sincronizarTablasControl()</code>: Lee todos los docentes activos de las 14 pestañas, los agrupa por sede sin duplicados, los ordena alfabéticamente y actualiza las columnas <strong>B</strong> (Docente) y <strong>D</strong> (Evaluado) en <code class="inline">Control Principal</code> y <code class="inline">Control Ejido</code> sin borrar las fórmulas de las demás columnas.</li>
+          <li><code class="inline">normalizarAplicadores(range)</code>: Toma el texto escrito en <em>¿Quién aplicó?</em>, lo divide si hay varios nombres, corrige cada uno contra el catálogo de <code class="inline">Aplicadores</code>, da de alta nombres nuevos automáticamente y guarda combinaciones de 2 o más personas en la columna de equipos.</li>
+          <li><code class="inline">actualizarCatalogoSalones()</code>: Recopila todos los salones escritos en las 14 pestañas de horarios, los pasa a mayúsculas, elimina duplicados y actualiza la columna <strong>D</strong> de la pestaña <code class="inline">Aplicadores</code>.</li>
+          <li><code class="inline">normalizarTexto(txt)</code>: Función auxiliar que convierte texto a minúsculas, elimina acentos/diacríticos y quita espacios extra para comparar nombres sin que fallen por ortografía.</li>
+          <li><code class="inline">buscarMasParecido(entrada, catalogo)</code>: Busca coincidencias exactas, por inicio de palabra o con hasta 2 errores de escritura dentro del catálogo de entrevistadores.</li>
+          <li><code class="inline">levenshtein(a, b)</code>: Algoritmo matemático que calcula la "distancia" (cantidad de letras insertadas, borradas o sustituidas) entre dos palabras para permitir la tolerancia a errores de dedo en <code class="inline">buscarMasParecido</code>.</li>
+        </ul>
       </div>
     </section>
 

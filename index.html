@@ -24,12 +24,17 @@
 
     * { box-sizing: border-box; }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
     }
 
     header {
@@ -44,6 +49,7 @@
       font-size: 2.1rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
     header p {
@@ -80,9 +86,9 @@
       align-items: start;
     }
 
-    @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; }
-      nav.toc { position: static; }
+    nav.toc,
+    main {
+      min-width: 0;
     }
 
     nav.toc {
@@ -116,7 +122,7 @@
       color: var(--text);
       font-size: 0.92rem;
       display: block;
-      padding: 0.25rem 0.5rem;
+      padding: 0.35rem 0.5rem;
       border-radius: 6px;
       transition: background 0.15s, color 0.15s;
     }
@@ -134,12 +140,14 @@
       padding: 2rem;
       margin-bottom: 1.75rem;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      overflow-wrap: break-word;
     }
 
     h2 {
       margin-top: 0;
       color: var(--primary);
       font-size: 1.5rem;
+      line-height: 1.3;
       border-bottom: 2px solid var(--primary-light);
       padding-bottom: 0.5rem;
     }
@@ -195,11 +203,21 @@
       margin-bottom: 0.4rem;
     }
 
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1rem 0 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 1rem 0 1.5rem;
+      margin: 0;
       font-size: 0.92rem;
+      min-width: 560px;
     }
 
     th, td {
@@ -222,28 +240,31 @@
     .code-wrapper {
       position: relative;
       margin: 1rem 0 1.5rem;
+      max-width: 100%;
     }
 
     .code-header {
       background: #1e293b;
       color: #cbd5e1;
-      padding: 0.45rem 1rem;
+      padding: 0.5rem 1rem;
       border-radius: 8px 8px 0 0;
       font-size: 0.8rem;
       font-weight: 600;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.75rem;
     }
 
     .copy-btn {
       background: #334155;
       color: #ffffff;
       border: none;
-      padding: 0.25rem 0.65rem;
+      padding: 0.35rem 0.75rem;
       border-radius: 5px;
       font-size: 0.78rem;
       cursor: pointer;
+      flex-shrink: 0;
       transition: background 0.15s;
     }
 
@@ -256,8 +277,9 @@
       padding: 1rem 1.15rem;
       border-radius: 0 0 8px 8px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       line-height: 1.5;
     }
 
@@ -267,7 +289,9 @@
       padding: 0.12rem 0.4rem;
       border-radius: 4px;
       font-family: Consolas, monospace;
-      font-size: 0.88em;
+      font-size: 0.86em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     ol.steps {
@@ -284,6 +308,101 @@
       font-size: 0.88rem;
       padding: 1.5rem;
       border-top: 1px solid var(--border);
+    }
+
+    /* Tablet */
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin: 1.25rem auto;
+      }
+
+      nav.toc {
+        position: static;
+      }
+
+      nav.toc ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      nav.toc li {
+        margin-bottom: 0;
+      }
+
+      nav.toc a {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        font-size: 0.85rem;
+        padding: 0.35rem 0.65rem;
+      }
+    }
+
+    /* Celular */
+    @media (max-width: 600px) {
+      header {
+        padding: 2rem 1rem;
+      }
+
+      header h1 {
+        font-size: 1.45rem;
+      }
+
+      header p {
+        font-size: 0.95rem;
+      }
+
+      .badge {
+        font-size: 0.76rem;
+        padding: 0.25rem 0.6rem;
+      }
+
+      .layout {
+        padding: 0 0.75rem 2.5rem;
+        margin: 1rem auto;
+      }
+
+      main section {
+        padding: 1.15rem 1rem;
+        margin-bottom: 1.25rem;
+      }
+
+      h2 {
+        font-size: 1.22rem;
+      }
+
+      h3 {
+        font-size: 1.03rem;
+      }
+
+      .why-box,
+      .warn-box,
+      .breakdown-box {
+        padding: 0.85rem 0.95rem;
+        font-size: 0.88rem;
+      }
+
+      .code-header {
+        padding: 0.45rem 0.75rem;
+        font-size: 0.76rem;
+      }
+
+      pre {
+        padding: 0.85rem;
+        font-size: 0.78rem;
+      }
+
+      th, td {
+        padding: 0.5rem 0.65rem;
+        font-size: 0.84rem;
+      }
+
+      ol.steps,
+      ul {
+        padding-left: 1.15rem;
+      }
     }
   </style>
 </head>
@@ -325,36 +444,38 @@
         Las <strong>fórmulas nativas</strong> son ideales para <em>leer, filtrar y resumir</em> datos en tiempo real (como calcular porcentajes de avance o listar todos los salones de un docente). Sin embargo, las fórmulas <strong>no pueden modificar celdas de forma bidireccional</strong> ni corregir texto escrito por humanos. Ahí entra <strong>Google Apps Script (JavaScript)</strong>: automatiza la captura, sincroniza casillas de verificación entre pestañas y mantiene un catálogo limpio sin intervención manual.
       </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Capa</th>
-            <th>Pestañas</th>
-            <th>Responsabilidad</th>
-            <th>Tecnología Principal</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. Operación (Captura)</strong></td>
-            <td><code class="inline">7-8</code> hasta <code class="inline">20-21</code> (14 pestañas)</td>
-            <td>Registro diario por bloque horario: docente, materia, salón, quién aplicó y comentarios.</td>
-            <td>Validación de datos + Apps Script (<code class="inline">onEdit</code>)</td>
-          </tr>
-          <tr>
-            <td><strong>2. Catálogo Maestro</strong></td>
-            <td><code class="inline">Aplicadores</code></td>
-            <td>Centraliza entrevistadores individuales, equipos combinados y salones activos para evitar errores de dedo.</td>
-            <td>Apps Script (búsqueda difusa y alta automática)</td>
-          </tr>
-          <tr>
-            <td><strong>3. Tableros de Control</strong></td>
-            <td><code class="inline">Control Principal</code> y <code class="inline">Control Ejido</code></td>
-            <td>Vista ejecutiva por sede: KPIs de avance, docentes únicos, todos sus horarios/salones, estatus de evaluación y alertas de notas.</td>
-            <td>Fórmulas nativas (<code class="inline">FILTER</code>, <code class="inline">TEXTJOIN</code>, <code class="inline">CONTAR.SI</code>) + Sincronización JS</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capa</th>
+              <th>Pestañas</th>
+              <th>Responsabilidad</th>
+              <th>Tecnología Principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Operación (Captura)</strong></td>
+              <td><code class="inline">7-8</code> hasta <code class="inline">20-21</code> (14 pestañas)</td>
+              <td>Registro diario por bloque horario: docente, materia, salón, quién aplicó y comentarios.</td>
+              <td>Validación de datos + Apps Script (<code class="inline">onEdit</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Catálogo Maestro</strong></td>
+              <td><code class="inline">Aplicadores</code></td>
+              <td>Centraliza entrevistadores individuales, equipos combinados y salones activos para evitar errores de dedo.</td>
+              <td>Apps Script (búsqueda difusa y alta automática)</td>
+            </tr>
+            <tr>
+              <td><strong>3. Tableros de Control</strong></td>
+              <td><code class="inline">Control Principal</code> y <code class="inline">Control Ejido</code></td>
+              <td>Vista ejecutiva por sede: KPIs de avance, docentes únicos, todos sus horarios/salones, estatus de evaluación y alertas de notas.</td>
+              <td>Fórmulas nativas (<code class="inline">FILTER</code>, <code class="inline">TEXTJOIN</code>, <code class="inline">CONTAR.SI</code>) + Sincronización JS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- SECCIÓN 2 -->
@@ -377,37 +498,39 @@
       <h2>3. Paso 2: Diseñar las Pestañas de Horarios (<code class="inline">7-8</code> a <code class="inline">20-21</code>)</h2>
       <p>Configura primero la pestaña <code class="inline">7-8</code> y luego duplícala 13 veces para mantener el formato idéntico.</p>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Fila / Columna</th>
-            <th>Contenido / Encabezado</th>
-            <th>Configuración en Sheets</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Fila 1 (A1:H1 combinada)</strong></td>
-            <td><code class="inline">CONTROL DE ENCUESTAS — HORARIO 7-8</code></td>
-            <td>Fondo azul marino (<code class="inline">#1e3a5f</code>), texto blanco en negrita.</td>
-          </tr>
-          <tr>
-            <td><strong>Fila 2 (A2:H2 combinada)</strong></td>
-            <td>Barra de navegación rápida</td>
-            <td>Inserta enlaces a las demás pestañas con <code class="inline">Ctrl + K</code> → <em>Hojas y rangos con nombre</em>.</td>
-          </tr>
-          <tr>
-            <td><strong>Fila 3 (Encabezados)</strong></td>
-            <td><strong>A3:</strong> Sede | <strong>B3:</strong> Docente | <strong>C3:</strong> Materia | <strong>D3:</strong> Salón | <strong>E3:</strong> Días | <strong>F3:</strong> Evaluado | <strong>G3:</strong> ¿Quién aplicó? | <strong>H3:</strong> Comentarios</td>
-            <td>Inmoviliza las primeras 3 filas (<em>Ver → Inmovilizar → Hasta la fila 3</em>) y activa filtros.</td>
-          </tr>
-          <tr>
-            <td><strong>Fila 4 en adelante</strong></td>
-            <td>Registros de clases</td>
-            <td>Columna <strong>F</strong>: <em>Insertar → Casilla de verificación</em>.<br>Columna <strong>G</strong>: <em>Datos → Validación de datos → Menú desplegable (de un intervalo)</em> apuntando a <code class="inline">=Aplicadores!$C$4:$C</code> (configura "Mostrar advertencia" para permitir escribir nombres nuevos).</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fila / Columna</th>
+              <th>Contenido / Encabezado</th>
+              <th>Configuración en Sheets</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fila 1 (A1:H1 combinada)</strong></td>
+              <td><code class="inline">CONTROL DE ENCUESTAS — HORARIO 7-8</code></td>
+              <td>Fondo azul marino (<code class="inline">#1e3a5f</code>), texto blanco en negrita.</td>
+            </tr>
+            <tr>
+              <td><strong>Fila 2 (A2:H2 combinada)</strong></td>
+              <td>Barra de navegación rápida</td>
+              <td>Inserta enlaces a las demás pestañas con <code class="inline">Ctrl + K</code> → <em>Hojas y rangos con nombre</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Fila 3 (Encabezados)</strong></td>
+              <td><strong>A3:</strong> Sede | <strong>B3:</strong> Docente | <strong>C3:</strong> Materia | <strong>D3:</strong> Salón | <strong>E3:</strong> Días | <strong>F3:</strong> Evaluado | <strong>G3:</strong> ¿Quién aplicó? | <strong>H3:</strong> Comentarios</td>
+              <td>Inmoviliza las primeras 3 filas (<em>Ver → Inmovilizar → Hasta la fila 3</em>) y activa filtros.</td>
+            </tr>
+            <tr>
+              <td><strong>Fila 4 en adelante</strong></td>
+              <td>Registros de clases</td>
+              <td>Columna <strong>F</strong>: <em>Insertar → Casilla de verificación</em>.<br>Columna <strong>G</strong>: <em>Datos → Validación de datos → Menú desplegable (de un intervalo)</em> apuntando a <code class="inline">=Aplicadores!$C$4:$C</code> (configura "Mostrar advertencia" para permitir escribir nombres nuevos).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- SECCIÓN 4 -->
@@ -450,60 +573,62 @@
       <p>Ambos tableros son estructuralmente idénticos; lo único que cambia es el valor de la celda parámetro <code class="inline">F3</code> (<code class="inline">Principal</code> en una pestaña y <code class="inline">Ejido</code> en la otra).</p>
 
       <h3>A. Encabezado Dinámico y Tarjetas KPI (Filas 1 a 3)</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Celda</th>
-            <th>Etiqueta (Fila 2)</th>
-            <th>Fórmula (Fila 3 o Fila 1)</th>
-            <th>¿Por qué se hace así?</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>A1</strong></td>
-            <td><em>Banner superior</em></td>
-            <td><code class="inline">="CONTROL DE ENCUESTAS — " &amp; MAYUSC(F3) &amp; "   •   " &amp; SI(D3=1, "COMPLETADO", "EN PROCESO") &amp; " (" &amp; TEXTO(D3, "0.0%") &amp; ")"</code></td>
-            <td>Muestra el estado global al instante sin tener que leer la tabla.</td>
-          </tr>
-          <tr>
-            <td><strong>A3</strong></td>
-            <td>DOCENTES</td>
-            <td><code class="inline">=CONTARA(B6:B)</code></td>
-            <td>Cuenta cuántos docentes únicos hay en la sede.</td>
-          </tr>
-          <tr>
-            <td><strong>B3</strong></td>
-            <td>EVALUADOS</td>
-            <td><code class="inline">=CONTAR.SI(D6:D, VERDADERO)</code></td>
-            <td>Cuenta las casillas marcadas en la columna D.</td>
-          </tr>
-          <tr>
-            <td><strong>C3</strong></td>
-            <td>PENDIENTES</td>
-            <td><code class="inline">=A3-B3</code></td>
-            <td>Calcula cuántos docentes faltan por encuestar.</td>
-          </tr>
-          <tr>
-            <td><strong>D3</strong></td>
-            <td>% AVANCE</td>
-            <td><code class="inline">=SI.ERROR(B3/A3, 0)</code></td>
-            <td>Evita el error <code class="inline">#¡DIV/0!</code> cuando la tabla está vacía. Dar formato de Porcentaje.</td>
-          </tr>
-          <tr>
-            <td><strong>E3</strong></td>
-            <td>CON NOTAS</td>
-            <td><code class="inline">=CONTAR.SI(F6:F, "&lt;&gt;")</code></td>
-            <td>Indica cuántos docentes tienen incidencias registradas en comentarios.</td>
-          </tr>
-          <tr>
-            <td><strong>F3</strong></td>
-            <td>SEDE</td>
-            <td>Texto fijo: <code class="inline">Principal</code> (o <code class="inline">Ejido</code>)</td>
-            <td>Actúa como llave de filtrado para todas las fórmulas de la tabla.</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Celda</th>
+              <th>Etiqueta (Fila 2)</th>
+              <th>Fórmula (Fila 3 o Fila 1)</th>
+              <th>¿Por qué se hace así?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A1</strong></td>
+              <td><em>Banner superior</em></td>
+              <td><code class="inline">="CONTROL DE ENCUESTAS — " &amp; MAYUSC(F3) &amp; "   •   " &amp; SI(D3=1, "COMPLETADO", "EN PROCESO") &amp; " (" &amp; TEXTO(D3, "0.0%") &amp; ")"</code></td>
+              <td>Muestra el estado global al instante sin tener que leer la tabla.</td>
+            </tr>
+            <tr>
+              <td><strong>A3</strong></td>
+              <td>DOCENTES</td>
+              <td><code class="inline">=CONTARA(B6:B)</code></td>
+              <td>Cuenta cuántos docentes únicos hay en la sede.</td>
+            </tr>
+            <tr>
+              <td><strong>B3</strong></td>
+              <td>EVALUADOS</td>
+              <td><code class="inline">=CONTAR.SI(D6:D, VERDADERO)</code></td>
+              <td>Cuenta las casillas marcadas en la columna D.</td>
+            </tr>
+            <tr>
+              <td><strong>C3</strong></td>
+              <td>PENDIENTES</td>
+              <td><code class="inline">=A3-B3</code></td>
+              <td>Calcula cuántos docentes faltan por encuestar.</td>
+            </tr>
+            <tr>
+              <td><strong>D3</strong></td>
+              <td>% AVANCE</td>
+              <td><code class="inline">=SI.ERROR(B3/A3, 0)</code></td>
+              <td>Evita el error <code class="inline">#¡DIV/0!</code> cuando la tabla está vacía. Dar formato de Porcentaje.</td>
+            </tr>
+            <tr>
+              <td><strong>E3</strong></td>
+              <td>CON NOTAS</td>
+              <td><code class="inline">=CONTAR.SI(F6:F, "&lt;&gt;")</code></td>
+              <td>Indica cuántos docentes tienen incidencias registradas en comentarios.</td>
+            </tr>
+            <tr>
+              <td><strong>F3</strong></td>
+              <td>SEDE</td>
+              <td>Texto fijo: <code class="inline">Principal</code> (o <code class="inline">Ejido</code>)</td>
+              <td>Actúa como llave de filtrado para todas las fórmulas de la tabla.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h3>B. Fórmulas de la Tabla Principal (Fila 6 hacia abajo)</h3>
       <p>En la <strong>fila 5</strong> coloca los encabezados: <code class="inline">A5: No.</code> | <code class="inline">B5: Docente</code> | <code class="inline">C5: Horarios y Salones</code> | <code class="inline">D5: Evaluado</code> | <code class="inline">E5: ¿Quién aplicó?</code> | <code class="inline">F5: Pestaña / Horario con nota</code>.</p>

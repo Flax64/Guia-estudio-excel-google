@@ -1169,6 +1169,274 @@
         padding-left: 1.15rem;
       }
     }
+
+    /* ===== APARTADOS ADICIONALES: GLOSARIO VISUAL Y MÉTODOS JS ===== */
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .toc-sublink a {
+      padding-left: 1.05rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Mini hoja visual de Google Sheets */
+    .mini-sheet-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      margin: 1rem 0 1.5rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .mini-sheet-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mini-sheet-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    table.mini-sheet {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.84rem;
+      background: #ffffff;
+    }
+
+    table.mini-sheet th,
+    table.mini-sheet td {
+      border: 1px solid #cbd5e1;
+      padding: 0.45rem 0.65rem;
+      text-align: left;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    table.mini-sheet th.ms-col-hdr,
+    table.mini-sheet td.ms-row-hdr {
+      background: #f1f5f9;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    table.mini-sheet td.ms-row-hdr {
+      width: 38px;
+    }
+
+    table.mini-sheet tr.ms-hdr-row td:not(.ms-row-hdr) {
+      background: #eff6ff;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    table.mini-sheet td.ms-cell {
+      outline: 2.5px solid var(--fn-if);
+      outline-offset: -2px;
+      background: var(--fn-if-bg);
+      font-weight: 700;
+    }
+
+    table.mini-sheet tr.ms-row-hl td:not(.ms-row-hdr) {
+      background: var(--fn-ok-bg);
+    }
+
+    table.mini-sheet td.ms-range-open {
+      background: var(--fn-filter-bg);
+      border-left: 2px solid var(--fn-filter);
+      border-right: 2px solid var(--fn-filter);
+      font-weight: 700;
+      color: var(--fn-filter);
+    }
+
+    table.mini-sheet tr.ms-open-tail td.ms-range-open {
+      border-bottom: 2px dashed var(--fn-filter);
+      font-size: 0.78rem;
+    }
+
+    .ms-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+      margin-top: 0.8rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .ms-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ms-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .ms-swatch.cell {
+      background: var(--fn-if-bg);
+      border: 2px solid var(--fn-if);
+    }
+
+    .ms-swatch.row {
+      background: var(--fn-ok-bg);
+      border: 1.5px solid var(--fn-ok);
+    }
+
+    .ms-swatch.range {
+      background: var(--fn-filter-bg);
+      border: 1.5px dashed var(--fn-filter);
+    }
+
+    /* Títulos de subgrupos de métodos y chips Entrada/Salida */
+    .method-group-title {
+      margin: 1.75rem 0 0.75rem;
+      padding: 0.45rem 0.85rem;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .io-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.1rem 0;
+    }
+
+    .io-pill {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      font-size: 0.79rem;
+      line-height: 1.4;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .io-pill.in {
+      background: var(--fn-if-bg);
+      border-color: var(--fn-if-bd);
+      color: #1e3a8a;
+    }
+
+    .io-pill.out {
+      background: var(--fn-ok-bg);
+      border-color: var(--fn-ok-bd);
+      color: #065f46;
+    }
+
+    .io-pill.fx {
+      background: var(--fn-err-bg);
+      border-color: var(--fn-err-bd);
+      color: #92400e;
+    }
+
+    /* Recetas prácticas de manipulación de filas/celdas */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .recipe-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .recipe-card-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .recipe-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .toc-sublink a {
+        padding-left: 0.65rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .recipe-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-sheet-card,
+      .recipe-card {
+        padding: 0.85rem;
+      }
+
+      table.mini-sheet th,
+      table.mini-sheet td {
+        padding: 0.38rem 0.5rem;
+        font-size: 0.78rem;
+      }
+
+      .method-group-title {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.7rem;
+      }
+
+      .io-pill {
+        font-size: 0.75rem;
+        padding: 0.22rem 0.48rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1204,7 +1472,9 @@
         <li><a href="#paso3">4. Catálogo "Aplicadores"</a></li>
         <li><a href="#paso4">5. Tableros de Control (Fórmulas)</a></li>
         <li><a href="#diccionario">6. Diccionario de Funciones</a></li>
+        <li class="toc-sublink"><a href="#glosario-sheets">6B. Listas, Rangos y Términos Clave</a></li>
         <li><a href="#paso5">7. Automatización (Apps Script)</a></li>
+        <li class="toc-sublink"><a href="#metodos-js">7B. Métodos en Programación (JS / Sheets)</a></li>
         <li><a href="#paso6">8. Pruebas y Puesta en Marcha</a></li>
       </ul>
     </details>
@@ -2357,6 +2627,292 @@
       </div>
     </section>
 
+    <!-- APARTADO ADICIONAL 1: LISTAS, RANGOS Y TÉRMINOS CLAVE -->
+    <section id="glosario-sheets">
+      <span class="section-kicker">Apartado Adicional · Fundamentos de Hojas de Cálculo</span>
+      <h2>6B. Listas, Rangos, Referencias y Términos Clave de Google Sheets</h2>
+      <p>Antes o después de leer las fórmulas del sistema, aquí tienes explicados de forma visual todos los conceptos estructurales de Google Sheets (<code class="inline">celdas</code>, <code class="inline">rangos</code>, <code class="inline">listas</code>, <code class="inline">$</code>, <code class="inline">gid</code>, etc.) que aparecen en esta guía.</p>
+
+      <!-- DIAGRAMA VISUAL DE UNA HOJA REAL -->
+      <div class="mini-sheet-card">
+        <div class="mini-sheet-title">
+          <span class="example-pill">Mapa visual</span>
+          Cómo se ven una celda, una fila, un rango cerrado y un rango abierto en la pestaña <code class="inline">'7-8'</code>
+        </div>
+        <div class="mini-sheet-wrap">
+          <table class="mini-sheet">
+            <thead>
+              <tr>
+                <th class="ms-col-hdr"></th>
+                <th class="ms-col-hdr">A</th>
+                <th class="ms-col-hdr">B</th>
+                <th class="ms-col-hdr">C</th>
+                <th class="ms-col-hdr">D</th>
+                <th class="ms-col-hdr">F</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="ms-hdr-row">
+                <td class="ms-row-hdr">3</td>
+                <td>Sede</td>
+                <td>Docente</td>
+                <td>Materia</td>
+                <td>Salón</td>
+                <td>Evaluado</td>
+              </tr>
+              <tr>
+                <td class="ms-row-hdr">4</td>
+                <td>Principal</td>
+                <td class="ms-cell">ADRIÁN LÓPEZ</td>
+                <td>Cálculo I</td>
+                <td class="ms-range-open">C13</td>
+                <td>☐ FALSO</td>
+              </tr>
+              <tr class="ms-row-hl">
+                <td class="ms-row-hdr">5</td>
+                <td>Ejido</td>
+                <td>ELIANA SÁNCHEZ</td>
+                <td>Álgebra</td>
+                <td class="ms-range-open">N07</td>
+                <td>☑ VERDADERO</td>
+              </tr>
+              <tr class="ms-open-tail">
+                <td class="ms-row-hdr">6…</td>
+                <td>Principal</td>
+                <td>MARÍA RUIZ</td>
+                <td>Física</td>
+                <td class="ms-range-open">B21 ↓ sigue hasta el final</td>
+                <td>☐ FALSO</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ms-legend">
+          <span class="ms-legend-item"><span class="ms-swatch cell"></span> <strong>Celda única (<code class="inline">B4</code>):</strong> intersección de Col. B y Fila 4.</span>
+          <span class="ms-legend-item"><span class="ms-swatch row"></span> <strong>Fila completa (Fila 5):</strong> todo un registro horizontal (en verde por formato condicional).</span>
+          <span class="ms-legend-item"><span class="ms-swatch range"></span> <strong>Rango abierto (<code class="inline">$D$4:$D</code>):</strong> columna desde fila 4 hasta la última fila.</span>
+        </div>
+      </div>
+
+      <div class="dict-grid">
+        <!-- CELDA, FILA Y COLUMNA -->
+        <article class="dict-card if">
+          <div class="dict-head">
+            <span class="fn-tag if">Celda · Fila · Columna</span>
+            <span class="dict-where">Base de Sheets</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué son?</strong> Las coordenadas básicas donde viven los datos de la hoja de cálculo.</p>
+          <div class="dict-syntax">Celda: B6   |   Columna: B (vertical)   |   Fila: 6 (horizontal)</div>
+          <div class="dict-how">
+            <ul>
+              <li><strong>Columna (letras A, B, C...):</strong> Agrupa un mismo <em>tipo de dato</em> (ej. Col. <code class="inline">B</code> = todos los docentes; Col. <code class="inline">D</code> = todos los salones).</li>
+              <li><strong>Fila (números 1, 2, 3...):</strong> Representa un <em>registro completo</em> (ej. una clase o un docente en el tablero).</li>
+              <li><strong>Celda:</strong> El cruce exacto de una columna y una fila (ej. <code class="inline">F3</code> contiene la sede <code class="inline">"Principal"</code> o <code class="inline">"Ejido"</code>).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- RANGO O INTERVALO -->
+        <article class="dict-card filter">
+          <div class="dict-head">
+            <span class="fn-tag filter">Rango / Intervalo</span>
+            <span class="dict-where">Ej: A6:F100</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué es?</strong> Un bloque rectangular continuo formado por una o varias celdas, escrito como <code class="inline">Inicio:Fin</code>.</p>
+          <div class="dict-syntax">A4:D10 (bloque)   |   B6:B20 (una columna)   |   A3:H3 (una fila)</div>
+          <div class="dict-how">
+            <strong>¿Cómo se lee?</strong> Los dos puntos (<code class="inline">:</code>) significan <em>"desde ... hasta ..."</em>.
+            <ul>
+              <li><code class="inline">A6:F100</code> abarca desde la esquina superior izquierda (<code class="inline">A6</code>) hasta la esquina inferior derecha (<code class="inline">F100</code>).</li>
+              <li>En Google Sheets, la interfaz en español suele llamarlo <strong>Intervalo</strong> (por ejemplo en <em>Validación de datos</em> o <em>Formato condicional</em>).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- RANGO ABIERTO -->
+        <article class="dict-card ok">
+          <div class="dict-head">
+            <span class="fn-tag ok">Rango Abierto</span>
+            <span class="dict-where">Ej: $D$4:$D, B6:B</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué es?</strong> Un rango donde <strong>se omite el número de la última fila</strong> para que crezca automáticamente.</p>
+          <div class="dict-syntax">=CONTARA(B6:B)   |   ='7-8'!$D$4:$D</div>
+          <div class="dict-how">
+            <strong>Ventaja clave:</strong>
+            <ul>
+              <li><code class="inline">B6:B</code> toma desde <code class="inline">B6</code> hasta el final de la hoja (aunque hoy tenga 50 filas y mañana 500).</li>
+              <li>Evita que tengas que editar fórmulas o menús desplegables cada vez que agregas un nuevo docente o salón abajo.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- REFERENCIAS RELATIVA, ABSOLUTA Y MIXTA (ANCHO COMPLETO) -->
+        <article class="dict-card util full">
+          <div class="dict-head">
+            <span class="fn-tag util">Referencias: Relativa · Absoluta ($) · Mixta</span>
+            <span class="dict-where">Usado en: C6, E6, F6 y Formato Condicional</span>
+          </div>
+          <p class="dict-summary"><strong>¿Para qué sirve el signo <code class="inline">$</code>?</strong> Le indica a Google Sheets qué parte de una coordenada debe quedar <strong>congelada</strong> cuando copias o arrastras una fórmula hacia abajo o hacia los lados.</p>
+          <div class="table-wrap" style="margin:0.25rem 0 0;">
+            <table class="compact">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Ejemplo real</th>
+                  <th>Qué congela el <code class="inline">$</code></th>
+                  <th>Qué pasa al copiar/aplicar hacia abajo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Relativa</strong></td>
+                  <td><code class="inline">B6</code></td>
+                  <td>Nada (ni columna ni fila)</td>
+                  <td>Cambia automáticamente a <code class="inline">B7</code>, <code class="inline">B8</code>, <code class="inline">B9</code>... para evaluar al docente de cada fila.</td>
+                </tr>
+                <tr>
+                  <td><strong>Absoluta</strong></td>
+                  <td><code class="inline">$F$3</code> o <code class="inline">$D$4:$D</code></td>
+                  <td>Congela columna <strong>Y</strong> fila</td>
+                  <td>Nunca se mueve: todas las filas siguen apuntando exactamente a la sede en <code class="inline">$F$3</code> o al catálogo <code class="inline">$C$4:$C</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Mixta</strong></td>
+                  <td><code class="inline">=$D6=VERDADERO</code></td>
+                  <td>Congela solo la columna (<code class="inline">$D</code>)</td>
+                  <td>En el formato condicional de <code class="inline">A6:F100</code>, todas las columnas de una misma fila miran si <strong>su propia Col. D</strong> es <code class="inline">VERDADERO</code> para pintar la fila completa de verde.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- REFERENCIA ENTRE PESTAÑAS -->
+        <article class="dict-card join">
+          <div class="dict-head">
+            <span class="fn-tag join">Referencia entre Pestañas (!)</span>
+            <span class="dict-where">Ej: '7-8'!$D$4:$D</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué es?</strong> La forma de leer celdas que están ubicadas en otra pestaña del mismo archivo.</p>
+          <div class="dict-syntax">'7-8'!$D$4:$D   |   Aplicadores!$C$4:$C</div>
+          <div class="dict-how">
+            <strong>Regla de las comillas simples (<code class="inline">' '</code>):</strong>
+            <ul>
+              <li>El signo <code class="inline">!</code> separa el <strong>nombre de la pestaña</strong> del <strong>rango</strong>.</li>
+              <li>Si el nombre lleva guion, espacio o empieza con número (como <code class="inline">'7-8'</code> o <code class="inline">'Control Ejido'</code>), es obligatorio encerrarlo entre comillas simples.</li>
+              <li>Si es una sola palabra sin símbolos (como <code class="inline">Aplicadores</code>), las comillas son opcionales.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- LISTA Y MENÚ DESPLEGABLE -->
+        <article class="dict-card array">
+          <div class="dict-head">
+            <span class="fn-tag array">Lista y Menú Desplegable</span>
+            <span class="dict-where">Validación de datos en Col. G</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué es una lista?</strong> Una columna única de opciones válidas (sin encabezados ni huecos) que alimenta un selector en otras celdas.</p>
+          <div class="dict-syntax">Origen: =Aplicadores!$C$4:$C   (Menú desplegable de un intervalo)</div>
+          <div class="dict-how">
+            <ul>
+              <li><strong>Regla de oro:</strong> Una lista para menú desplegable debe ocupar <strong>1 sola columna</strong> y empezar en la primera fila de datos (<code class="inline">C4</code>, saltando encabezados).</li>
+              <li><strong>Mostrar advertencia vs. Rechazar entrada:</strong> Usamos <em>Mostrar advertencia</em> para poder escribir nombres nuevos a mano; el script los limpia y los agrega a la lista automáticamente.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- INTERVALO CON NOMBRE -->
+        <article class="dict-card util">
+          <div class="dict-head">
+            <span class="fn-tag util">Intervalo con Nombre</span>
+            <span class="dict-where">Datos → Intervalos con nombre</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué es?</strong> Un alias o apodo legible que le asignas a un rango fijo para no repetir coordenadas largas.</p>
+          <div class="dict-syntax">Aplicadores!C4:C  →  bautizado como  ListaAplicadores</div>
+          <div class="dict-how">
+            <strong>¿Cuándo conviene usarlo?</strong> Cuando muchas fórmulas o validaciones apuntan al mismo catálogo y quieres escribir <code class="inline">=ListaAplicadores</code> en lugar de recordar la pestaña y fila exacta.
+          </div>
+        </article>
+
+        <!-- MATRIZ / ARREGLO Y RANGO VIRTUAL -->
+        <article class="dict-card array">
+          <div class="dict-head">
+            <span class="fn-tag array">Matriz / Arreglo { ; } y Rango Virtual</span>
+            <span class="dict-where">Usado en: Aplicadores!C4, C6, E6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué es?</strong> Una tabla temporal creada <strong>en memoria</strong> dentro de una fórmula, sin ocupar celdas reales intermedias.</p>
+          <div class="dict-syntax">{A4:A; B4:B}  (apila vertical)   |   {A4:A, B4:B}  (une lado a lado)</div>
+          <div class="dict-how">
+            <ul>
+              <li><strong>Punto y coma (<code class="inline">;</code>):</strong> Pone el segundo rango <em>debajo</em> del primero (1 columna más larga).</li>
+              <li><strong>Coma (<code class="inline">,</code>):</strong> Pone el segundo rango <em>a la derecha</em> del primero (2 columnas).</li>
+              <li><strong>Rango virtual:</strong> <code class="inline">ARRAYFORMULA(...)</code> y <code class="inline">FILTER(...)</code> generan arreglos en memoria que luego <code class="inline">UNIQUE</code> o <code class="inline">TEXTJOIN</code> consumen al vuelo.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CASILLA DE VERIFICACIÓN Y BOOLEANOS -->
+        <article class="dict-card ok">
+          <div class="dict-head">
+            <span class="fn-tag ok">Casilla de Verificación · Booleanos</span>
+            <span class="dict-where">Col. F (Horarios) y Col. D (Control)</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué guarda por dentro un checkbox?</strong> Aunque visualmente ves un cuadrito ☑ / ☐, su valor real es un <strong>booleano</strong> (<code class="inline">VERDADERO</code> o <code class="inline">FALSO</code>).</p>
+          <div class="dict-syntax">Marcada = VERDADERO (true en JS)  |  Sin marcar = FALSO (false en JS)</div>
+          <div class="dict-how">
+            Por eso <code class="inline">=CONTAR.SI(D6:D, VERDADERO)</code> funciona para contar evaluados y el script escribe <code class="inline">true</code> / <code class="inline">false</code> con <code class="inline">.setValue(estado)</code>.
+          </div>
+        </article>
+
+        <!-- FORMATO CONDICIONAL -->
+        <article class="dict-card ok">
+          <div class="dict-head">
+            <span class="fn-tag ok">Formato Condicional</span>
+            <span class="dict-where">Control Principal / Ejido (A6:F100)</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué es?</strong> Una regla visual que cambia color de fondo, texto o bordes automáticamente cuando se cumple una condición.</p>
+          <div class="dict-syntax">Aplicar al intervalo: A6:F100  |  Fórmula personalizada: =$D6=VERDADERO</div>
+          <div class="dict-how">
+            <strong>Por qué lleva <code class="inline">=</code> al inicio y <code class="inline">$D6</code>:</strong> Al evaluar cada fila de <code class="inline">A6:F100</code>, todas las celdas de la fila 6 consultan <code class="inline">$D6</code>; si es <code class="inline">VERDADERO</code>, la fila entera se pinta de verde.
+          </div>
+        </article>
+
+        <!-- COMODINES Y OPERADORES -->
+        <article class="dict-card if">
+          <div class="dict-head">
+            <span class="fn-tag if">Operadores y Comodines</span>
+            <span class="dict-where">Usado en: A1, C6, E6, F6</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué significan los símbolos cortos dentro de las fórmulas?</strong></p>
+          <div class="dict-how">
+            <ul>
+              <li><code class="inline">""</code>: Texto vacío (celda sin contenido).</li>
+              <li><code class="inline">&lt;&gt;</code>: <strong>Distinto de</strong> (ej. <code class="inline">&lt;&gt;""</code> significa "que NO esté vacío").</li>
+              <li><code class="inline">&amp;</code>: Concatena (pega) textos y valores en una sola cadena.</li>
+              <li><code class="inline">"?*"</code>: Comodín de texto: <code class="inline">?</code> exige mínimo 1 carácter y <code class="inline">*</code> permite cualquier resto (ignora celdas realmente vacías).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- GID, INMOVILIZAR, COMBINAR Y FILTROS -->
+        <article class="dict-card join">
+          <div class="dict-head">
+            <span class="fn-tag join">GID · Inmovilizar · Combinar · Filtros</span>
+            <span class="dict-where">Estructura y Navegación</span>
+          </div>
+          <p class="dict-summary"><strong>Términos de diseño de pestañas y enlaces internos:</strong></p>
+          <div class="dict-how">
+            <ul>
+              <li><strong><code class="inline">gid</code> (Sheet ID):</strong> Número único que identifica cada pestaña en la URL (<code class="inline">#gid=3&amp;range=H17</code> permite saltar directo a una celda).</li>
+              <li><strong>Inmovilizar filas:</strong> Deja fijos los encabezados (filas 1–3 o 1–5) al hacer scroll hacia abajo.</li>
+              <li><strong>Combinar celdas:</strong> Une varias celdas contiguas (ej. <code class="inline">A1:H1</code>) para crear un banner o barra superior.</li>
+              <li><strong>Filtro de vista/tabla:</strong> Embudo en los encabezados para ocultar temporalmente filas sin borrar datos.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- SECCIÓN 7: APPS SCRIPT COMENTADO PARA APRENDER JS -->
     <section id="paso5">
       <h2>7. Paso 5: Automatización con JavaScript (Google Apps Script)</h2>
@@ -2822,6 +3378,435 @@ function levenshtein(a, b) {
           <li><code class="inline">buscarMasParecido(entrada, catalogo)</code>: Busca coincidencias exactas, por inicio de palabra o con hasta 2 errores de escritura dentro del catálogo de entrevistadores.</li>
           <li><code class="inline">levenshtein(a, b)</code>: Algoritmo matemático que calcula la "distancia" (cantidad de letras insertadas, borradas o sustituidas) entre dos palabras para permitir la tolerancia a errores de dedo en <code class="inline">buscarMasParecido</code>.</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- APARTADO ADICIONAL 2: MÉTODOS EN PROGRAMACIÓN (APPS SCRIPT Y JS) -->
+    <section id="metodos-js">
+      <span class="section-kicker">Apartado Adicional · Guía de Métodos, Valores y Operaciones</span>
+      <h2>7B. Qué Hace y Qué Obtiene Cada Método en Programación (Apps Script + JS)</h2>
+      <p>Aquí tienes desglosado cada método de <strong>Google Apps Script</strong> (<code class="inline">SpreadsheetApp</code>) y de <strong>JavaScript (ES6+)</strong> que se usa en <code class="inline">Código.gs</code> —junto con las operaciones más comunes como seleccionar, subrayar, resaltar o modificar una fila o celda— indicando exactamente <strong>qué recibe</strong>, <strong>qué obtiene/devuelve</strong> y <strong>qué cambia en la hoja</strong>.</p>
+
+      <!-- SUBSECCIÓN 1: RECETAS PRÁCTICAS (SELECCIONAR, SUBRAYAR, MODIFICAR FILAS/CELDAS) -->
+      <div class="method-group-title">1. Operaciones Prácticas: Seleccionar, Subrayar, Resaltar y Modificar Filas o Celdas</div>
+      <div class="recipe-grid">
+        <article class="recipe-card">
+          <div class="recipe-card-title">
+            <span>Apuntar / Seleccionar 1 celda</span>
+            <span class="dict-where">1×1</span>
+          </div>
+          <p>En Apps Script, primero <strong>apuntas</strong> al rango con <code class="inline">getRange()</code> (filas y columnas empiezan en <strong>1</strong>: <code class="inline">A=1, B=2, D=4</code>). Si además quieres mover el cursor azul en pantalla, encadenas <code class="inline">.activate()</code>.</p>
+          <div class="dict-syntax">const celda = sheet.getRange(4, 4); // Celda D4<br>celda.activate(); // (Opcional) mueve la selección visible a D4</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> un objeto <code class="inline">Range</code> de 1 celda</span>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-card-title">
+            <span>Seleccionar una fila completa</span>
+            <span class="dict-where">1×N columnas</span>
+          </div>
+          <p>Pasa <code class="inline">(fila, colInicio, 1, numColumnas)</code>: el <code class="inline">1</code> indica <strong>1 sola fila</strong> de alto, y <code class="inline">sheet.getLastColumn()</code> (o un número fijo como <code class="inline">8</code> para <code class="inline">A:H</code>) indica cuántas columnas abarca.</p>
+          <div class="dict-syntax">const filaCompleta = sheet.getRange(6, 1, 1, sheet.getLastColumn());<br>filaCompleta.activate(); // Selecciona toda la fila 6 en Sheets</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> objeto <code class="inline">Range</code> de la fila completa</span>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-card-title">
+            <span>Leer el valor de 1 celda vs. 1 fila</span>
+            <span class="dict-where">Lectura</span>
+          </div>
+          <p><code class="inline">.getValue()</code> lee una sola celda; <code class="inline">.getValues()</code> lee un bloque completo en una sola llamada (mucho más rápido) y <strong>siempre</strong> devuelve una matriz 2D <code class="inline">[[col1, col2, ...]]</code>.</p>
+          <div class="dict-syntax">const val = sheet.getRange(6, 2).getValue(); // "ELIANA"<br>const [fila6] = sheet.getRange(6, 1, 1, 6).getValues(); // ['Ejido', ...]</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> valor único o matriz 2D <code class="inline">Array&lt;Array&gt;</code></span>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-card-title">
+            <span>Modificar o borrar valores</span>
+            <span class="dict-where">Escritura</span>
+          </div>
+          <p>Usa <code class="inline">.setValue(dato)</code> para cambiar 1 celda, <code class="inline">.setValues(matriz2D)</code> para escribir filas/columnas enteras de golpe, y <code class="inline">.clearContent()</code> para vaciar el texto <strong>sin borrar</strong> casillas ni colores.</p>
+          <div class="dict-syntax">sheet.getRange(4, 1).setValue('Ejido');<br>sheet.getRange(6, 2, 1, 2).setValues([['Ana', '7-8 (C13)']]);<br>sheet.getRange(6, 2).clearContent(); // Borra solo el contenido</div>
+          <div class="io-row">
+            <span class="io-pill fx"><strong>Efecto:</strong> actualiza o limpia las celdas en la hoja</span>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-card-title">
+            <span>Subrayar texto o poner negrita</span>
+            <span class="dict-where">Estilo de texto</span>
+          </div>
+          <p>Aunque este proyecto no subraya desde script, cualquier <code class="inline">Range</code> (celda o fila) se subraya con <code class="inline">.setFontLine('underline')</code>. Puedes pasar <code class="inline">'line-through'</code> para tachar o <code class="inline">'none'</code> para quitarlo.</p>
+          <div class="dict-syntax">sheet.getRange(6, 1, 1, 6)<br>  .setFontLine('underline') // Subraya toda la fila 6<br>  .setFontWeight('bold');   // Y la pone en negrita</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Devuelve:</strong> el mismo <code class="inline">Range</code> (permite encadenar)</span>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-card-title">
+            <span>Resaltar / pintar el fondo de una fila</span>
+            <span class="dict-where">Color de fila</span>
+          </div>
+          <p>En <em>Control</em> las filas se pintan con Formato Condicional (<code class="inline">=$D6=VERDADERO</code>), pero en Apps Script se pinta el fondo de una fila con <code class="inline">.setBackground(hex)</code> y se quita con <code class="inline">.setBackground(null)</code>.</p>
+          <div class="dict-syntax">sheet.getRange(6, 1, 1, 6).setBackground('#d9ead3'); // Verde suave<br>sheet.getRange(6, 1, 1, 6).setBackground(null);      // Quita color</div>
+          <div class="io-row">
+            <span class="io-pill fx"><strong>Efecto:</strong> colorea o limpia el fondo de la fila seleccionada</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- SUBSECCIÓN 2: MÉTODOS DE GOOGLE APPS SCRIPT (SPREADSHEETAPP) -->
+      <div class="method-group-title">2. Métodos de Google Apps Script (<code class="inline">SpreadsheetApp</code>) usados en <code class="inline">Código.gs</code></div>
+      <div class="dict-grid">
+        <article class="dict-card if">
+          <div class="dict-head">
+            <span class="fn-tag if">SpreadsheetApp.getActiveSpreadsheet()</span>
+            <span class="dict-where">Líneas 2506, 2555, 2644, 2707</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Se conecta al archivo completo de Google Sheets que está abierto actualmente.</p>
+          <div class="dict-syntax">const ss = SpreadsheetApp.getActiveSpreadsheet();</div>
+          <div class="io-row">
+            <span class="io-pill in"><strong>Recibe:</strong> nada</span>
+            <span class="io-pill out"><strong>Obtiene:</strong> objeto <code class="inline">Spreadsheet</code> (el libro completo)</span>
+          </div>
+        </article>
+
+        <article class="dict-card util">
+          <div class="dict-head">
+            <span class="fn-tag util">getUi() · createMenu() · addItem() · addToUi()</span>
+            <span class="dict-where">En onOpen()</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> Construyen paso a paso el menú superior personalizado <strong>⚡ Encuestas</strong> usando encadenamiento de métodos.</p>
+          <div class="dict-syntax">SpreadsheetApp.getUi().createMenu('⚡ Encuestas').addItem('Etiqueta', 'nombreFuncion').addToUi();</div>
+          <div class="io-row">
+            <span class="io-pill in"><strong>Recibe:</strong> texto visible del menú/opción y nombre exacto de la función</span>
+            <span class="io-pill fx"><strong>Efecto:</strong> dibuja el menú en la barra superior de Sheets</span>
+          </div>
+        </article>
+
+        <article class="dict-card join">
+          <div class="dict-head">
+            <span class="fn-tag join">ss.getSheetByName(nombre)</span>
+            <span class="dict-where">En sincronizar* y actualizar*</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Busca una pestaña específica dentro del libro por su nombre exacto.</p>
+          <div class="dict-syntax">const sh = ss.getSheetByName('7-8'); // Si no existe, devuelve null</div>
+          <div class="io-row">
+            <span class="io-pill in"><strong>Recibe:</strong> <code class="inline">string</code> con el nombre de la pestaña</span>
+            <span class="io-pill out"><strong>Obtiene:</strong> objeto <code class="inline">Sheet</code> o <code class="inline">null</code></span>
+          </div>
+        </article>
+
+        <article class="dict-card array">
+          <div class="dict-head">
+            <span class="fn-tag array">e.range · getSheet() · getName()</span>
+            <span class="dict-where">En onEdit(e)</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> Identifican qué celda disparó <code class="inline">onEdit(e)</code>, a qué pestaña pertenece y cómo se llama esa pestaña.</p>
+          <div class="dict-syntax">const sheet = e.range.getSheet();<br>const nombreHoja = sheet.getName();</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong><code class="inline">e.range</code>:</strong> objeto <code class="inline">Range</code> editado</span>
+            <span class="io-pill out"><strong><code class="inline">getSheet()</code>:</strong> <code class="inline">Sheet</code></span>
+            <span class="io-pill out"><strong><code class="inline">getName()</code>:</strong> <code class="inline">string</code></span>
+          </div>
+        </article>
+
+        <article class="dict-card filter">
+          <div class="dict-head">
+            <span class="fn-tag filter">getRow() · getColumn() · getLastRow()</span>
+            <span class="dict-where">En onEdit(e) y bucles</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> Devuelven coordenadas numéricas (base 1): la fila editada, la columna editada (<code class="inline">A=1, D=4</code>) o la última fila que contiene datos en toda la pestaña.</p>
+          <div class="dict-syntax">const fila = e.range.getRow();<br>const col = e.range.getColumn();<br>const ultima = sh.getLastRow(); // Ej: si es 20, hay 20 - 3 = 17 filas de datos desde fila 4</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> número entero (<code class="inline">number</code>)</span>
+          </div>
+        </article>
+
+        <article class="dict-card ok">
+          <div class="dict-head">
+            <span class="fn-tag ok">sheet.getRange(fila, col, [numFilas], [numCols])</span>
+            <span class="dict-where">En todo Código.gs</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Apunta a una sola celda (2 argumentos) o a un bloque rectangular de filas y columnas (4 argumentos) para leerlo o modificarlo.</p>
+          <div class="dict-syntax">sh.getRange(4, 2, sh.getLastRow() - 3, 1) // Desde B4, N filas hacia abajo, 1 col de ancho</div>
+          <div class="io-row">
+            <span class="io-pill in"><strong>Recibe:</strong> fila inicio, col inicio, [alto en filas], [ancho en cols]</span>
+            <span class="io-pill out"><strong>Obtiene:</strong> objeto <code class="inline">Range</code></span>
+          </div>
+        </article>
+
+        <article class="dict-card if">
+          <div class="dict-head">
+            <span class="fn-tag if">getValue() vs. getValues()</span>
+            <span class="dict-where">Lectura de celdas</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> Extraen el contenido real (texto, número o booleano) del rango apuntado.</p>
+          <div class="dict-syntax">const uno = e.range.getValue();<br>const tabla = sh.getRange(4, 1, 10, 6).getValues(); // [[sede, doc, ...], ...]</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong><code class="inline">getValue()</code> obtiene:</strong> 1 solo dato</span>
+            <span class="io-pill out"><strong><code class="inline">getValues()</code> obtiene:</strong> matriz 2D (<code class="inline">Array</code> de filas)</span>
+          </div>
+        </article>
+
+        <article class="dict-card err">
+          <div class="dict-head">
+            <span class="fn-tag err">setValue(v) vs. setValues(matriz2D)</span>
+            <span class="dict-where">Escritura en celdas</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> Modifican el valor de una celda o sobrescriben todo un bloque de celdas al mismo tiempo usando una matriz 2D.</p>
+          <div class="dict-syntax">e.range.setValue('N34');<br>sh.getRange(6, 2, lista.length, 1).setValues(lista.map(d =&gt; [d]));</div>
+          <div class="io-row">
+            <span class="io-pill in"><strong>Recibe:</strong> 1 valor o matriz 2D con las dimensiones exactas del rango</span>
+            <span class="io-pill fx"><strong>Efecto:</strong> escribe en la hoja y devuelve el <code class="inline">Range</code></span>
+          </div>
+        </article>
+
+        <article class="dict-card join">
+          <div class="dict-head">
+            <span class="fn-tag join">clearContent() · insertCheckboxes()</span>
+            <span class="dict-where">En sincronizarTablasControl y salones</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> <code class="inline">clearContent()</code> borra valores dejando intactos colores, bordes y fórmulas vecinas; <code class="inline">insertCheckboxes()</code> convierte celdas en casillas interactivas ☑.</p>
+          <div class="dict-syntax">sh.getRange(6, 2, maxFilas, 1).clearContent();<br>rangoChecks.insertCheckboxes();</div>
+          <div class="io-row">
+            <span class="io-pill in"><strong>Recibe:</strong> nada</span>
+            <span class="io-pill fx"><strong>Efecto:</strong> limpia datos o inserta casillas; devuelve el <code class="inline">Range</code></span>
+          </div>
+        </article>
+      </div>
+
+      <!-- SUBSECCIÓN 3: MÉTODOS DE JAVASCRIPT (ES6+) -->
+      <div class="method-group-title">3. Métodos y Estructuras de JavaScript (ES6+) usados en <code class="inline">Código.gs</code></div>
+      <div class="dict-grid">
+        <!-- TEXTO Y CONVERSIÓN -->
+        <article class="dict-card if">
+          <div class="dict-head">
+            <span class="fn-tag if">String(x) · Boolean(x) · valor || ''</span>
+            <span class="dict-where">Conversión segura</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> Garantizan el tipo de dato antes de usar métodos de texto o guardar casillas. Con <code class="inline">|| ''</code>, si la celda estaba vacía o <code class="inline">null</code>, usa texto vacío.</p>
+          <div class="dict-syntax">const s = String(sede || '').trim();<br>const ok = Boolean(e.range.getValue());</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> <code class="inline">string</code> garantizado o <code class="inline">true/false</code> estricto</span>
+          </div>
+        </article>
+
+        <article class="dict-card join">
+          <div class="dict-head">
+            <span class="fn-tag join">.trim() · .toUpperCase() · .toLowerCase()</span>
+            <span class="dict-where">Limpieza de texto</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> <code class="inline">.trim()</code> quita espacios sobrantes al inicio y al final; <code class="inline">.toUpperCase()</code> pasa a MAYÚSCULAS (<code class="inline">"n34"</code> → <code class="inline">"N34"</code>); <code class="inline">.toLowerCase()</code> pasa a minúsculas.</p>
+          <div class="dict-syntax">String(' n34 ').trim().toUpperCase() // "N34"</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> un nuevo <code class="inline">string</code> limpio (no altera el original)</span>
+          </div>
+        </article>
+
+        <article class="dict-card filter">
+          <div class="dict-head">
+            <span class="fn-tag filter">.startsWith() · .split(regex)</span>
+            <span class="dict-where">Detección y separación</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> <code class="inline">.startsWith('N')</code> comprueba si un texto inicia con <code class="inline">'N'</code> (para saber si es Ejido). <code class="inline">.split(regex)</code> corta un texto en partes usando comas, <code class="inline">/</code>, <code class="inline">;</code>, <code class="inline">" y "</code> o <code class="inline">" e "</code>.</p>
+          <div class="dict-syntax">salonRaw.startsWith('N') // true o false<br>"Melisa y Elsa".split(/\s*(?:,|\/|;|\sy\s|\se\s)\s*/i)</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong><code class="inline">startsWith</code>:</strong> <code class="inline">boolean</code></span>
+            <span class="io-pill out"><strong><code class="inline">split</code>:</strong> <code class="inline">Array</code> de fragmentos</span>
+          </div>
+        </article>
+
+        <article class="dict-card util">
+          <div class="dict-head">
+            <span class="fn-tag util">.normalize('NFD') · .replace(regex, '')</span>
+            <span class="dict-where">En normalizarTexto()</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> Descomponen letras acentuadas en letra + tilde (<code class="inline">á → a + ´</code>) y borran todas las tildes (<code class="inline">/[\u0300-\u036f]/g</code>) para comparar nombres sin importar acentos.</p>
+          <div class="dict-syntax">'Jesús Iván'.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') // "jesus ivan"</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> <code class="inline">string</code> sin acentos ni diacríticos</span>
+          </div>
+        </article>
+
+        <article class="dict-card ok">
+          <div class="dict-head">
+            <span class="fn-tag ok">.localeCompare(b, 'es')</span>
+            <span class="dict-where">En sincronizarTablasControl()</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Compara dos textos siguiendo las reglas del alfabeto español (coloca correctamente la <strong>Ñ</strong> y las letras con acento junto a su vocal).</p>
+          <div class="dict-syntax">lista.sort((a, b) =&gt; a.localeCompare(b, 'es'))</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> número negativo, <code class="inline">0</code> o positivo para indicar el orden</span>
+          </div>
+        </article>
+
+        <!-- ARREGLOS -->
+        <article class="dict-card array">
+          <div class="dict-head">
+            <span class="fn-tag array">.includes() · .push() · .length</span>
+            <span class="dict-where">Consultas y crecimiento de listas</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> <code class="inline">.includes(x)</code> revisa si un elemento existe en la lista; <code class="inline">.push(x)</code> agrega un elemento nuevo al final; <code class="inline">.length</code> indica cuántos elementos hay.</p>
+          <div class="dict-syntax">HORARIOS.includes(nombreHoja) // true/false<br>individuales.push(p);<br>resueltos.length // cantidad de aplicadores</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> <code class="inline">boolean</code> / nueva longitud / <code class="inline">number</code></span>
+          </div>
+        </article>
+
+        <article class="dict-card if">
+          <div class="dict-head">
+            <span class="fn-tag if">.forEach((item, idx) =&gt; ...)</span>
+            <span class="dict-where">Recorridos y desestructuración</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hace?</strong> Ejecuta una función flecha una vez por cada elemento del arreglo. Recibe el elemento y su índice base-0 (<code class="inline">0, 1, 2...</code>). Dentro de <code class="inline">forEach</code>, <code class="inline">return</code> solo salta a la siguiente vuelta.</p>
+          <div class="dict-syntax">filas.forEach(([sede, docente, , , , evaluado]) =&gt; { ... });<br>datos.forEach((r, idx) =&gt; { sh.getRange(4 + idx, 6).setValue(estado); });</div>
+          <div class="io-row">
+            <span class="io-pill in"><strong>Recibe:</strong> callback con elemento e índice</span>
+            <span class="io-pill out"><strong>Obtiene:</strong> <code class="inline">undefined</code> (ejecuta acciones por elemento)</span>
+          </div>
+        </article>
+
+        <article class="dict-card filter">
+          <div class="dict-head">
+            <span class="fn-tag filter">.map() · .filter(Boolean) · .flat()</span>
+            <span class="dict-where">Transformación de arreglos</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> Forman tuberías limpias de datos: <code class="inline">.flat()</code> aplana una matriz 2D a 1D; <code class="inline">.filter(Boolean)</code> quita celdas vacías; <code class="inline">.map()</code> transforma cada elemento (por ejemplo <code class="inline">d =&gt; [d]</code> para <code class="inline">setValues</code>).</p>
+          <div class="dict-syntax">cat.getRange(4, 1, n, 1).getValues().flat().filter(Boolean)<br>listaOrdenada.map(d =&gt; [d])</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> un nuevo <code class="inline">Array</code> transformado o filtrado</span>
+          </div>
+        </article>
+
+        <article class="dict-card join">
+          <div class="dict-head">
+            <span class="fn-tag join">.sort() · .join() · .slice(0, -1)</span>
+            <span class="dict-where">Orden y formato de equipos</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> <code class="inline">.sort()</code> ordena un arreglo; <code class="inline">.slice(0, -1)</code> toma todos menos el último; <code class="inline">.join(', ')</code> une la lista en un texto para armar <code class="inline">"Raquel, Melissa y Elsa"</code>.</p>
+          <div class="dict-syntax">resueltos.slice(0, -1).join(', ') + ' y ' + resueltos[resueltos.length - 1]</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong><code class="inline">slice</code>:</strong> sub-arreglo</span>
+            <span class="io-pill out"><strong><code class="inline">join</code>:</strong> <code class="inline">string</code> unido</span>
+          </div>
+        </article>
+
+        <article class="dict-card util">
+          <div class="dict-head">
+            <span class="fn-tag util">Array.from() · new Set() · .add()</span>
+            <span class="dict-where">Listas sin duplicados</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> <code class="inline">new Set()</code> crea una colección donde <code class="inline">.add()</code> ignora repetidos automáticamente. <code class="inline">Array.from()</code> convierte ese <code class="inline">Set</code> en arreglo (o crea la matriz inicial de Levenshtein).</p>
+          <div class="dict-syntax">const set = new Set(); set.add('N07');<br>const arr = Array.from(set);<br>Array.from({ length: b.length + 1 }, (_, i) =&gt; [i])</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong><code class="inline">Set</code>:</strong> colección única</span>
+            <span class="io-pill out"><strong><code class="inline">Array.from</code>:</strong> nuevo <code class="inline">Array</code></span>
+          </div>
+        </article>
+
+        <article class="dict-card err">
+          <div class="dict-head">
+            <span class="fn-tag err">Object.values() · Object.entries()</span>
+            <span class="dict-where">En CONTROLES</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> Extraen los datos de un objeto para poder recorrerlos con <code class="inline">.forEach()</code>: <code class="inline">values</code> saca solo los valores y <code class="inline">entries</code> saca pares <code class="inline">[clave, valor]</code>.</p>
+          <div class="dict-syntax">Object.values(CONTROLES)  // ['Control Principal', 'Control Ejido']<br>Object.entries(CONTROLES) // [['Principal', 'Control Principal'], ...]</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> <code class="inline">Array</code> de valores o de pares <code class="inline">[clave, valor]</code></span>
+          </div>
+        </article>
+
+        <article class="dict-card ok">
+          <div class="dict-head">
+            <span class="fn-tag ok">Math.max() · Math.min() · Infinity</span>
+            <span class="dict-where">Seguridad de rangos y Levenshtein</span>
+          </div>
+          <p class="dict-summary"><strong>¿Qué hacen?</strong> <code class="inline">Math.max(..., 1)</code> evita pedir 0 filas a <code class="inline">getRange()</code> (lo que daría error). <code class="inline">Math.min()</code> elige el menor costo de edición en Levenshtein, e <code class="inline">Infinity</code> inicializa la mejor distancia.</p>
+          <div class="dict-syntax">const maxFilas = Math.max(sh.getLastRow() - 5, listaOrdenada.length, 1);<br>Math.min(a, b, c)</div>
+          <div class="io-row">
+            <span class="io-pill out"><strong>Obtiene:</strong> el número máximo o mínimo</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- SUBSECCIÓN 4: RESUMEN DE LAS 9 FUNCIONES PROPIAS -->
+      <div class="method-group-title">4. Resumen de las 9 Funciones Propias de <code class="inline">Código.gs</code> (Entrada → Proceso → Salida)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Función</th>
+              <th>Qué recibe (Parámetros)</th>
+              <th>Qué hace</th>
+              <th>Qué devuelve o modifica en Sheets</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="inline">onOpen()</code></td>
+              <td>Ninguno (disparador automático al abrir)</td>
+              <td>Crea el menú superior con 2 accesos manuales.</td>
+              <td>Agrega el menú <strong>⚡ Encuestas</strong> en la barra de Sheets.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">onEdit(e)</code></td>
+              <td><code class="inline">e</code> (evento de edición con <code class="inline">e.range</code>)</td>
+              <td>Detecta pestaña, fila y columna editada y delega la acción.</td>
+              <td>Normaliza salón/sede, sincroniza casillas o limpia aplicadores.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">sincronizarEvaluado(docenteObjetivo, estado)</code></td>
+              <td>Nombre del docente (<code class="inline">string</code>) y casilla (<code class="inline">boolean</code>)</td>
+              <td>Recorre los 14 horarios y ambos tableros buscando al docente.</td>
+              <td>Marca o desmarca (<code class="inline">true/false</code>) todas sus casillas de <em>Evaluado</em>.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">sincronizarTablasControl()</code></td>
+              <td>Ninguno</td>
+              <td>Junta docentes únicos por sede, respalda casillas y ordena A–Z.</td>
+              <td>Actualiza Col. <strong>B</strong> y Col. <strong>D</strong> de <em>Control Principal</em> y <em>Control Ejido</em>.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">normalizarAplicadores(range)</code></td>
+              <td><code class="inline">range</code> (celda editada en Col. G)</td>
+              <td>Separa nombres, corrige errores de dedo y da de alta nuevos.</td>
+              <td>Reescribe la celda limpia y agrega nuevos datos en <code class="inline">Aplicadores</code> (Cols. A y B).</td>
+            </tr>
+            <tr>
+              <td><code class="inline">actualizarCatalogoSalones()</code></td>
+              <td>Ninguno</td>
+              <td>Lee la Col. D de los 14 horarios, quita duplicados y ordena.</td>
+              <td>Actualiza la lista ordenada en <code class="inline">Aplicadores!D4:D</code>.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">normalizarTexto(txt)</code></td>
+              <td><code class="inline">txt</code> (cualquier valor de celda)</td>
+              <td>Convierte a texto, minúsculas, sin acentos ni espacios externos.</td>
+              <td><strong>Devuelve:</strong> <code class="inline">string</code> limpio para comparaciones confiables.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">buscarMasParecido(entrada, catalogo)</code></td>
+              <td><code class="inline">entrada</code> (<code class="inline">string</code>) y <code class="inline">catalogo</code> (<code class="inline">Array</code>)</td>
+              <td>Busca coincidencia exacta, por prefijo o con distancia ≤ 2.</td>
+              <td><strong>Devuelve:</strong> nombre oficial (<code class="inline">string</code>) o <code class="inline">null</code> si es nuevo.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">levenshtein(a, b)</code></td>
+              <td>Dos textos normalizados <code class="inline">a</code> y <code class="inline">b</code></td>
+              <td>Llena una matriz de programación dinámica contando ediciones.</td>
+              <td><strong>Devuelve:</strong> <code class="inline">number</code> con la cantidad mínima de cambios entre <code class="inline">a</code> y <code class="inline">b</code>.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 

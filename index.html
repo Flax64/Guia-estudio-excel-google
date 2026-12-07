@@ -6,53 +6,56 @@
   <title>Guía Paso a Paso: Replicar "Control de Encuestas" en Google Sheets + Apps Script</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #1e293b;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #1e3a5f;
-      --primary-light: #eff6ff;
-      --accent: #0f766e;
-      --accent-light: #f0fdfa;
-      --code-bg: #0f172a;
-      --code-text: #e2e8f0;
-      --warn-bg: #fffbeb;
-      --warn-border: #f59e0b;
+      --bg: #14181e;
+      --surface: #1b2129;
+      --surface-alt: #212832;
+      --surface-inset: #161b22;
+      --text: #d4dbe5;
+      --muted: #93a1b3;
+      --border: #2c3543;
+      --border-strong: #394557;
+      --primary: #8aa5c4;
+      --primary-light: #222c38;
+      --accent: #6ea39a;
+      --accent-light: #1a2726;
+      --code-bg: #11151b;
+      --code-text: #cbd5e1;
+      --warn-bg: #252018;
+      --warn-border: #8c6d42;
       --radius: 10px;
 
-      /* Paleta gráfica para funciones y diagramas */
-      --fn-if: #1d4ed8;
-      --fn-if-bg: #eff6ff;
-      --fn-if-bd: #93c5fd;
+      /* Paleta gráfica sobria para funciones y diagramas */
+      --fn-if: #4b6b8f;
+      --fn-if-bg: #1b2430;
+      --fn-if-bd: #364d66;
 
-      --fn-join: #0f766e;
-      --fn-join-bg: #f0fdfa;
-      --fn-join-bd: #5eead4;
+      --fn-join: #3f7069;
+      --fn-join-bg: #182625;
+      --fn-join-bd: #2f544f;
 
-      --fn-err: #b45309;
-      --fn-err-bg: #fffbeb;
-      --fn-err-bd: #fcd34d;
+      --fn-err: #8a6a3c;
+      --fn-err-bg: #262018;
+      --fn-err-bd: #5c482b;
 
-      --fn-filter: #6d28d9;
-      --fn-filter-bg: #f5f3ff;
-      --fn-filter-bd: #c4b5fd;
+      --fn-filter: #635582;
+      --fn-filter-bg: #211d2b;
+      --fn-filter-bd: #483d61;
 
-      --fn-array: #be123c;
-      --fn-array-bg: #fff1f2;
-      --fn-array-bd: #fda4af;
+      --fn-array: #804d5a;
+      --fn-array-bg: #281d21;
+      --fn-array-bd: #5c3740;
 
-      --fn-util: #4338ca;
-      --fn-util-bg: #eef2ff;
-      --fn-util-bd: #a5b4fc;
+      --fn-util: #525d82;
+      --fn-util-bg: #1d212e;
+      --fn-util-bd: #3d4663;
 
-      --fn-ok: #047857;
-      --fn-ok-bg: #ecfdf5;
-      --fn-ok-bd: #6ee7b7;
+      --fn-ok: #406e56;
+      --fn-ok-bg: #18251f;
+      --fn-ok-bd: #2f5441;
 
-      --fn-no: #b91c1c;
-      --fn-no-bg: #fef2f2;
-      --fn-no-bd: #fca5a5;
+      --fn-no: #854949;
+      --fn-no-bg: #291c1c;
+      --fn-no-bd: #5e3434;
     }
 
     * { box-sizing: border-box; }
@@ -71,10 +74,11 @@
     }
 
     header {
-      background: linear-gradient(135deg, #1e3a5f 0%, #0f766e 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #17202b 0%, #1c282e 100%);
+      color: #e2e8f0;
       padding: 3rem 1.5rem;
       text-align: center;
+      border-bottom: 1px solid var(--border);
     }
 
     header h1 {
@@ -89,7 +93,7 @@
       margin: 0 auto;
       max-width: 760px;
       font-size: 1.08rem;
-      color: #e2e8f0;
+      color: #a9b6c7;
     }
 
     .badge-row {
@@ -101,8 +105,9 @@
     }
 
     .badge {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #dce4ee;
       padding: 0.3rem 0.75rem;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -139,15 +144,15 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 0.85rem 1rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
     }
 
     .layout.menu-collapsed nav.toc {
       width: fit-content;
       max-width: 100%;
       padding: 0.55rem 0.9rem;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.12);
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     nav.toc details {
@@ -194,7 +199,7 @@
       text-transform: none;
       letter-spacing: 0;
       color: var(--muted);
-      background: #f1f5f9;
+      background: var(--surface-alt);
       padding: 0.15rem 0.5rem;
       border-radius: 999px;
       display: inline-flex;
@@ -242,9 +247,17 @@
       border-radius: var(--radius);
       padding: 2rem;
       margin-bottom: 1.75rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
       overflow-wrap: break-word;
       scroll-margin-top: 4.5rem;
+    }
+
+    main a {
+      color: #8bb0d4;
+    }
+
+    main a:hover {
+      color: #acc8e3;
     }
 
     h2 {
@@ -282,7 +295,7 @@
     }
 
     .breakdown-box {
-      background: #f8fafc;
+      background: var(--surface-inset);
       border: 1px solid var(--border);
       border-left: 4px solid var(--primary);
       padding: 1rem 1.25rem;
@@ -313,8 +326,8 @@
 
     /* ===== TARJETA DE EJEMPLO REAL ===== */
     .example-card {
-      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
-      border: 1.5px solid #93c5fd;
+      background: linear-gradient(180deg, #1d2531 0%, var(--surface) 100%);
+      border: 1.5px solid #324357;
       border-radius: 10px;
       padding: 1.15rem 1.25rem;
       margin: 1.25rem 0 1.75rem;
@@ -332,8 +345,8 @@
     }
 
     .example-pill {
-      background: var(--primary);
-      color: #ffffff;
+      background: #30445c;
+      color: #e2e8f0;
       font-size: 0.74rem;
       font-weight: 700;
       padding: 0.15rem 0.55rem;
@@ -354,7 +367,7 @@
       flex-wrap: wrap;
       gap: 0.45rem;
       align-items: center;
-      background: #f8fafc;
+      background: var(--surface-inset);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.7rem 0.9rem;
@@ -377,7 +390,7 @@
       font-weight: 700;
       padding: 0.16rem 0.52rem;
       border-radius: 6px;
-      color: #ffffff;
+      color: #eef2f6;
       letter-spacing: 0.01em;
     }
 
@@ -398,7 +411,7 @@
     }
 
     .dict-card {
-      background: #ffffff;
+      background: var(--surface-alt);
       border: 1.5px solid var(--border);
       border-top: 5px solid var(--primary);
       border-radius: 10px;
@@ -406,7 +419,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
 
     .dict-card.full {
@@ -433,7 +446,8 @@
       font-size: 0.75rem;
       font-weight: 700;
       color: var(--muted);
-      background: #f1f5f9;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
       padding: 0.16rem 0.55rem;
       border-radius: 999px;
     }
@@ -445,8 +459,9 @@
     }
 
     .dict-syntax {
-      background: #0f172a;
-      color: #e2e8f0;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--border);
       border-radius: 7px;
       padding: 0.6rem 0.8rem;
       font-family: "Cascadia Code", Consolas, monospace;
@@ -457,7 +472,7 @@
     }
 
     .dict-how {
-      background: #f8fafc;
+      background: var(--surface-inset);
       border: 1px solid var(--border);
       border-radius: 7px;
       padding: 0.7rem 0.85rem;
@@ -489,12 +504,12 @@
 
     /* ===== CONTENEDOR DIDÁCTICO DE FÓRMULA ===== */
     .f-guide {
-      background: #ffffff;
+      background: var(--surface-alt);
       border: 1.5px solid var(--border);
       border-radius: 10px;
       padding: 1.25rem;
       margin: -0.75rem 0 2rem;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
 
     .f-guide.standalone {
@@ -523,7 +538,7 @@
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-light);
-      border: 1px solid #99f6e4;
+      border: 1px solid var(--fn-join-bd);
       padding: 0.15rem 0.6rem;
       border-radius: 999px;
     }
@@ -553,7 +568,7 @@
     }
 
     .order-card {
-      background: #f8fafc;
+      background: var(--surface-inset);
       border: 1px solid var(--border);
       border-top: 4px solid var(--primary);
       border-radius: 8px;
@@ -575,7 +590,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #ffffff;
+      color: #eef2f6;
       background: var(--primary);
       padding: 0.1rem 0.48rem;
       border-radius: 999px;
@@ -595,9 +610,9 @@
       font-family: "Cascadia Code", Consolas, monospace;
       font-size: 0.8rem;
       font-weight: 700;
-      color: #0f172a;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(15, 23, 42, 0.12);
+      color: #dce4ee;
+      background: rgba(17, 21, 27, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       padding: 0.28rem 0.5rem;
       border-radius: 5px;
       margin: 0.3rem 0 0.4rem;
@@ -612,8 +627,9 @@
     }
 
     .syntax-strip {
-      background: #0f172a;
-      color: #f1f5f9;
+      background: var(--code-bg);
+      color: #dce4ee;
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.85rem 1rem;
       overflow-x: auto;
@@ -630,18 +646,18 @@
       font-weight: 700;
     }
 
-    .tok-if { background: rgba(59, 130, 246, 0.30); color: #93c5fd; }
-    .tok-join { background: rgba(20, 184, 166, 0.30); color: #5eead4; }
-    .tok-err { background: rgba(245, 158, 11, 0.30); color: #fcd34d; }
-    .tok-filter { background: rgba(139, 92, 246, 0.32); color: #d8b4fe; }
-    .tok-array { background: rgba(244, 63, 94, 0.30); color: #fda4af; }
-    .tok-util { background: rgba(99, 102, 241, 0.32); color: #c7d2fe; }
-    .tok-ok { background: rgba(16, 185, 129, 0.30); color: #6ee7b7; }
-    .tok-dim { color: #94a3b8; font-weight: 400; }
+    .tok-if { background: rgba(75, 107, 143, 0.28); color: #a7c2de; }
+    .tok-join { background: rgba(63, 112, 105, 0.28); color: #96c9c1; }
+    .tok-err { background: rgba(138, 106, 60, 0.28); color: #d9be91; }
+    .tok-filter { background: rgba(99, 85, 130, 0.28); color: #c2b4db; }
+    .tok-array { background: rgba(128, 77, 90, 0.28); color: #d9a7b3; }
+    .tok-util { background: rgba(82, 93, 130, 0.28); color: #b4bfde; }
+    .tok-ok { background: rgba(64, 110, 86, 0.28); color: #9bcbb1; }
+    .tok-dim { color: #7f8ea3; font-weight: 400; }
 
     .group-map {
-      background: #f8fafc;
-      border: 1.5px dashed #94a3b8;
+      background: var(--surface-inset);
+      border: 1.5px dashed var(--border-strong);
       border-radius: 8px;
       padding: 0.9rem 1rem;
       font-family: "Cascadia Code", Consolas, monospace;
@@ -681,9 +697,9 @@
 
     /* ===== DIAGRAMA DE FLUJO (FLOWCHART PURO CSS) ===== */
     .flowchart {
-      background: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+      background: radial-gradient(circle, #2a3340 1px, transparent 1px);
       background-size: 16px 16px;
-      background-color: #f8fafc;
+      background-color: var(--surface-inset);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.25rem 1rem;
@@ -701,14 +717,15 @@
       padding: 0.65rem 1rem;
       font-size: 0.86rem;
       line-height: 1.45;
-      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
     }
 
     .fc-start {
       max-width: 340px;
       border-radius: 999px;
-      background: var(--primary);
-      color: #ffffff;
+      background: #2b3b4e;
+      color: #e2e8f0;
+      border: 1px solid #3c5068;
       font-weight: 700;
       padding: 0.45rem 1.15rem;
       font-size: 0.84rem;
@@ -717,16 +734,16 @@
     .fc-end {
       max-width: 560px;
       border-radius: 999px;
-      background: #0f172a;
-      color: #f8fafc;
+      background: var(--code-bg);
+      color: #dce4ee;
       font-weight: 700;
       padding: 0.55rem 1.2rem;
       font-size: 0.84rem;
-      border: 2px solid #0f766e;
+      border: 1.5px solid var(--fn-join);
     }
 
     .fc-end code {
-      color: #5eead4;
+      color: #8cc2b9;
       font-family: "Cascadia Code", Consolas, monospace;
       font-weight: 700;
     }
@@ -752,7 +769,7 @@
       letter-spacing: 0.05em;
       padding: 0.1rem 0.5rem;
       border-radius: 999px;
-      color: #ffffff;
+      color: #eef2f6;
       background: var(--fn-if);
       margin-bottom: 0.3rem;
     }
@@ -765,8 +782,8 @@
     .fc-proc.ok .fc-node-label { background: var(--fn-ok); }
 
     .fc-proc {
-      background: #ffffff;
-      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      border: 2px solid var(--border-strong);
       color: var(--text);
     }
 
@@ -788,7 +805,7 @@
       content: "";
       width: 2px;
       height: 16px;
-      background: #64748b;
+      background: #526176;
     }
 
     .fc-arrow::after {
@@ -797,7 +814,7 @@
       height: 0;
       border-left: 6px solid transparent;
       border-right: 6px solid transparent;
-      border-top: 7px solid #64748b;
+      border-top: 7px solid #526176;
     }
 
     .fc-split {
@@ -818,7 +835,7 @@
       left: 25%;
       right: 25%;
       height: 2px;
-      background: #64748b;
+      background: #526176;
     }
 
     .fc-col {
@@ -835,7 +852,7 @@
       left: 50%;
       width: 2px;
       height: 0.75rem;
-      background: #64748b;
+      background: #526176;
     }
 
     .fc-edge {
@@ -849,8 +866,8 @@
       margin-bottom: 0.45rem;
     }
 
-    .fc-edge.true { background: var(--fn-ok); color: #ffffff; }
-    .fc-edge.false { background: var(--fn-no); color: #ffffff; }
+    .fc-edge.true { background: var(--fn-ok); color: #eef2f6; }
+    .fc-edge.false { background: var(--fn-no); color: #eef2f6; }
 
     .fc-leaf {
       width: 100%;
@@ -858,19 +875,19 @@
       padding: 0.7rem 0.85rem;
       font-size: 0.83rem;
       text-align: left;
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     }
 
     .fc-leaf.true { background: var(--fn-ok-bg); border-color: var(--fn-ok-bd); }
-    .fc-leaf.false { background: #ffffff; border-color: #cbd5e1; }
+    .fc-leaf.false { background: var(--surface-alt); border-color: var(--border-strong); }
     .fc-leaf.false-tinted { background: var(--fn-no-bg); border-color: var(--fn-no-bd); }
 
     .fc-loop {
       width: 100%;
-      border: 2px dashed var(--fn-err);
-      background: rgba(255, 255, 255, 0.92);
+      border: 2px dashed var(--fn-err-bd);
+      background: rgba(22, 27, 34, 0.92);
       border-radius: 10px;
       padding: 0.85rem 0.75rem;
       display: flex;
@@ -884,7 +901,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       background: var(--fn-err);
-      color: #ffffff;
+      color: #eef2f6;
       padding: 0.15rem 0.65rem;
       border-radius: 999px;
       margin-bottom: 0.65rem;
@@ -908,7 +925,7 @@
     }
 
     .fc-mini-box.true { background: var(--fn-ok-bg); border-color: var(--fn-ok-bd); }
-    .fc-mini-box.false { background: #f8fafc; border-color: #cbd5e1; }
+    .fc-mini-box.false { background: var(--surface-inset); border-color: var(--border-strong); }
 
     .fc-mini-box strong {
       display: block;
@@ -917,8 +934,8 @@
       margin-bottom: 0.15rem;
     }
 
-    .fc-mini-box.true strong { color: var(--fn-ok); }
-    .fc-mini-box.false strong { color: var(--fn-no); }
+    .fc-mini-box.true strong { color: #8cc2a6; }
+    .fc-mini-box.false strong { color: #cf8a8a; }
 
     /* Tablas */
     .table-wrap {
@@ -951,13 +968,17 @@
     }
 
     th {
-      background: var(--primary);
-      color: #ffffff;
+      background: #232d3a;
+      color: #dce4ee;
       font-weight: 600;
     }
 
+    td {
+      background: var(--surface);
+    }
+
     tr:nth-child(even) td {
-      background: #f8fafc;
+      background: #1f2630;
     }
 
     .code-wrapper {
@@ -967,8 +988,10 @@
     }
 
     .code-header {
-      background: #1e293b;
-      color: #cbd5e1;
+      background: #1d242e;
+      color: #9fb0c3;
+      border: 1px solid var(--border);
+      border-bottom: none;
       padding: 0.5rem 1rem;
       border-radius: 8px 8px 0 0;
       font-size: 0.8rem;
@@ -980,8 +1003,8 @@
     }
 
     .copy-btn {
-      background: #334155;
-      color: #ffffff;
+      background: #2c3747;
+      color: #dce4ee;
       border: none;
       padding: 0.35rem 0.75rem;
       border-radius: 5px;
@@ -991,12 +1014,14 @@
       transition: background 0.15s;
     }
 
-    .copy-btn:hover { background: #0f766e; }
+    .copy-btn:hover { background: #395e58; }
 
     pre {
       margin: 0;
       background: var(--code-bg);
       color: var(--code-text);
+      border: 1px solid var(--border);
+      border-top: none;
       padding: 1rem 1.15rem;
       border-radius: 0 0 8px 8px;
       overflow-x: auto;
@@ -1007,8 +1032,9 @@
     }
 
     code.inline {
-      background: #e2e8f0;
-      color: #0f172a;
+      background: #262f3b;
+      color: #dce5f0;
+      border: 1px solid #344050;
       padding: 0.12rem 0.4rem;
       border-radius: 4px;
       font-family: Consolas, monospace;
@@ -1179,7 +1205,7 @@
       letter-spacing: 0.04em;
       background: var(--primary-light);
       color: var(--primary);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--fn-if-bd);
       padding: 0.2rem 0.65rem;
       border-radius: 999px;
       margin-bottom: 0.6rem;
@@ -1193,12 +1219,12 @@
 
     /* Mini hoja visual de Google Sheets */
     .mini-sheet-card {
-      background: #ffffff;
+      background: var(--surface-alt);
       border: 1.5px solid var(--border);
       border-radius: 10px;
       padding: 1.1rem;
       margin: 1rem 0 1.5rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
 
     .mini-sheet-title {
@@ -1216,7 +1242,7 @@
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-strong);
       border-radius: 8px;
     }
 
@@ -1226,21 +1252,21 @@
       border-collapse: collapse;
       margin: 0;
       font-size: 0.84rem;
-      background: #ffffff;
+      background: var(--surface-inset);
     }
 
     table.mini-sheet th,
     table.mini-sheet td {
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border);
       padding: 0.45rem 0.65rem;
       text-align: left;
-      background: #ffffff;
+      background: var(--surface-inset);
       color: var(--text);
     }
 
     table.mini-sheet th.ms-col-hdr,
     table.mini-sheet td.ms-row-hdr {
-      background: #f1f5f9;
+      background: #222934;
       color: var(--muted);
       font-weight: 700;
       text-align: center;
@@ -1252,7 +1278,7 @@
     }
 
     table.mini-sheet tr.ms-hdr-row td:not(.ms-row-hdr) {
-      background: #eff6ff;
+      background: var(--primary-light);
       font-weight: 700;
       color: var(--primary);
     }
@@ -1273,7 +1299,7 @@
       border-left: 2px solid var(--fn-filter);
       border-right: 2px solid var(--fn-filter);
       font-weight: 700;
-      color: var(--fn-filter);
+      color: #c2b4db;
     }
 
     table.mini-sheet tr.ms-open-tail td.ms-range-open {
@@ -1323,12 +1349,12 @@
     .method-group-title {
       margin: 1.75rem 0 0.75rem;
       padding: 0.45rem 0.85rem;
-      background: #f1f5f9;
+      background: var(--surface-alt);
       border-left: 4px solid var(--primary);
       border-radius: 0 8px 8px 0;
       font-size: 0.98rem;
       font-weight: 800;
-      color: var(--primary);
+      color: #cdd9e7;
     }
 
     .io-row {
@@ -1353,19 +1379,19 @@
     .io-pill.in {
       background: var(--fn-if-bg);
       border-color: var(--fn-if-bd);
-      color: #1e3a8a;
+      color: #b4cce3;
     }
 
     .io-pill.out {
       background: var(--fn-ok-bg);
       border-color: var(--fn-ok-bd);
-      color: #065f46;
+      color: #a6d1ba;
     }
 
     .io-pill.fx {
       background: var(--fn-err-bg);
       border-color: var(--fn-err-bd);
-      color: #92400e;
+      color: #dbc297;
     }
 
     /* Recetas prácticas de manipulación de filas/celdas */
@@ -1377,7 +1403,7 @@
     }
 
     .recipe-card {
-      background: #ffffff;
+      background: var(--surface-alt);
       border: 1.5px solid var(--border);
       border-top: 4px solid var(--accent);
       border-radius: 10px;
@@ -1385,7 +1411,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
 
     .recipe-card-title {
